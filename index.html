@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 실수령액 계산기 · 연말정산 카드공제 · 취득세·중개보수 | 한눈계산</title>
+<meta name="description" content="2026~2027년 개정 요율을 반영한 무료 계산기 13종. 연봉 실수령액, 연말정산 카드 소득공제, 퇴직금·실업급여, 대출 이자, 전월세 전환, 중개보수, 취득세, 주식 물타기, 예적금 이자, 단가 비교, 부가세, D-Day·만 나이, 글자수·바이트를 한 화면에서 바로 계산합니다.">
+<meta name="keywords" content="실수령액 계산기, 연봉 계산기, 4대보험, 연말정산 카드공제, 퇴직금 계산기, 실업급여 계산기, 대출 이자 계산기, 전월세 전환율, 중개보수 계산기, 취득세 계산기, 물타기 계산기, 예적금 이자 계산기, 부가세 계산기, 만 나이 계산기, 글자수 세기, 바이트 계산">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="2027 실수령액부터 복비·취득세까지, 계산기 13종 한눈에">
+<meta property="og:description" content="2026~2027년 법정 요율 그대로 반영. 실수령액·카드공제·퇴직금·실업급여·대출이자·전월세·중개보수·취득세·물타기·예적금·단가·부가세·만나이·글자수를 즉시 계산합니다.">
+<meta property="og:url" content="https://hannun-calc.github.io/">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 실수령액부터 복비·취득세까지, 계산기 13종">
+<meta name="twitter:description" content="2026~2027년 법정 요율 반영. 입력하면 바로 결과가 나오는 한국형 계산기 모음.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="canonical" href="https://hannun-calc.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "한눈계산",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "2026~2027년 국민연금·건강보험·장기요양·고용보험 요율과 소득세법, 조세특례제한법, 지방세법, 공인중개사법 기준을 반영한 한국형 생활 계산기 13종.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "2027 연봉·월급 실수령액",
+        "연말정산 신용카드 소득공제",
+        "퇴직금·실업급여",
+        "대출 이자 상환 방식 비교",
+        "전월세 전환",
+        "부동산 중개보수",
+        "주택 취득세",
+        "주식 물타기 평단가",
+        "예적금 단리·월복리",
+        "단가 비교와 할인율",
+        "부가세 역산",
+        "D-Day·만 나이",
+        "글자수·바이트"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 실수령액은 2026년보다 얼마나 줄어드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국민연금 보험료율이 2026년 9.5%에서 2027년 10%로 오르고(근로자 4.75%→5.0%), 장기요양보험료율도 건강보험료의 13.14%에서 13.90%로 인상됩니다. 건강보험료율은 7.19%로 동결입니다. 월 보수 300만원 기준으로 4대보험 근로자 부담은 월 1만원 안팎 늘어납니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "신용카드 소득공제 25% 문턱은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연간 신용카드·체크카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 넘는 금액에만 공제율이 적용됩니다. 문턱을 채우는 순서는 신용카드 사용분이 먼저이고, 그다음 체크카드·현금영수증(30%), 전통시장·대중교통(40%) 순입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 금액이며, 1년 이상 계속 근로한 경우에 발생합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 실업급여 상한액과 하한액은?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 이직자는 1일 상한액 68,100원(기초일액 상한 113,500원의 60%), 하한액 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 2027년에는 최저임금이 10,700원으로 올라 하한액이 68,480원이 되고, 상한액 개정 전이라 하한액이 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "전월세 전환율 법정 상한은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리 3.25%가 적용되어 상한은 연 5.25%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부동산 중개보수(복비) 상한은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주택 매매는 거래금액에 따라 0.4~0.7%, 임대차는 0.3~0.6%이고 5천만원 미만 구간 등에는 한도액(25만원·80만원·20만원·30만원)이 있습니다. 월세는 보증금 + 월세×100으로 거래금액을 계산하고, 그 금액이 5천만원 미만이면 월세×70을 씁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주택 취득세율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1주택 유상취득은 6억원 이하 1%, 6억원 초과 9억원 이하 1~3% 구간식((취득가액 × 2/3억원 − 3)%), 9억원 초과 3%입니다. 조정대상지역 2주택·비조정지역 3주택은 8%, 조정대상지역 3주택 이상·비조정지역 4주택 이상은 12% 중과이며, 지방교육세와 농어촌특별세(전용 85㎡ 초과)가 함께 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기 결과를 그대로 신고나 계약에 써도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "모든 결과는 공개된 법령과 고시를 반영한 참고용 추정치입니다. 실제 급여 공제, 연말정산, 세액, 중개보수는 회사 규정, 개인 공제 항목, 지방자치단체 판단에 따라 달라지므로 계약·신고 전에는 홈택스, 위택스, 고용24, 관할 행정기관에서 최종 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "주휴수당은 언제, 얼마나 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1주 소정근로시간이 15시간 이상이고 그 주의 근로일을 모두 채운 경우 발생합니다. 금액은 (1주 소정근로시간 ÷ 40) × 8시간 × 시급이며, 주 40시간 근무자는 8시간분이 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "로또 당첨금에는 세금이 얼마나 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "당첨금 200만원 이하는 비과세, 200만원 초과 3억원 이하는 22%, 3억원을 넘으면 33%(소득세+지방소득세)가 원천징수됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "BMI 비만 기준은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대한비만학회 기준으로 18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 비만 전단계, 25 이상 비만(25~29.9 1단계, 30~34.9 2단계, 35 이상 3단계)입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#net" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="hero-kicker">2026–2027 법정 요율 반영</p>
+      <h1 class="hero-title">내 돈 계산,<br class="only-m"> 한 화면에서 끝.</h1>
+      <p class="hero-sub">실수령액부터 복비·취득세까지 계산기 16종. 입력하면 바로 결과가 나오고, 항목별로 왜 그렇게 나왔는지도 보여 줍니다.</p>
+      <ul class="hero-tags">
+        <li>4대보험 요율</li>
+        <li>소득세법</li>
+        <li>조특법 카드공제</li>
+        <li>지방세법</li>
+        <li>공인중개사법</li>
+      </ul>
+    </section>
+
+    <!-- 광고 슬롯: 애드센스/카카오 애드핏 승인 후 아래 주석을 풀고 광고 코드를 넣으면 됩니다.
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <aside class="ad-slot" aria-hidden="true"><span>AD</span></aside>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="계산기 대분류">
+      <button class="tab" type="button" role="tab" data-tab="tab1" aria-selected="true">실수령액</button>
+      <button class="tab" type="button" role="tab" data-tab="tab2" aria-selected="false">연말정산·퇴직</button>
+      <button class="tab" type="button" role="tab" data-tab="tab3" aria-selected="false">대출·부동산</button>
+      <button class="tab" type="button" role="tab" data-tab="tab4" aria-selected="false">주식·예적금</button>
+      <button class="tab" type="button" role="tab" data-tab="tab5" aria-selected="false">생활·유틸</button>
+    </nav>
+
+    <div class="pills" id="pills" role="tablist" aria-label="세부 계산기"></div>
+
+    <div class="stack" id="panels">
+
+      <!-- ============ 1. 실수령액 ============ -->
+      <section class="panel" id="calc-net" data-calc="net" data-tab="tab1" data-label="실수령액" role="tabpanel">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">2027 연봉·월급 실수령액</h2>
+              <p class="card-desc">4대보험과 소득세를 떼고 통장에 들어오는 금액입니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">적용 요율</span>
+              <div class="seg" role="group" data-seg="net-year" aria-label="요율 적용 연도">
+                <button type="button" class="seg-btn" data-v="2027" aria-selected="true">2027년</button>
+                <button type="button" class="seg-btn" data-v="2026" aria-selected="false">2026년</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">급여 형태</span>
+              <div class="seg" role="group" data-seg="net-mode" aria-label="급여 형태">
+                <button type="button" class="seg-btn" data-v="annual" aria-selected="true">연봉</button>
+                <button type="button" class="seg-btn" data-v="monthly" aria-selected="false">월급</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="net-pay" id="net-pay-label">연봉</label>
+              <div class="input-wrap">
+                <input class="money" id="net-pay" inputmode="numeric" autocomplete="off" value="50,000,000" aria-describedby="net-pay-hint">
+                <span class="suffix">원</span>
+              </div>
+              <p class="hint" id="net-pay-hint">세전 금액 · 상여 포함 연간 총액</p>
+              <div class="chips" data-target="net-pay">
+                <button type="button" class="chip" data-add="1000000">+100만</button>
+                <button type="button" class="chip" data-add="5000000">+500만</button>
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="-1000000">−100만</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="net-exempt">월 비과세액</label>
+              <div class="input-wrap">
+                <input class="money" id="net-exempt" inputmode="numeric" autocomplete="off" value="200,000">
+                <span class="suffix">원</span>
+              </div>
+              <p class="hint">식대 등 비과세 항목. 기본 20만원</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="net-dependents">부양가족 수</label>
+                <div class="input-wrap small">
+                  <input class="num" id="net-dependents" inputmode="numeric" value="1" min="1" max="10">
+                  <span class="suffix">명</span>
+                </div>
+                <p class="hint">본인 포함</p>
+              </div>
+              <div class="field">
+                <label class="label" for="net-children">20세 이하 자녀</label>
+                <div class="input-wrap small">
+                  <input class="num" id="net-children" inputmode="numeric" value="0" min="0" max="6">
+                  <span class="suffix">명</span>
+                </div>
+                <p class="hint">자녀세액공제 대상</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">월 예상 실수령액</p>
+            <p class="result-num" id="net-main">0원</p>
+            <p class="result-sub" id="net-sub">연간 0원 · 공제율 0%</p>
+            <div class="rows" id="net-rows"></div>
+            <p class="note" id="net-note"></p>
+            <button class="btn" type="button" data-copy="net">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. 카드 공제 ============ -->
+      <section class="panel" id="calc-card" data-calc="card" data-tab="tab2" data-label="연말정산 카드공제" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">연말정산 카드 소득공제 체크</h2>
+              <p class="card-desc">총급여의 25% 문턱을 넘는 순간부터 공제가 시작됩니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="card-gross">총급여</label>
+              <div class="input-wrap">
+                <input class="money" id="card-gross" inputmode="numeric" autocomplete="off" value="50,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="card-gross">
+                <button type="button" class="chip" data-add="5000000">+500만</button>
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="-5000000">−500만</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="card-credit">신용카드 사용액</label>
+              <div class="input-wrap">
+                <input class="money" id="card-credit" inputmode="numeric" autocomplete="off" value="18,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="card-credit">
+                <button type="button" class="chip" data-add="1000000">+100만</button>
+                <button type="button" class="chip" data-add="5000000">+500만</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="card-debit">체크카드·현금영수증</label>
+              <div class="input-wrap">
+                <input class="money" id="card-debit" inputmode="numeric" autocomplete="off" value="6,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="card-debit">
+                <button type="button" class="chip" data-add="1000000">+100만</button>
+                <button type="button" class="chip" data-add="5000000">+500만</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="card-transit">대중교통</label>
+                <div class="input-wrap">
+                  <input class="money" id="card-transit" inputmode="numeric" autocomplete="off" value="1,200,000">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="card-market">전통시장</label>
+                <div class="input-wrap">
+                  <input class="money" id="card-market" inputmode="numeric" autocomplete="off" value="800,000">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="card-children">자녀 수 (한도 상향)</label>
+              <div class="input-wrap small">
+                <input class="num" id="card-children" inputmode="numeric" value="0" min="0" max="6">
+                <span class="suffix">명</span>
+              </div>
+              <p class="hint">2026년 사용분부터 자녀 1명 350만·2명 이상 400만원 한도</p>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">예상 소득공제액</p>
+            <p class="result-num" id="card-main">0원</p>
+            <p class="result-sub" id="card-sub">문턱까지 0원 남음</p>
+            <div class="bar-wrap">
+              <div class="bar"><i id="card-bar" style="width:0%"></i></div>
+              <p class="hint" id="card-bar-label">0 / 0원</p>
+            </div>
+            <div class="rows" id="card-rows"></div>
+            <p class="note" id="card-note"></p>
+            <button class="btn" type="button" data-copy="card">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. 퇴직금·실업급여 ============ -->
+      <section class="panel" id="calc-sever" data-calc="sever" data-tab="tab2" data-label="퇴직금·실업급여" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">퇴직금 · 실업급여(구직급여)</h2>
+              <p class="card-desc">퇴직금은 평균임금 × 30일 × 재직일수/365, 실업급여는 평균임금의 60%에 상·하한을 적용합니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="sever-join">입사일</label>
+                <div class="input-wrap">
+                  <input class="date" id="sever-join" type="date" value="2019-03-02">
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="sever-leave">퇴사일</label>
+                <div class="input-wrap">
+                  <input class="date" id="sever-leave" type="date" value="2026-12-31">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="sever-wage">퇴직 전 월급 (세전)</label>
+              <div class="input-wrap">
+                <input class="money" id="sever-wage" inputmode="numeric" autocomplete="off" value="3,500,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="sever-wage">
+                <button type="button" class="chip" data-add="100000">+10만</button>
+                <button type="button" class="chip" data-add="500000">+50만</button>
+              </div>
+            </div>
+
+            <details class="more">
+              <summary>3개월 임금총액 직접 입력</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label class="label" for="sever-total">최근 3개월 임금총액</label>
+                  <div class="input-wrap">
+                    <input class="money" id="sever-total" inputmode="numeric" value="10,500,000">
+                    <span class="suffix">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="sever-days">3개월 총일수</label>
+                  <div class="input-wrap small">
+                    <input class="num" id="sever-days" inputmode="numeric" value="92">
+                    <span class="suffix">일</span>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="field">
+              <span class="label">적용 요율</span>
+              <div class="seg" role="group" data-seg="sever-year" aria-label="실업급여 기준 연도">
+                <button type="button" class="seg-btn" data-v="2026" aria-selected="true">2026년 이직</button>
+                <button type="button" class="seg-btn" data-v="2027" aria-selected="false">2027년 이직</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="sever-age">퇴직 당시 만 나이</label>
+                <div class="input-wrap small">
+                  <input class="num" id="sever-age" inputmode="numeric" value="45" min="15" max="80">
+                  <span class="suffix">세</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="sever-insured">고용보험 가입기간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="sever-insured" inputmode="numeric" value="84" min="0" max="600">
+                  <span class="suffix">개월</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="sever-hours">1일 소정근로시간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="sever-hours" inputmode="numeric" value="8" min="1" max="12">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">장애인 여부</label>
+                <label class="switch"><input type="checkbox" id="sever-disabled"><span></span>장애인</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">예상 퇴직금</p>
+            <p class="result-num" id="sever-main">0원</p>
+            <p class="result-sub" id="sever-sub">재직 0일</p>
+            <div class="rows" id="sever-rows"></div>
+            <div class="divider"></div>
+            <p class="result-cap">예상 실업급여</p>
+            <p class="result-num small" id="sever-benefit">0원</p>
+            <p class="result-sub" id="sever-benefit-sub">1일 0원 × 0일</p>
+            <div class="rows" id="sever-benefit-rows"></div>
+            <p class="note" id="sever-note"></p>
+            <button class="btn" type="button" data-copy="sever">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. 대출 이자 ============ -->
+      <section class="panel" id="calc-loan" data-calc="loan" data-tab="tab3" data-label="대출 이자" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">대출 이자 계산</h2>
+              <p class="card-desc">같은 금리라도 상환 방식에 따라 총이자가 달라집니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="loan-principal">대출 원금</label>
+              <div class="input-wrap">
+                <input class="money" id="loan-principal" inputmode="numeric" autocomplete="off" value="300,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="loan-principal">
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="50000000">+5,000만</button>
+                <button type="button" class="chip" data-add="100000000">+1억</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="loan-rate">연이율</label>
+                <div class="input-wrap small">
+                  <input class="num" id="loan-rate" inputmode="decimal" value="4.2">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="loan-years">기간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="loan-years" inputmode="decimal" value="30">
+                  <span class="suffix">년</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">상환 방식</span>
+              <div class="seg" role="group" data-seg="loan-type" aria-label="상환 방식">
+                <button type="button" class="seg-btn" data-v="equal" aria-selected="true">원리금균등</button>
+                <button type="button" class="seg-btn" data-v="principal" aria-selected="false">원금균등</button>
+                <button type="button" class="seg-btn" data-v="bullet" aria-selected="false">만기일시</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap" id="loan-first-cap">월 상환액</p>
+            <p class="result-num" id="loan-main">0원</p>
+            <p class="result-sub" id="loan-sub">총이자 0원</p>
+            <div class="rows" id="loan-rows"></div>
+            <p class="result-cap mt">상환 방식별 총이자</p>
+            <div class="rows" id="loan-compare"></div>
+            <p class="note" id="loan-note"></p>
+            <button class="btn" type="button" data-copy="loan">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. 전월세 전환 ============ -->
+      <section class="panel" id="calc-rent" data-calc="rent" data-tab="tab3" data-label="전월세 전환" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">전월세 전환 계산</h2>
+              <p class="card-desc">법정 상한은 연 10%와 기준금리+2% 중 낮은 비율입니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">전환 방향</span>
+              <div class="seg" role="group" data-seg="rent-dir" aria-label="전환 방향">
+                <button type="button" class="seg-btn" data-v="toMonthly" aria-selected="true">전세 → 월세</button>
+                <button type="button" class="seg-btn" data-v="toJeonse" aria-selected="false">월세 → 전세</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="rent-deposit" id="rent-deposit-label">전세 보증금</label>
+              <div class="input-wrap">
+                <input class="money" id="rent-deposit" inputmode="numeric" autocomplete="off" value="300,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="rent-deposit">
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="50000000">+5,000만</button>
+              </div>
+            </div>
+
+            <div class="field" id="rent-keep-field">
+              <label class="label" for="rent-keep">바꾼 뒤 남길 보증금</label>
+              <div class="input-wrap">
+                <input class="money" id="rent-keep" inputmode="numeric" autocomplete="off" value="100,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <p class="hint">이 금액만큼은 보증금으로 두고 나머지를 월세로 바꿉니다</p>
+            </div>
+
+            <div class="field" id="rent-monthly-field" hidden>
+              <label class="label" for="rent-monthly">현재 월세</label>
+              <div class="input-wrap">
+                <input class="money" id="rent-monthly" inputmode="numeric" autocomplete="off" value="600,000">
+                <span class="suffix">원</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="rent-base">한국은행 기준금리</label>
+                <div class="input-wrap small">
+                  <input class="num" id="rent-base" inputmode="decimal" value="3.25">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="rent-rate">적용 전환율</label>
+                <div class="input-wrap small">
+                  <input class="num" id="rent-rate" inputmode="decimal" value="5.25">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap" id="rent-cap">법정 상한 월세</p>
+            <p class="result-num" id="rent-main">0원</p>
+            <p class="result-sub" id="rent-sub">연 환산 0원</p>
+            <div class="rows" id="rent-rows"></div>
+            <p class="note" id="rent-note"></p>
+            <button class="btn" type="button" data-copy="rent">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. 중개보수 ============ -->
+      <section class="panel" id="calc-broker" data-calc="broker" data-tab="tab3" data-label="중개보수" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">부동산 중개보수(복비)</h2>
+              <p class="card-desc">공인중개사법 시행규칙 별표 1이 정한 상한요율입니다. 실제 보수는 이 안에서 협의합니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">거래 종류</span>
+              <div class="seg" role="group" data-seg="broker-type" aria-label="거래 종류">
+                <button type="button" class="seg-btn" data-v="sale" aria-selected="true">매매</button>
+                <button type="button" class="seg-btn" data-v="lease" aria-selected="false">임대차</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">대상 물건</span>
+              <div class="seg" role="group" data-seg="broker-target" aria-label="대상 물건">
+                <button type="button" class="seg-btn" data-v="house" aria-selected="true">주택</button>
+                <button type="button" class="seg-btn" data-v="officetel" aria-selected="false">오피스텔</button>
+                <button type="button" class="seg-btn" data-v="other" aria-selected="false">상가·토지</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="broker-price" id="broker-price-label">매매가</label>
+              <div class="input-wrap">
+                <input class="money" id="broker-price" inputmode="numeric" autocomplete="off" value="600,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="broker-price">
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="100000000">+1억</button>
+              </div>
+            </div>
+
+            <div class="field" id="broker-monthly-field" hidden>
+              <label class="label" for="broker-monthly">월세</label>
+              <div class="input-wrap">
+                <input class="money" id="broker-monthly" inputmode="numeric" autocomplete="off" value="700,000">
+                <span class="suffix">원</span>
+              </div>
+              <p class="hint">거래금액 = 보증금 + 월세×100 (5천만원 미만이면 월세×70)</p>
+            </div>
+
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="broker-other-rate"><span></span>상가·토지 요율 직접 적용(0.9% 이내)</label>
+            </div>
+
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="broker-vat"><span></span>부가세 10% 포함(일반과세자)</label>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">중개보수 상한 (한쪽 부담)</p>
+            <p class="result-num" id="broker-main">0원</p>
+            <p class="result-sub" id="broker-sub">상한요율 0%</p>
+            <div class="rows" id="broker-rows"></div>
+            <p class="note" id="broker-note"></p>
+            <button class="btn" type="button" data-copy="broker">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. 취득세 ============ -->
+      <section class="panel" id="calc-acq" data-calc="acq" data-tab="tab3" data-label="취득세" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">주택 취득세</h2>
+              <p class="card-desc">취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="acq-price">취득가액</label>
+              <div class="input-wrap">
+                <input class="money" id="acq-price" inputmode="numeric" autocomplete="off" value="600,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="acq-price">
+                <button type="button" class="chip" data-add="50000000">+5,000만</button>
+                <button type="button" class="chip" data-add="100000000">+1억</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">취득 후 세대 주택 수</span>
+              <div class="seg" role="group" data-seg="acq-count" aria-label="취득 후 주택 수">
+                <button type="button" class="seg-btn" data-v="1" aria-selected="true">1주택</button>
+                <button type="button" class="seg-btn" data-v="2" aria-selected="false">2주택</button>
+                <button type="button" class="seg-btn" data-v="3" aria-selected="false">3주택</button>
+                <button type="button" class="seg-btn" data-v="4" aria-selected="false">4주택↑</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="acq-region"><span></span>조정대상지역 주택</label>
+            </div>
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="acq-area"><span></span>전용면적 85㎡ 초과 (농특세)</label>
+            </div>
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="acq-first"><span></span>생애최초 취득 (200만원 한도 감면)</label>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">총 납부액</p>
+            <p class="result-num" id="acq-main">0원</p>
+            <p class="result-sub" id="acq-sub">취득세율 0%</p>
+            <div class="rows" id="acq-rows"></div>
+            <p class="note" id="acq-note"></p>
+            <button class="btn" type="button" data-copy="acq">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 8. 물타기 ============ -->
+      <section class="panel" id="calc-avg" data-calc="avg" data-tab="tab4" data-label="주식 물타기" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">주식 물타기 · 평단가</h2>
+              <p class="card-desc">추가 매수 후 새 평단가와 목표 수익률 도달가를 계산합니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="avg-price">현재 평단가</label>
+                <div class="input-wrap">
+                  <input class="money" id="avg-price" inputmode="numeric" autocomplete="off" value="82,000">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="avg-qty">보유 수량</label>
+                <div class="input-wrap small">
+                  <input class="num" id="avg-qty" inputmode="numeric" value="60">
+                  <span class="suffix">주</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="avg-add-price">추가 매수 단가</label>
+                <div class="input-wrap">
+                  <input class="money" id="avg-add-price" inputmode="numeric" autocomplete="off" value="61,000">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="avg-add-qty">추가 수량</label>
+                <div class="input-wrap small">
+                  <input class="num" id="avg-add-qty" inputmode="numeric" value="80">
+                  <span class="suffix">주</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="avg-target">목표 수익률</label>
+              <div class="input-wrap small">
+                <input class="num" id="avg-target" inputmode="decimal" value="15">
+                <span class="suffix">%</span>
+              </div>
+              <div class="chips" data-target="avg-target">
+                <button type="button" class="chip" data-set="5">5%</button>
+                <button type="button" class="chip" data-set="10">10%</button>
+                <button type="button" class="chip" data-set="20">20%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">새 평단가</p>
+            <p class="result-num" id="avg-main">0원</p>
+            <p class="result-sub" id="avg-sub">총 0주 · 0원</p>
+            <div class="rows" id="avg-rows"></div>
+            <p class="note" id="avg-note"></p>
+            <button class="btn" type="button" data-copy="avg">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 9. 예적금 ============ -->
+      <section class="panel" id="calc-saving" data-calc="saving" data-tab="tab4" data-label="예적금 이자" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">예금 · 적금 이자</h2>
+              <p class="card-desc">단리와 월복리, 세후 수령액을 한 번에 비교합니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">상품 유형</span>
+              <div class="seg" role="group" data-seg="saving-kind" aria-label="상품 유형">
+                <button type="button" class="seg-btn" data-v="installment" aria-selected="true">적금 (매월 납입)</button>
+                <button type="button" class="seg-btn" data-v="deposit" aria-selected="false">예금 (거치)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="saving-amount" id="saving-amount-label">월 납입액</label>
+              <div class="input-wrap">
+                <input class="money" id="saving-amount" inputmode="numeric" autocomplete="off" value="500,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="saving-amount">
+                <button type="button" class="chip" data-add="100000">+10만</button>
+                <button type="button" class="chip" data-add="400000">+40만</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="saving-months">기간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="saving-months" inputmode="numeric" value="24">
+                  <span class="suffix">개월</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="saving-rate">연이율</label>
+                <div class="input-wrap small">
+                  <input class="num" id="saving-rate" inputmode="decimal" value="3.5">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">이자 방식</span>
+              <div class="seg" role="group" data-seg="saving-compound" aria-label="이자 방식">
+                <button type="button" class="seg-btn" data-v="simple" aria-selected="true">단리</button>
+                <button type="button" class="seg-btn" data-v="compound" aria-selected="false">월복리</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">과세</span>
+              <div class="seg" role="group" data-seg="saving-tax" aria-label="과세">
+                <button type="button" class="seg-btn" data-v="15.4" aria-selected="true">일반 15.4%</button>
+                <button type="button" class="seg-btn" data-v="9.5" aria-selected="false">세금우대 9.5%</button>
+                <button type="button" class="seg-btn" data-v="0" aria-selected="false">비과세</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">세후 수령액</p>
+            <p class="result-num" id="saving-main">0원</p>
+            <p class="result-sub" id="saving-sub">이자 0원</p>
+            <div class="rows" id="saving-rows"></div>
+            <p class="note" id="saving-note"></p>
+            <button class="btn" type="button" data-copy="saving">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 10. 단가 비교 ============ -->
+      <section class="panel" id="calc-unit" data-calc="unit" data-tab="tab5" data-label="단가 비교" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">단가 비교 · 할인율</h2>
+              <p class="card-desc">용량이 다른 두 상품 중 어느 쪽이 싼지, 할인은 얼마나 되는지 계산합니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="unit-a-qty">A 용량</label>
+                <div class="input-wrap"><input class="num" id="unit-a-qty" inputmode="decimal" value="900"><span class="suffix">g</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="unit-a-price">A 가격</label>
+                <div class="input-wrap"><input class="money" id="unit-a-price" inputmode="numeric" value="13,900"><span class="suffix">원</span></div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="unit-b-qty">B 용량</label>
+                <div class="input-wrap"><input class="num" id="unit-b-qty" inputmode="decimal" value="1,500"><span class="suffix">g</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="unit-b-price">B 가격</label>
+                <div class="input-wrap"><input class="money" id="unit-b-price" inputmode="numeric" value="19,800"><span class="suffix">원</span></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">단위</span>
+              <div class="seg" role="group" data-seg="unit-unit" aria-label="단가 단위">
+                <button type="button" class="seg-btn" data-v="g" aria-selected="true">g / 100g</button>
+                <button type="button" class="seg-btn" data-v="ml" aria-selected="false">ml / 100ml</button>
+                <button type="button" class="seg-btn" data-v="ea" aria-selected="false">개 / 1개</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <p class="label-strong">할인율 계산</p>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="disc-list">정가</label>
+                <div class="input-wrap"><input class="money" id="disc-list" inputmode="numeric" value="29,900"><span class="suffix">원</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="disc-sell">판매가</label>
+                <div class="input-wrap"><input class="money" id="disc-sell" inputmode="numeric" value="20,930"><span class="suffix">원</span></div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="disc-rate-in">할인율로 판매가 구하기</label>
+                <div class="input-wrap"><input class="num" id="disc-rate-in" inputmode="decimal" value="30"><span class="suffix">%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">더 싼 쪽</p>
+            <p class="result-num" id="unit-main">—</p>
+            <p class="result-sub" id="unit-sub">단가를 비교해 주세요</p>
+            <div class="rows" id="unit-rows"></div>
+            <div class="divider"></div>
+            <div class="rows" id="disc-rows"></div>
+            <p class="note" id="unit-note"></p>
+            <button class="btn" type="button" data-copy="unit">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11. 부가세 ============ -->
+      <section class="panel" id="calc-vat" data-calc="vat" data-tab="tab5" data-label="부가세" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">부가세 (VAT)</h2>
+              <p class="card-desc">공급가액과 부가세를 더하거나, 포함된 금액에서 거꾸로 빼냅니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">금액 기준</span>
+              <div class="seg" role="group" data-seg="vat-mode" aria-label="금액 기준">
+                <button type="button" class="seg-btn" data-v="exclusive" aria-selected="true">부가세 별도</button>
+                <button type="button" class="seg-btn" data-v="inclusive" aria-selected="false">부가세 포함</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="vat-amount">금액</label>
+              <div class="input-wrap">
+                <input class="money" id="vat-amount" inputmode="numeric" autocomplete="off" value="1,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="vat-amount">
+                <button type="button" class="chip" data-add="100000">+10만</button>
+                <button type="button" class="chip" data-add="1000000">+100만</button>
+              </div>
+              <p class="hint">부가세율 10%</p>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">합계 금액</p>
+            <p class="result-num" id="vat-main">0원</p>
+            <p class="result-sub" id="vat-sub">부가세 0원</p>
+            <div class="rows" id="vat-rows"></div>
+            <button class="btn" type="button" data-copy="vat">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12. 날짜·만나이 ============ -->
+      <section class="panel" id="calc-date" data-calc="date" data-tab="tab5" data-label="날짜·만나이" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">D-Day · 만 나이</h2>
+              <p class="card-desc">기념일까지 남은 날, 두 날짜 사이 일수, 만 나이를 계산합니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="date-base">기준일</label>
+              <div class="input-wrap"><input class="date" id="date-base" type="date"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="date-target">목표일</label>
+              <div class="input-wrap"><input class="date" id="date-target" type="date" value="2027-01-01"></div>
+            </div>
+
+            <div class="divider"></div>
+            <p class="label-strong">만 나이</p>
+            <div class="field">
+              <label class="label" for="date-birth">생년월일</label>
+              <div class="input-wrap"><input class="date" id="date-birth" type="date" value="1979-04-06"></div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">D-Day</p>
+            <p class="result-num" id="date-main">D-0</p>
+            <p class="result-sub" id="date-sub">0일 남음</p>
+            <div class="rows" id="date-rows"></div>
+            <div class="divider"></div>
+            <p class="result-cap">만 나이</p>
+            <p class="result-num small" id="age-main">0세</p>
+            <div class="rows" id="age-rows"></div>
+            <button class="btn" type="button" data-copy="date">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 13. 글자수 ============ -->
+      <section class="panel" id="calc-text" data-calc="text" data-tab="tab5" data-label="글자수·바이트" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">글자수 · 바이트 세기</h2>
+              <p class="card-desc">자기소개서·이력서·블로그 제한 글자 수를 실시간으로 확인합니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="text-input">내용</label>
+              <textarea class="area" id="text-input" rows="9" placeholder="여기에 붙여넣으면 바로 세어 줍니다.">안녕하세요. 한눈계산입니다. 글자수와 바이트를 한 번에 세어 보세요.</textarea>
+              <div class="chips">
+                <button type="button" class="chip" id="text-copy">한 번에 복사</button>
+                <button type="button" class="chip" id="text-clear">지우기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">공백 포함 글자수</p>
+            <p class="result-num" id="text-main">0자</p>
+            <p class="result-sub" id="text-sub">공백 제외 0자</p>
+            <div class="rows" id="text-rows"></div>
+            <p class="note">EUC-KR 기준은 한글·한자 2바이트, 영문·숫자·공백 1바이트로 계산합니다. 완성형이 아닌 문자는 실제 바이트와 다를 수 있습니다.</p>
+            <button class="btn" type="button" data-copy="text">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 14. BMI·칼로리 ============ -->
+      <section class="panel" id="calc-bmi" data-calc="bmi" data-tab="tab5" data-label="BMI·칼로리" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">BMI · 기초대사량 · 권장 칼로리</h2>
+              <p class="card-desc">대한비만학회 기준으로 비만도를 판정하고, Mifflin-St Jeor 식으로 하루 칼로리를 계산합니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="bmi-height">키</label>
+                <div class="input-wrap small"><input class="num" id="bmi-height" inputmode="decimal" value="172"><span class="suffix">cm</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="bmi-weight">체중</label>
+                <div class="input-wrap small"><input class="num" id="bmi-weight" inputmode="decimal" value="72"><span class="suffix">kg</span></div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="bmi-age">나이</label>
+                <div class="input-wrap small"><input class="num" id="bmi-age" inputmode="numeric" value="47"><span class="suffix">세</span></div>
+              </div>
+              <div class="field">
+                <span class="label">성별</span>
+                <div class="seg" role="group" data-seg="bmi-sex" aria-label="성별">
+                  <button type="button" class="seg-btn" data-v="m" aria-selected="true">남성</button>
+                  <button type="button" class="seg-btn" data-v="f" aria-selected="false">여성</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">활동량</span>
+              <div class="seg" role="group" data-seg="bmi-activity" aria-label="활동량">
+                <button type="button" class="seg-btn" data-v="1.2" aria-selected="true">거의 없음</button>
+                <button type="button" class="seg-btn" data-v="1.375" aria-selected="false">가벼움</button>
+                <button type="button" class="seg-btn" data-v="1.55" aria-selected="false">보통</button>
+                <button type="button" class="seg-btn" data-v="1.725" aria-selected="false">많음</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">BMI</p>
+            <p class="result-num" id="bmi-main">0</p>
+            <p class="result-sub" id="bmi-sub">—</p>
+            <div class="rows" id="bmi-rows"></div>
+            <p class="note" id="bmi-note"></p>
+            <button class="btn" type="button" data-copy="bmi">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 15. 유류비 ============ -->
+      <section class="panel" id="calc-fuel" data-calc="fuel" data-tab="tab5" data-label="유류비" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">주행 유류비(기름값)</h2>
+              <p class="card-desc">주행거리와 연비, 유가만 넣으면 1회 주행비와 월 주유비가 바로 나옵니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="fuel-distance">1회 주행거리</label>
+                <div class="input-wrap small"><input class="num" id="fuel-distance" inputmode="numeric" value="32"><span class="suffix">km</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="fuel-mileage">연비</label>
+                <div class="input-wrap small"><input class="num" id="fuel-mileage" inputmode="decimal" value="12.5"><span class="suffix">km/L</span></div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="fuel-price">유가</label>
+                <div class="input-wrap small"><input class="num money" id="fuel-price" inputmode="numeric" value="1,690"><span class="suffix">원/L</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="fuel-month">월 주행거리</label>
+                <div class="input-wrap small"><input class="num" id="fuel-month" inputmode="numeric" value="1,200"><span class="suffix">km</span></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="fuel-price2">유종별 유가 비교(선택)</label>
+              <div class="input-wrap small"><input class="num money" id="fuel-price2" inputmode="numeric" value="1,520"><span class="suffix">원/L (경유 등)</span></div>
+              <p class="hint">월 주행거리 기준으로 두 유가의 월 비용 차이를 계산합니다</p>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">1회 주행 유류비</p>
+            <p class="result-num" id="fuel-main">0원</p>
+            <p class="result-sub" id="fuel-sub">필요 연료 0L</p>
+            <div class="rows" id="fuel-rows"></div>
+            <p class="note" id="fuel-note"></p>
+            <button class="btn" type="button" data-copy="fuel">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 16. 시급·주휴·로또 ============ -->
+      <section class="panel" id="calc-wage" data-calc="wage" data-tab="tab5" data-label="시급·주휴·로또" role="tabpanel" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">시급 · 주휴수당 · 로또 실수령</h2>
+              <p class="card-desc">알바 월급에 주휴수당을 더하고, 로또 당첨금의 세후 금액까지 함께 확인합니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="wage-hourly">시급</label>
+              <div class="input-wrap"><input class="money" id="wage-hourly" inputmode="numeric" value="10,320"><span class="suffix">원</span></div>
+              <div class="chips" data-target="wage-hourly">
+                <button type="button" class="chip" data-set="10320">2026 최저 10,320</button>
+                <button type="button" class="chip" data-set="10700">2027 최저 10,700</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="wage-hours">1일 근로시간</label>
+                <div class="input-wrap small"><input class="num" id="wage-hours" inputmode="decimal" value="8"><span class="suffix">시간</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="wage-days">주 근로일수</label>
+                <div class="input-wrap small"><input class="num" id="wage-days" inputmode="numeric" value="5"><span class="suffix">일</span></div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <p class="label-strong">로또 당첨금</p>
+            <div class="field">
+              <label class="label" for="lotto-prize">당첨금</label>
+              <div class="input-wrap"><input class="money" id="lotto-prize" inputmode="numeric" value="2,000,000,000"><span class="suffix">원</span></div>
+              <div class="chips" data-target="lotto-prize">
+                <button type="button" class="chip" data-set="50000000">5천만</button>
+                <button type="button" class="chip" data-set="300000000">3억</button>
+                <button type="button" class="chip" data-set="2000000000">20억</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">주휴수당 포함 예상 월급</p>
+            <p class="result-num" id="wage-main">0원</p>
+            <p class="result-sub" id="wage-sub">주휴수당 0원</p>
+            <div class="rows" id="wage-rows"></div>
+            <div class="divider"></div>
+            <p class="result-cap">로또 실수령액</p>
+            <p class="result-num small" id="lotto-main">0원</p>
+            <div class="rows" id="lotto-rows"></div>
+            <p class="note" id="wage-note"></p>
+            <button class="btn" type="button" data-copy="wage">결과 복사</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="ad-slot" aria-hidden="true"><span>AD</span></aside>
+
+    <section class="rates" id="rates">
+      <h2 class="section-title">2026–2027 요율 한눈에 보기</h2>
+      <p class="section-lead">계산기에 쓰인 값입니다. 확정 여부가 항목마다 달라서, 확정된 것과 절차가 남은 것을 구분해 적었습니다.</p>
+
+      <h3 class="sub-title">4대보험 근로자 부담</h3>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <caption class="sr-only">4대보험 근로자 부담 요율 2026년과 2027년</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">상태</th></tr></thead>
+          <tbody>
+            <tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>법률 확정</td></tr>
+            <tr><td>건강보험</td><td>3.595%</td><td>3.595%</td><td>동결 확정</td></tr>
+            <tr><td>장기요양 (건강보험료의)</td><td>13.14%</td><td>13.90%</td><td>위원회 의결</td></tr>
+            <tr><td>고용보험 (실업급여)</td><td>0.9%</td><td>1.0%</td><td>개정안</td></tr>
+            <tr><td>합계</td><td>약 9.72%</td><td>약 10.02%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">최저임금과 실업급여</h3>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <caption class="sr-only">최저임금과 구직급여 상·하한</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">2026년</th><th scope="col">2027년</th></tr></thead>
+          <tbody>
+            <tr><td>최저임금(시간급)</td><td>10,320원</td><td>10,700원</td></tr>
+            <tr><td>구직급여 1일 하한(8시간)</td><td>66,048원</td><td>68,480원</td></tr>
+            <tr><td>구직급여 1일 상한</td><td>68,100원</td><td>68,100원(개정 전)</td></tr>
+            <tr><td>소정급여일수</td><td>120~270일</td><td>120~270일</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">신용카드 소득공제 (2026년 귀속)</h3>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <caption class="sr-only">신용카드 소득공제 공제율과 한도</caption>
+          <thead><tr><th scope="col">결제 수단·사용처</th><th scope="col">공제율</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드</td><td>15%</td><td>문턱(총급여 25%)을 먼저 채움</td></tr>
+            <tr><td>체크카드·현금영수증</td><td>30%</td><td>문턱을 넘은 뒤 늘리면 유리</td></tr>
+            <tr><td>전통시장·대중교통</td><td>40%</td><td>추가한도 별도</td></tr>
+            <tr><td>기본 한도</td><td>300만원</td><td>총급여 7천만원 초과 250만원</td></tr>
+            <tr><td>자녀 한도</td><td>350·400만원</td><td>자녀 1명 / 2명 이상(7천만원 초과 275·300만원)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">부동산 취득세와 중개보수</h3>
+      <div class="table-wrap">
+        <table class="rate-table">
+          <caption class="sr-only">주택 취득세율과 중개보수 상한요율</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">세율·요율</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            <tr><td>취득세 1주택</td><td>1~3%</td><td>6억 이하 1%, 9억 초과 3%, 그 사이 구간식</td></tr>
+            <tr><td>취득세 2주택</td><td>8%</td><td>조정대상지역(비조정은 기본세율)</td></tr>
+            <tr><td>취득세 3~4주택</td><td>8~12%</td><td>조정 여부와 주택 수에 따라</td></tr>
+            <tr><td>지방교육세</td><td>0.1~0.4%</td><td>기본세율은 취득세율의 10%</td></tr>
+            <tr><td>농어촌특별세</td><td>0.2~1.0%</td><td>전용 85㎡ 초과 시</td></tr>
+            <tr><td>중개보수 매매</td><td>0.4~0.7%</td><td>5천만원 미만 0.6%(한도 25만), 2억 미만 0.5%(한도 80만)</td></tr>
+            <tr><td>중개보수 임대차</td><td>0.3~0.6%</td><td>5천만원 미만 0.5%(한도 20만), 1억 미만 0.4%(한도 30만)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: 국민연금법 부칙(법률 제20903호), 보건복지부 보도자료(2026년 건강보험료율 7.19%, 2026년 장기요양보험료율 0.9448%), 2026년 제5차 장기요양위원회(2027년 0.9994%), 고용산재보험료징수법 시행령 제12조·개정안, 고용보험법 시행령 제68조(기초일액 상한 113,500원), 고용노동부 최저임금 고시, 조세특례제한법 제126조의2, 지방세법 제11조·제13조의2·제151조, 공인중개사법 시행규칙 별표 1·2, 주택임대차보호법 제7조의2·시행령 제9조.</p>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2 class="section-title">자주 묻는 질문</h2>
+
+      <details>
+        <summary>2027년 실수령액은 2026년보다 얼마나 줄어드나요?</summary>
+        <p>국민연금 보험료율이 2026년 9.5%에서 2027년 10%로 오르고(근로자 4.75%→5.0%), 장기요양보험료율도 건강보험료의 13.14%에서 13.90%로 인상됩니다. 건강보험료율은 7.19%로 동결입니다. 월 보수 300만원 기준 4대보험 근로자 부담은 월 1만원 안팎 늘어납니다. 국민연금 인상은 법률로 확정된 일정이고, 장기요양은 위원회 의결 후 시행령 개정 절차가 남아 있습니다.</p>
+      </details>
+
+      <details>
+        <summary>신용카드 소득공제 25% 문턱은 어떻게 계산하나요?</summary>
+        <p>연간 신용카드·체크카드·현금영수증 사용액 합계가 총급여의 25%를 넘어야 하고, 넘는 금액에만 공제율이 붙습니다. 문턱을 채우는 순서는 신용카드 사용분이 먼저이고, 그다음 체크카드·현금영수증(30%), 전통시장·대중교통(40%) 순입니다. 그래서 문턱을 넘긴 뒤에는 체크카드로 결제할수록 공제액이 커집니다.</p>
+      </details>
+
+      <details>
+        <summary>퇴직금은 어떻게 계산하나요?</summary>
+        <p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 금액이고, 1년 이상 계속 근로한 경우에 발생합니다. 3개월 임금총액에는 상여금·연차수당 등이 일정 비율로 포함될 수 있습니다.</p>
+      </details>
+
+      <details>
+        <summary>2026년 실업급여 상한액과 하한액은?</summary>
+        <p>2026년 1월 1일 이후 이직자는 1일 상한액 68,100원(기초일액 상한 113,500원의 60%), 하한액 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 2027년에는 최저임금이 10,700원으로 올라 하한액이 68,480원이 되는데, 상한액 개정이 확정되지 않아 하한액이 적용됩니다.</p>
+      </details>
+
+      <details>
+        <summary>전월세 전환율 법정 상한은 얼마인가요?</summary>
+        <p>주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리 3.25%가 적용되어 상한은 연 5.25%이고, 보증금 1억원을 월세로 바꾸면 월 43만 7,500원을 넘을 수 없습니다.</p>
+      </details>
+
+      <details>
+        <summary>중개보수(복비)는 매수인과 매도인이 각각 내나요?</summary>
+        <p>공인중개사법 시행규칙은 중개의뢰인 쌍방으로부터 각각 받을 수 있는 상한을 정합니다. 이 계산기의 결과는 한쪽이 부담하는 상한 금액입니다. 실제 보수는 상한 안에서 중개사와 협의해 정하고, 중개사무소가 일반과세자면 부가세 10%가 따로 붙습니다.</p>
+      </details>
+
+      <details>
+        <summary>주택 취득세율은 얼마인가요?</summary>
+        <p>1주택 유상취득은 6억원 이하 1%, 6억원 초과 9억원 이하 1~3% 구간식, 9억원 초과 3%입니다. 조정대상지역 2주택·비조정지역 3주택은 8%, 조정대상지역 3주택 이상·비조정지역 4주택 이상은 12% 중과이며, 여기에 지방교육세와 농어촌특별세(전용 85㎡ 초과)가 붙습니다.</p>
+      </details>
+
+      <details>
+        <summary>계산 결과를 그대로 신고나 계약에 써도 되나요?</summary>
+        <p>모든 결과는 공개된 법령과 고시를 반영한 참고용 추정치입니다. 실제 급여 공제, 연말정산, 세액, 중개보수는 회사 규정, 개인 공제 항목, 지방자치단체 판단에 따라 달라집니다. 계약·신고 전에는 홈택스, 위택스, 고용24, 관할 행정기관에서 최종 확인하세요.</p>
+      </details>
+
+      <details>
+        <summary>주휴수당은 언제, 얼마나 나오나요?</summary>
+        <p>1주 소정근로시간이 15시간 이상이고 그 주의 근로일을 모두 채운 경우 발생합니다. 금액은 (1주 소정근로시간 ÷ 40) × 8시간 × 시급으로, 주 40시간 근무자는 8시간분, 주 20시간 근무자는 4시간분이 붙습니다. 2027년 최저시급 10,700원이면 주 15시간 이상 근무 시 주휴수당은 시간에 비례해 계산됩니다.</p>
+      </details>
+
+      <details>
+        <summary>로또 당첨금에는 세금이 얼마나 붙나요?</summary>
+        <p>당첨금 200만원 이하는 비과세, 200만원 초과 3억원 이하는 22%(소득세 20% + 지방소득세 2%), 3억원을 넘으면 33%(소득세 30% + 지방소득세 3%)가 원천징수됩니다. 20억원에 당첨되면 세금 6억6,000만원을 떼고 13억4,000만원을 받습니다.</p>
+      </details>
+
+      <details>
+        <summary>BMI 비만 기준은 어떻게 되나요?</summary>
+        <p>대한비만학회 기준으로 18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 비만 전단계, 25~29.9 1단계 비만, 30~34.9 2단계 비만, 35 이상 3단계 비만입니다. 세계보건기구(WHO)가 25 이상을 비만으로 보는 것과 달리 한국은 23부터 비만 전단계로 봅니다.</p>
+      </details>
+
+      <details>
+        <summary>글자수 바이트는 왜 UTF-8과 EUC-KR이 다른가요?</summary>
+        <p>UTF-8은 한글 한 글자를 3바이트로, EUC-KR은 2바이트로 셉니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 자기소개서나 관공서 입력창이 “한글 2바이트” 기준이면 EUC-KR 값을, 해외 서비스나 API 제한이면 UTF-8 값을 확인하세요.</p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-brand">한눈계산</p>
+    <p class="footer-txt">2026–2027년 공개 법령·고시 기준 · 참고용 계산기입니다. 투자·세무·법률 자문이 아닙니다.</p>
+    <p class="footer-txt">요율 출처: 국민연금법, 국민건강보험법·노인장기요양보험법, 고용산재보험료징수법, 소득세법, 조세특례제한법, 지방세법, 공인중개사법 시행규칙, 주택임대차보호법.</p>
+    <p class="footer-txt small">© 2026 한눈계산</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
