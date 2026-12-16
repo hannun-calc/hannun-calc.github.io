@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한눈계산 소개 — 무엇을 어떻게 계산하나 | 한눈계산</title>
+<meta name="description" content="한눈계산은 2026~2027년 공개된 법령·고시 요율을 그대로 반영한 한국형 생활 계산기 16종입니다. 계산 근거, 갱신 주기, 운영 방식과 한계를 소개합니다.">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://hannun-calc.github.io/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="한눈계산 소개 — 무엇을 어떻게 계산하나">
+<meta property="og:description" content="법정 요율을 그대로 반영한 계산기 16종. 계산 근거와 갱신 주기를 소개합니다.">
+<meta property="og:url" content="https://hannun-calc.github.io/about.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="header">
+  <div class="header-in wrap">
+    <a class="brand" href="index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="doc-nav" aria-label="문서 목차">
+      <a href="index.html">계산기</a>
+      <a href="about.html" aria-current="page">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+
+    <article class="card doc">
+      <h1 class="section-title">한눈계산 소개</h1>
+      <p class="section-lead">급여명세서, 부동산 계약서, 카드 명세서를 앞에 두고 "이게 맞나?" 싶을 때가 많습니다. 한눈계산은 그 확인을 한 화면에서 끝내려고 만든 무료 계산기 모음입니다.</p>
+
+      <h2>무엇을 할 수 있나</h2>
+      <p>2026~2027년에 실제로 적용되는 법정 요율을 넣은 계산기 <strong>16종</strong>을 다섯 갈래로 묶었습니다.</p>
+      <ul>
+        <li><strong>실수령액</strong> — 연봉·월급 실수령액(2026/2027 요율 선택)</li>
+        <li><strong>연말정산·퇴직</strong> — 신용카드 소득공제, 퇴직금, 실업급여(구직급여)</li>
+        <li><strong>대출·부동산</strong> — 대출 이자 3가지 상환방식 비교, 전월세 전환, 부동산 중개보수, 주택 취득세</li>
+        <li><strong>주식·예적금</strong> — 물타기 평단가, 예적금 단리·월복리</li>
+        <li><strong>생활·유틸</strong> — 단가 비교·할인율, 부가세, D-Day·만 나이, 글자수·바이트, BMI·기초대사량·권장칼로리, 주행 유류비, 시급·주휴수당·로또 실수령</li>
+      </ul>
+      <p>값을 넣으면 새로고침 없이 바로 계산되고, 결과마다 "왜 이 금액이 나왔는지" 근거를 함께 보여 줍니다. 결과는 복사 버튼으로 바로 옮길 수 있습니다.</p>
+
+      <h2>숫자의 근거</h2>
+      <p>감으로 맞춘 값이 아니라, 법령과 고시를 확인해 넣었습니다. 주요 근거는 다음과 같습니다.</p>
+      <ul>
+        <li><strong>4대보험</strong> — 국민연금법(2026년 4.75% → 2027년 5.0%, 법률 제20903호 부칙), 국민건강보험법(2026년 7.19% 동결), 노인장기요양보험법(2027년 건강보험료의 13.90%), 고용산재보험료징수법(실업급여 0.9% → 2027년 1.0% 개정안)</li>
+        <li><strong>소득세</strong> — 소득세법 제55조 8구간 기본세율, 제47조 근로소득공제, 제59조 근로소득세액공제, 제59조의2 자녀세액공제</li>
+        <li><strong>카드 소득공제</strong> — 조세특례제한법 제126조의2(총급여 25% 문턱, 결제수단별 15·30·40% 공제율, 기본·추가 한도)</li>
+        <li><strong>퇴직금·실업급여</strong> — 근로기준법 제34조, 근로자퇴직급여 보장법, 고용보험법 제46조·별표 1(2026년 상한 68,100원, 2027년 하한 68,480원)</li>
+        <li><strong>전월세 전환</strong> — 주택임대차보호법 제7조의2(법정 상한 = 연 10%와 기준금리+2%p 중 낮은 값)</li>
+        <li><strong>중개보수</strong> — 공인중개사법 시행규칙 제20조 별표 1·2(구간별 상한요율과 한도액)</li>
+        <li><strong>취득세</strong> — 지방세법 제11조·제13조의2(1주택 1~3% 구간식, 다주택 8·12% 중과, 지방교육세·농어촌특별세)</li>
+        <li><strong>생활 계산</strong> — 대한비만학회 BMI 기준, Mifflin-St Jeor 기초대사량 식, 근로기준법 제55조 주휴수당, 소득세법상 기타소득 원천징수율(로또)</li>
+      </ul>
+      <p class="note">요율과 기준은 바뀝니다. 한눈계산은 12월 말(다음 해 보험료율·최저임금)과 7월 초(국민연금 기준소득월액 상·하한)에 정기적으로 값을 확인해 갱신합니다. 페이지 아래 기준일도 함께 표시합니다.</p>
+
+      <h2>어떻게 운영하나</h2>
+      <ul>
+        <li>회원가입 없이 무료로 씁니다. 계산기 입력값은 브라우저 안에서만 처리되고 어디에도 저장되지 않습니다.</li>
+        <li>서버와 데이터베이스 없이 정적 페이지로 운영해, 개인정보를 받아 둘 곳을 만들지 않았습니다.</li>
+        <li>운영 비용은 페이지에 표시되는 광고 수익으로 충당합니다. 광고 작동 방식은 <a href="privacy.html">개인정보처리방침</a>에 적어 두었습니다.</li>
+      </ul>
+
+      <h2>한계와 주의</h2>
+      <p>실수령액은 연말정산 기준 연간 세액을 12로 나눈 근사치이고, 실제 원천징수는 간이세액표와 부양가족 신고에 따라 달라집니다. 취득세는 취득가액 기준이며 시가표준액·지분 취득 같은 예외를 반영하지 않습니다. 모든 결과는 참고용이며 세무·법률·투자 자문이 아닙니다. 계약이나 신고 전에는 홈택스, 위택스, 고용24, 관할 행정기관에서 최종 확인하세요.</p>
+
+      <h2>문의</h2>
+      <p>계산 결과가 이상하거나 요율이 바뀐 것을 발견하시면 <a href="https://github.com/hannun-calc/hannun-calc.github.io/issues" target="_blank" rel="noopener">저장소 이슈 게시판</a>에 남겨 주세요. 확인 후 반영하겠습니다.</p>
+
+      <p class="note"><a href="index.html">계산기 16종 바로 쓰기 →</a> · <a href="guide/insurance-2027.html">2027년 4대보험 요율 정리 읽기</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-brand">한눈계산</p>
+    <p class="footer-txt">2026–2027년 공개 법령·고시 기준 · 참고용 계산기입니다. 투자·세무·법률 자문이 아닙니다.</p>
+    <p class="footer-txt"><a href="index.html">계산기</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-16</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var saved = null;
+  try { saved = localStorage.getItem('hannun-theme'); } catch (e) {}
+  var initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(initial === 'dark'));
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      btn.setAttribute('aria-pressed', String(next === 'dark'));
+      try { localStorage.setItem('hannun-theme', next); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

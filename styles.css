@@ -328,6 +328,24 @@ input[type="date"] { -webkit-appearance: none; appearance: none; }
 .footer-brand { font-weight: 800; color: var(--sub); font-size: 15px; }
 .footer-txt { margin-top: 6px; font-size: 12.5px; line-height: 1.7; }
 .footer-txt.small { margin-top: 14px; opacity: .8; }
+.footer-txt a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- document pages (소개·개인정보처리방침) ---------- */
+.doc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.doc-nav a {
+  display: inline-block; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  color: var(--sub); background: var(--surface); border: 1px solid var(--line); text-decoration: none;
+}
+.doc-nav a[aria-current="page"] { color: var(--brand-deep); background: var(--brand-weak); border-color: transparent; }
+.doc { margin-top: 14px; }
+.doc h1.section-title { margin-top: 0; font-size: 24px; }
+.doc h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 30px 0 10px; }
+.doc p { font-size: 14.5px; color: var(--sub); line-height: 1.85; margin: 10px 0; }
+.doc ul { margin: 10px 0 10px; padding-left: 20px; }
+.doc li { font-size: 14.5px; color: var(--sub); line-height: 1.85; margin: 6px 0; }
+.doc strong { color: var(--text); font-weight: 700; }
+.doc a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
+.doc .note { color: var(--hint); font-size: 13px; }
 
 /* ---------- toast ---------- */
 .toast {
@@ -343,6 +361,9 @@ input[type="date"] { -webkit-appearance: none; appearance: none; }
 @media (max-width: 380px) {
   .wrap { padding: 0 14px; }
   .card { padding: 18px; border-radius: 20px; }
+  .doc h1.section-title { font-size: 21px; }
+  .doc h2 { font-size: 16px; margin-top: 26px; }
+  .doc p, .doc li { font-size: 14px; }
   .only-m { display: block; }
   .tab { padding: 10px 13px; font-size: 14px; }
 }

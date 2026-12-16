@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 실수령액 계산기 · 연말정산 카드공제 · 취득세·중개보수 | 한눈계산</title>
-<meta name="description" content="2026~2027년 개정 요율을 반영한 무료 계산기 13종. 연봉 실수령액, 연말정산 카드 소득공제, 퇴직금·실업급여, 대출 이자, 전월세 전환, 중개보수, 취득세, 주식 물타기, 예적금 이자, 단가 비교, 부가세, D-Day·만 나이, 글자수·바이트를 한 화면에서 바로 계산합니다.">
+<meta name="description" content="2026~2027년 개정 요율을 반영한 무료 계산기 16종. 연봉 실수령액, 연말정산 카드 소득공제, 퇴직금·실업급여, 대출 이자, 전월세 전환, 중개보수, 취득세, 주식 물타기, 예적금 이자, 단가 비교, 부가세, D-Day·만 나이, 글자수·바이트, BMI·기초대사량, 주행 유류비, 시급·주휴수당을 한 화면에서 바로 계산합니다.">
 <meta name="keywords" content="실수령액 계산기, 연봉 계산기, 4대보험, 연말정산 카드공제, 퇴직금 계산기, 실업급여 계산기, 대출 이자 계산기, 전월세 전환율, 중개보수 계산기, 취득세 계산기, 물타기 계산기, 예적금 이자 계산기, 부가세 계산기, 만 나이 계산기, 글자수 세기, 바이트 계산">
 <meta name="author" content="한눈계산">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -13,18 +13,19 @@
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한눈계산">
-<meta property="og:title" content="2027 실수령액부터 복비·취득세까지, 계산기 13종 한눈에">
+<meta property="og:title" content="2027 실수령액부터 복비·취득세까지, 계산기 16종 한눈에">
 <meta property="og:description" content="2026~2027년 법정 요율 그대로 반영. 실수령액·카드공제·퇴직금·실업급여·대출이자·전월세·중개보수·취득세·물타기·예적금·단가·부가세·만나이·글자수를 즉시 계산합니다.">
-<meta property="og:url" content="https://hannun-calc.github.io/">
 <meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2027 실수령액부터 복비·취득세까지, 계산기 13종">
+<meta name="twitter:title" content="2027 실수령액부터 복비·취득세까지, 계산기 16종">
 <meta name="twitter:description" content="2026~2027년 법정 요율 반영. 입력하면 바로 결과가 나오는 한국형 계산기 모음.">
 <meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<!-- 배포 주소: https://hannun-calc.github.io/ -->
 <link rel="canonical" href="https://hannun-calc.github.io/">
+<meta property="og:url" content="https://hannun-calc.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.svg">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +40,7 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "ko",
-      "description": "2026~2027년 국민연금·건강보험·장기요양·고용보험 요율과 소득세법, 조세특례제한법, 지방세법, 공인중개사법 기준을 반영한 한국형 생활 계산기 13종.",
+      "description": "2026~2027년 국민연금·건강보험·장기요양·고용보험 요율과 소득세법, 조세특례제한법, 지방세법, 공인중개사법 기준을 반영한 한국형 생활 계산기 16종.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "2027 연봉·월급 실수령액",
@@ -54,7 +55,10 @@
         "단가 비교와 할인율",
         "부가세 역산",
         "D-Day·만 나이",
-        "글자수·바이트"
+        "글자수·바이트",
+        "BMI·기초대사량·권장칼로리",
+        "주행 유류비",
+        "시급·주휴수당·로또 실수령"
       ]
     },
     {
@@ -1345,7 +1349,8 @@
     <p class="footer-brand">한눈계산</p>
     <p class="footer-txt">2026–2027년 공개 법령·고시 기준 · 참고용 계산기입니다. 투자·세무·법률 자문이 아닙니다.</p>
     <p class="footer-txt">요율 출처: 국민연금법, 국민건강보험법·노인장기요양보험법, 고용산재보험료징수법, 소득세법, 조세특례제한법, 지방세법, 공인중개사법 시행규칙, 주택임대차보호법.</p>
-    <p class="footer-txt small">© 2026 한눈계산</p>
+    <p class="footer-txt"><a href="about.html">사이트 소개</a> · <a href="guide/insurance-2027.html">2027년 4대보험 요율</a> · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-16</p>
   </div>
 </footer>
 
