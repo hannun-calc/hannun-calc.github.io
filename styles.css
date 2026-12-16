@@ -122,6 +122,8 @@ input, textarea { font: inherit; color: inherit; }
   display: grid; place-items: center; background: var(--surface); color: var(--hint);
   font-size: 11px; letter-spacing: .16em; font-weight: 700;
 }
+/* 애드센스 미승인 상태: 점선 자리표시자는 화면에 내보내지 않는다(승인 뒤 add_adsense.py가 실제 광고로 교체) */
+.ad-slot[aria-hidden="true"] { display: none; }
 
 /* ---------- tabs ---------- */
 .tabs {
