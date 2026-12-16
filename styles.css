@@ -124,6 +124,8 @@ input, textarea { font: inherit; color: inherit; }
 }
 /* 애드센스 미승인 상태: 점선 자리표시자는 화면에 내보내지 않는다(승인 뒤 add_adsense.py가 실제 광고로 교체) */
 .ad-slot[aria-hidden="true"] { display: none; }
+/* 광고가 채워지지 않은 빈 슬롯은 빈 공간을 남기지 않게 접는다(광고가 채워지면 data-ad-status가 filled로 바뀌어 다시 보임) */
+ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 
 /* ---------- tabs ---------- */
 .tabs {
