@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>글자수·바이트 계산기 — 공백 제외·UTF-8·EUC-KR | 한눈계산</title>
+<meta name="description" content="자기소개서·이력서·블로그 글자수를 실시간으로 세고 UTF-8·EUC-KR 바이트를 계산합니다. 공백 포함·제외, 단어 수, 줄 수까지 한 번에.">
+<meta name="keywords" content="글자수 세기 바이트 계산기 자기소개서 이력서 원고지 UTF-8 EUC-KR 공백 제외">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://hannun-calc.github.io/calc/text-bytes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="글자수·바이트 계산기 — 공백 제외·UTF-8·EUC-KR | 한눈계산">
+<meta property="og:description" content="자기소개서·이력서·블로그 제한 글자 수를 실시간으로 확인합니다. 공백 제외 글자수와 바이트까지 함께 보여 줍니다.">
+<meta property="og:url" content="https://hannun-calc.github.io/calc/text-bytes.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수·바이트 계산기 — 공백 제외·UTF-8·EUC-KR | 한눈계산">
+<meta name="twitter:description" content="자기소개서·이력서·블로그 제한 글자 수를 실시간으로 확인합니다. 공백 제외 글자수와 바이트까지 함께 보여 줍니다.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1764391546108983" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "글자수·바이트 | 한눈계산",
+      "url": "https://hannun-calc.github.io/calc/text-bytes.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (browser)",
+      "inLanguage": "ko",
+      "description": "자기소개서·이력서·블로그 글자수를 실시간으로 세고 UTF-8·EUC-KR 바이트를 계산합니다. 공백 포함·제외, 단어 수, 줄 수까지 한 번에.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "한눈계산",
+        "url": "https://hannun-calc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "글자수는 공백을 포함하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "채용·공모전 양식은 보통 공백을 포함한 글자수를 셉니다. 이 계산기는 공백 포함과 공백 제외를 모두 보여 주니 지원처 기준에 맞춰 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "UTF-8과 EUC-KR 바이트는 왜 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UTF-8은 한글 한 글자를 3바이트로, EUC-KR은 2바이트로 셉니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 관공서 ‘한글 2바이트’ 기준이면 EUC-KR 값을 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한글 500자면 몇 바이트인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공백과 영문·숫자가 섞여 있어 정확히는 입력해 봐야 합니다. 한글만 500자라면 EUC-KR 1,000바이트, UTF-8 1,500바이트입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원고지 매수는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원고지 1매는 보통 200자 기준입니다. 공백 포함 글자수를 200으로 나누면 필요한 원고지 매수(올림)를 알 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원고지 매수는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원고지 1매는 200자 기준이므로 공백 포함 글자수를 200으로 나눈 값(올림)이 필요한 매수입니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "한눈계산",
+          "item": "https://hannun-calc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활·유틸",
+          "item": "https://hannun-calc.github.io/index.html#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "글자수·바이트",
+          "item": "https://hannun-calc.github.io/calc/text-bytes.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc-page="text">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html#tools">계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../methodology.html">계산 기준</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>생활·유틸</span><span aria-hidden="true">/</span><strong>글자수·바이트</strong></nav>
+    <header class="page-head">
+      <span class="pill cat-life">생활·유틸</span>
+      <h1>글자수 · 바이트 세기</h1>
+      <p class="page-lead">자기소개서·이력서·블로그 제한 글자 수를 실시간으로 확인합니다. 공백 제외 글자수와 바이트까지 함께 보여 줍니다.</p>
+      <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
+    </header>
+
+    <div class="panel-host">
+<section class="panel" id="calc-text" data-calc="text" data-tab="tab5" data-label="글자수·바이트">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">글자수 · 바이트 세기</h2>
+              <p class="card-desc">자기소개서·이력서·블로그 제한 글자 수를 실시간으로 확인합니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="text-input">내용</label>
+              <textarea class="area" id="text-input" rows="9" placeholder="여기에 붙여넣으면 바로 세어 줍니다.">안녕하세요. 한눈계산입니다. 글자수와 바이트를 한 번에 세어 보세요.</textarea>
+              <div class="chips">
+                <button type="button" class="chip" id="text-copy">한 번에 복사</button>
+                <button type="button" class="chip" id="text-clear">지우기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">공백 포함 글자수</p>
+            <p class="result-num" id="text-main">0자</p>
+            <p class="result-sub" id="text-sub">공백 제외 0자</p>
+            <p class="insight" id="calc-insight" aria-live="polite"></p><div class="rows" id="text-rows"></div>
+            <p class="note">EUC-KR 기준은 한글·한자 2바이트, 영문·숫자·공백 1바이트로 계산합니다. 완성형이 아닌 문자는 실제 바이트와 다를 수 있습니다.</p>
+            <div class="actions">
+      <button class="btn" type="button" data-copy="text">결과 복사</button>
+      <div class="actions-row">
+        <button class="btn ghost" type="button" id="share-link">조건 링크 복사</button>
+        <button class="btn ghost" type="button" id="calc-reset">초기화</button>
+      </div>
+    </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <article class="content doc">
+<h2>UTF-8과 EUC-KR, 바이트 수가 다르게 세어져요</h2>
+<p>글자수 제한은 대부분 ‘공백 포함’ 글자수 기준이지만, 관공서 입력창이나 일부 기업 양식은 ‘한글 2바이트’ 기준(EUC-KR)을 씁니다. UTF-8은 한글 한 글자를 <strong>3바이트</strong>, EUC-KR은 <strong>2바이트</strong>로 셉니다. 영문·숫자·공백은 두 방식 모두 1바이트예요.</p>
+<p>이 계산기는 입력하는 즉시 공백 포함·제외 글자수, 단어 수, 줄 수, UTF-8·EUC-KR 바이트, UTF-16 바이트를 보여 줍니다. 아래 ‘한 번에 복사’로 내 글을 그대로 클립보드에 옮길 수 있어요.</p>
+<div class="callout tip"><strong>핵심 한 줄</strong> 자기소개서 ‘1,000자 이내’는 보통 공백을 포함한 글자 수예요. 띄어쓰기까지 포함해 세고, 여유 있게 900~980자로 맞추는 게 안전해요.</div>
+<h2>자기소개서·이력서 글자수 맞추기 팁</h2>
+<ul>
+<li><strong>‘공백 포함’이 기본</strong> — 대부분의 채용 사이트는 공백을 포함한 글자수를 셉니다. 공백 제외 기준은 별도로 안내된 경우에만 쓰세요.</li>
+<li><strong>문장을 다듬는 순서</strong> — 먼저 내용을 쓰고, 글자수를 확인한 뒤 중복 표현을 줄이면 분량을 맞추기 쉽습니다.</li>
+<li><strong>EUC-KR 2바이트 기준</strong> — 관공서·일부 기업 양식이 ‘한글 2바이트’를 쓰면 EUC-KR 값을 확인하세요. 한글 1,000자면 2,000바이트입니다.</li>
+<li><strong>줄바꿈 포함</strong> — 한 줄 띄어쓰기도 글자수에 포함됩니다. 단락 간격을 줄이면 글자수를 절약할 수 있어요.</li>
+</ul>
+
+<h2>글자수 제한 기준 참고</h2>
+<div class="table-wrap"><table class="rate-table">
+<thead><tr><th>용도</th><th>기준</th><th>확인 포인트</th></tr></thead>
+<tbody>
+<tr><td>자기소개서</td><td>보통 1,000자·2,000자 이내</td><td>공백 포함 기준, 기업별 확인</td></tr>
+<tr><td>원고지</td><td>1매 200자</td><td>공백 포함 200자 기준</td></tr>
+<tr><td>관공서 ‘한글 2바이트’ 입력</td><td>EUC-KR 1글자 = 2바이트</td><td>영문·숫자는 1바이트</td></tr>
+<tr><td>해외 서비스·API</td><td>UTF-8 1글자 = 3바이트</td><td>이모지 등은 더 클 수 있음</td></tr>
+</tbody></table></div>
+<p class="note">위 기준은 일반적인 가이드이며, 실제 제한은 지원처·플랫폼마다 다를 수 있으니 입력란 안내를 우선 확인하세요.</p>
+    </article>
+
+    <section class="sec" aria-labelledby="sim-title">
+      <h2 class="section-title" id="sim-title">예시 문장의 글자수·바이트</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">문장</th><th scope="col">공백 포함</th><th scope="col">공백 제외</th><th scope="col">단어</th><th scope="col">UTF-8</th><th scope="col">EUC-KR</th></tr></thead><tbody><tr><th scope="row">안녕하세요. 한눈계산입니다.</th><td>15자</td><td>14자</td><td>2개</td><td>39 B</td><td>27 B</td></tr><tr><th scope="row">제 이름은 김철수입니다. 잘 부탁드립니다.</th><td>23자</td><td>19자</td><td>5개</td><td>57 B</td><td>40 B</td></tr></tbody></table></div><p class="note">UTF-8은 한글 3바이트, EUC-KR은 한글 2바이트로 계산합니다. 완성형이 아닌 문자는 실제 인코딩 바이트와 다를 수 있습니다.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details><summary>글자수는 공백을 포함하나요?</summary><p>채용·공모전 양식은 보통 공백을 포함한 글자수를 셉니다. 이 계산기는 공백 포함과 공백 제외를 모두 보여 주니 지원처 기준에 맞춰 확인하세요.</p></details>
+<details><summary>UTF-8과 EUC-KR 바이트는 왜 다른가요?</summary><p>UTF-8은 한글 한 글자를 3바이트로, EUC-KR은 2바이트로 셉니다. 영문·숫자·공백은 두 방식 모두 1바이트입니다. 관공서 ‘한글 2바이트’ 기준이면 EUC-KR 값을 보세요.</p></details>
+<details><summary>한글 500자면 몇 바이트인가요?</summary><p>공백과 영문·숫자가 섞여 있어 정확히는 입력해 봐야 합니다. 한글만 500자라면 EUC-KR 1,000바이트, UTF-8 1,500바이트입니다.</p></details>
+<details><summary>원고지 매수는 어떻게 계산하나요?</summary><p>원고지 1매는 보통 200자 기준입니다. 공백 포함 글자수를 200으로 나누면 필요한 원고지 매수(올림)를 알 수 있어요.</p></details>
+<details><summary>원고지 매수는 어떻게 계산하나요?</summary><p>원고지 1매는 200자 기준이므로 공백 포함 글자수를 200으로 나눈 값(올림)이 필요한 매수입니다.</p></details>
+    </section>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <h2 class="section-title" id="rel-title">이어서 보면 좋은 계산기·가이드</h2>
+      <div class="related-grid"><a class="rel-card" href="../calc/unit-price-discount.html"><span class="pill cat-life">생활·유틸</span><strong>단가 비교·할인율</strong><span>용량이 다른 두 상품의 단가 비교와 할인율 계산</span></a><a class="rel-card" href="../calc/dday-age.html"><span class="pill cat-life">생활·유틸</span><strong>D-Day·만 나이</strong><span>목표일까지 남은 날과 만 나이·연 나이·띠</span></a><a class="rel-card" href="../calc/bmi-calorie.html"><span class="pill cat-life">생활·유틸</span><strong>BMI·칼로리</strong><span>대한비만학회 BMI 기준과 기초대사량·권장 칼로리</span></a><a class="rel-card" href="../calc/vat.html"><span class="pill cat-pay">급여·세금</span><strong>부가세 VAT</strong><span>공급가액과 부가세 10%를 더하거나 포함 금액에서 거꾸로 분리</span></a></div>
+    </section>
+
+    <section class="doc sources">
+      <h2 class="section-title">계산 근거</h2>
+      <ul><li>유니코드 UTF-8 인코딩 규칙</li><li>완성형 한글(EUC-KR) 2바이트 코드</li></ul>
+      <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">한눈계산</p>
+        <p class="footer-txt">2026–2027년 공개 법령·고시를 반영한 무료 생활 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+        <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-31 · 투자·세무·법률 자문이 아닙니다.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">바로가기</p>
+        <a href="../index.html#tools">계산기 전체</a>
+        <a href="../index.html#guides">실전 가이드</a>
+        <a href="../methodology.html">계산 기준·출처</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">오류 제보·문의</p>
+        <a href="mailto:sexy.gold.teddy@gmail.com">sexy.gold.teddy@gmail.com</a>
+        <p class="footer-txt small">요율이 바뀌었거나 계산 결과가 이상하면 메일로 알려 주세요. 확인 후 반영합니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../calc/core.js" defer></script>
+<script src="../calc/engine.js" defer></script>
+</body>
+</html>

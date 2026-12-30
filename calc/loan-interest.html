@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대출 이자 계산기 — 원리금균등·원금균등·만기일시 비교 | 한눈계산</title>
+<meta name="description" content="대출 원금·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다. 원리금균등, 원금균등, 만기일시를 막대로 나란히 비교해 가장 유리한 방식을 찾아보세요.">
+<meta name="keywords" content="대출 이자 계산기 원리금균등 원금균등 만기일시 주택담보대출 신용대출 월 상환액">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://hannun-calc.github.io/calc/loan-interest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="대출 이자 계산기 — 원리금균등·원금균등·만기일시 비교 | 한눈계산">
+<meta property="og:description" content="같은 금리라도 상환 방식에 따라 총이자가 달라집니다. 원리금균등·원금균등·만기일시를 한 화면에서 비교합니다.">
+<meta property="og:url" content="https://hannun-calc.github.io/calc/loan-interest.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대출 이자 계산기 — 원리금균등·원금균등·만기일시 비교 | 한눈계산">
+<meta name="twitter:description" content="같은 금리라도 상환 방식에 따라 총이자가 달라집니다. 원리금균등·원금균등·만기일시를 한 화면에서 비교합니다.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1764391546108983" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "대출 이자 비교 | 한눈계산",
+      "url": "https://hannun-calc.github.io/calc/loan-interest.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (browser)",
+      "inLanguage": "ko",
+      "description": "대출 원금·금리·기간으로 상환 방식별 월 상환액과 총이자를 비교합니다. 원리금균등, 원금균등, 만기일시를 막대로 나란히 비교해 가장 유리한 방식을 찾아보세요.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "한눈계산",
+        "url": "https://hannun-calc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "원리금균등과 원금균등 중 뭐가 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 금리·기간이면 원금균등이 총이자가 더 적습니다. 다만 첫 달 상환액이 가장 커서 초기 현금흐름이 빠듯하면 원리금균등이 편합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "만기일시는 언제 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "만기일에 목돈이 들어올 예정일 때 씁니다. 매달 이자만 내다가 만기에 원금을 한 번에 갚기 때문에 그 전까지는 월 부담이 가장 적지만, 총이자는 가장 많습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중도상환수수료는 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "은행별로 대출 잔액의 0.5~1.5%를 수수료로 받고, 대출 기간의 절반(예: 3년)이 지나면 면제하는 경우가 많습니다. 중도상환을 계획한다면 수수료 면제 기간과 금리를 함께 봐야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "변동금리와 고정금리는 어떻게 비교하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 입력한 금리가 만기까지 같다고 가정합니다. 변동금리라면 스트레스 DSR 기준 금리(예: +1.5%p)를 넣어 상환액이 얼마나 늘는지도 함께 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DSR 규제란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총부채원리금상환비율(DSR)은 연간 소득 대비 모든 대출의 원리금 상환액 비율입니다. 은행권은 보통 40%를 넘지 않도록 대출 한도를 정합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "한눈계산",
+          "item": "https://hannun-calc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "부동산·대출",
+          "item": "https://hannun-calc.github.io/index.html#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "대출 이자 비교",
+          "item": "https://hannun-calc.github.io/calc/loan-interest.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc-page="loan">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html#tools">계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../methodology.html">계산 기준</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>부동산·대출</span><span aria-hidden="true">/</span><strong>대출 이자 비교</strong></nav>
+    <header class="page-head">
+      <span class="pill cat-prop">부동산·대출</span>
+      <h1>대출 이자 · 상환 방식 비교 계산기</h1>
+      <p class="page-lead">같은 금리라도 상환 방식에 따라 총이자가 달라집니다. 원리금균등·원금균등·만기일시를 한 화면에서 비교합니다.</p>
+      <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
+    </header>
+
+    <div class="panel-host">
+<section class="panel" id="calc-loan" data-calc="loan" data-tab="tab3" data-label="대출 이자">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">대출 이자 계산</h2>
+              <p class="card-desc">같은 금리라도 상환 방식에 따라 총이자가 달라집니다.</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="loan-principal">대출 원금</label>
+              <div class="input-wrap">
+                <input class="money" id="loan-principal" inputmode="numeric" autocomplete="off" value="300,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="loan-principal">
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="50000000">+5,000만</button>
+                <button type="button" class="chip" data-add="100000000">+1억</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="loan-rate">연이율</label>
+                <div class="input-wrap small">
+                  <input class="num" id="loan-rate" inputmode="decimal" value="4.2">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="loan-years">기간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="loan-years" inputmode="decimal" value="30">
+                  <span class="suffix">년</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">상환 방식</span>
+              <div class="seg" role="group" data-seg="loan-type" aria-label="상환 방식">
+                <button type="button" class="seg-btn" data-v="equal" aria-selected="true">원리금균등</button>
+                <button type="button" class="seg-btn" data-v="principal" aria-selected="false">원금균등</button>
+                <button type="button" class="seg-btn" data-v="bullet" aria-selected="false">만기일시</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap" id="loan-first-cap">월 상환액</p>
+            <p class="result-num" id="loan-main">0원</p>
+            <p class="result-sub" id="loan-sub">총이자 0원</p>
+            <p class="insight" id="calc-insight" aria-live="polite"></p><div class="rows" id="loan-rows"></div>
+            <div class="cmp" id="loan-bars" aria-hidden="true"><div class="cmp-row"><span class="cmp-label">원리금균등</span><span class="cmp-track"><i class="cmp-fill"></i></span><span class="cmp-val">0원</span></div><div class="cmp-row"><span class="cmp-label">원금균등</span><span class="cmp-track"><i class="cmp-fill"></i></span><span class="cmp-val">0원</span></div><div class="cmp-row"><span class="cmp-label">만기일시</span><span class="cmp-track"><i class="cmp-fill"></i></span><span class="cmp-val">0원</span></div></div><p class="result-cap mt">상환 방식별 총이자</p>
+            <div class="rows" id="loan-compare"></div>
+            <p class="note" id="loan-note"></p>
+            <div class="actions">
+      <button class="btn" type="button" data-copy="loan">결과 복사</button>
+      <div class="actions-row">
+        <button class="btn ghost" type="button" id="share-link">조건 링크 복사</button>
+        <button class="btn ghost" type="button" id="calc-reset">초기화</button>
+      </div>
+    </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <article class="content doc">
+<h2>같은 금리, 상환 방식에 따라 총이자가 달라져요</h2>
+<p><strong>원리금균등</strong>은 매달 원금과 이자를 합쳐 같은 금액을 내는 방식으로, 초기에는 이자 비중이 크고 점점 원금 비중이 늘어납니다. <strong>원금균등</strong>은 원금을 매달 똑같이 나눠 내고 이자는 남은 원금에 붙어, 첫 달 상환액이 가장 많고 뒤로 갈수록 줄어듭니다. <strong>만기일시</strong>는 만기까지 이자만 내고 원금은 마지막에 한 번에 갚는 방식입니다.</p>
+<p>총이자는 일반적으로 <mark>원금균등 &lt; 원리금균등 &lt; 만기일시</mark> 순서로 적습니다. 원금을 빨리 갚을수록 이자가 덜 붙기 때문입니다.</p>
+<div class="callout formula"><strong>계산 공식</strong> 원리금균등 월 상환액 = P × r ÷ (1 − (1+r)<sup>−n</sup>) · 원금균등 월 이자 = 남은 원금 × r (r = 연이율 ÷ 12, n = 개월 수)</div>
+<div class="callout warn"><strong>꼭 확인</strong> 실제 대출에는 인지세, 중도상환수수료, 금리 변동(변동금리·혼합형)이 있어 스프레드가 달라질 수 있어요. 중도상환을 계획한다면 수수료 면제 기간도 함께 확인하세요.</div>
+<h2>대출 갈아타기 전에 확인할 5가지</h2>
+<ul>
+<li><strong>총이자 vs 월 상환액</strong> — 원금균등은 총이자가 가장 적지만 첫 달 부담이 큽니다.현금흐름이 빠듯하면 원리금균등이 편합니다.</li>
+<li><strong>중도상환수수료</strong> — 대출 잔액의 0.5~1.5%, 통상 3년 경과 후 면제됩니다. 갈아타기 비용까지 합쳐 비교하세요.</li>
+<li><strong>DSR·스트레스 금리</strong> — 변동금리는 스트레스 금리(+1.5%p 등)로 한도가 줄 수 있습니다. 계산기 연이율에 스트레스 금리를 넣어 상환액을 확인해 보세요.</li>
+<li><strong>인지세</strong> — 5천만원 초과 대출은 차주와 은행이 절반씩 부담합니다(최대 35만원).</li>
+<li><strong>금리 유형</strong> — 고정·변동·혼합형에 따라 미래 상환액이 달라집니다. 금리 상승기에 변동금리는 위험이 큽니다.</li>
+</ul>
+    </article>
+
+    <section class="sec" aria-labelledby="sim-title">
+      <h2 class="section-title" id="sim-title">대출 조건별 상환 방식 비교 (총이자)</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">조건</th><th scope="col">방식</th><th scope="col">월 상환액(첫 달)</th><th scope="col">총이자</th><th scope="col">총 상환액</th></tr></thead><tbody><tr><th scope="row">주택담보 3억·4.2%·30년</th><td>원리금균등</td><td>1,467,052원</td><td>228,138,548원</td><td>528,138,548원</td></tr><tr class="best-row"><th scope="row">주택담보 3억·4.2%·30년 <span class="badge best">가장 유리</span></th><td>원금균등</td><td>1,883,333원</td><td>189,525,000원</td><td>489,525,000원</td></tr><tr><th scope="row">주택담보 3억·4.2%·30년</th><td>만기일시</td><td>1,050,000원</td><td>378,000,000원</td><td>678,000,000원</td></tr><tr><th scope="row">신용대출 5천만·6.5%·5년</th><td>원리금균등</td><td>978,307원</td><td>8,698,445원</td><td>58,698,445원</td></tr><tr class="best-row"><th scope="row">신용대출 5천만·6.5%·5년 <span class="badge best">가장 유리</span></th><td>원금균등</td><td>1,104,167원</td><td>8,260,417원</td><td>58,260,417원</td></tr><tr><th scope="row">신용대출 5천만·6.5%·5년</th><td>만기일시</td><td>270,833원</td><td>16,250,000원</td><td>66,250,000원</td></tr></tbody></table></div><p class="note">월 단위 단리(연이율÷12) 기준이며 수수료·세금·금리 변동은 반영하지 않았습니다.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details><summary>원리금균등과 원금균등 중 뭐가 유리한가요?</summary><p>같은 금리·기간이면 원금균등이 총이자가 더 적습니다. 다만 첫 달 상환액이 가장 커서 초기 현금흐름이 빠듯하면 원리금균등이 편합니다.</p></details>
+<details><summary>만기일시는 언제 쓰나요?</summary><p>만기일에 목돈이 들어올 예정일 때 씁니다. 매달 이자만 내다가 만기에 원금을 한 번에 갚기 때문에 그 전까지는 월 부담이 가장 적지만, 총이자는 가장 많습니다.</p></details>
+<details><summary>중도상환수수료는 어떻게 다른가요?</summary><p>은행별로 대출 잔액의 0.5~1.5%를 수수료로 받고, 대출 기간의 절반(예: 3년)이 지나면 면제하는 경우가 많습니다. 중도상환을 계획한다면 수수료 면제 기간과 금리를 함께 봐야 합니다.</p></details>
+<details><summary>변동금리와 고정금리는 어떻게 비교하나요?</summary><p>이 계산기는 입력한 금리가 만기까지 같다고 가정합니다. 변동금리라면 스트레스 DSR 기준 금리(예: +1.5%p)를 넣어 상환액이 얼마나 늘는지도 함께 확인해 보세요.</p></details>
+<details><summary>DSR 규제란 무엇인가요?</summary><p>총부채원리금상환비율(DSR)은 연간 소득 대비 모든 대출의 원리금 상환액 비율입니다. 은행권은 보통 40%를 넘지 않도록 대출 한도를 정합니다.</p></details>
+    </section>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <h2 class="section-title" id="rel-title">이어서 보면 좋은 계산기·가이드</h2>
+      <div class="related-grid"><a class="rel-card" href="../calc/jeonse-monthly.html"><span class="pill cat-prop">부동산·대출</span><strong>전월세 전환율</strong><span>전세↔월세 전환 시 법정 상한 월세·환산 보증금 계산</span></a><a class="rel-card" href="../calc/acquisition-tax.html"><span class="pill cat-prop">부동산·대출</span><strong>주택 취득세</strong><span>취득가액·주택 수·조정대상지역으로 취득세·지방교육세·농특세 계산</span></a><a class="rel-card" href="../calc/deposit-savings.html"><span class="pill cat-invest">주식·투자</span><strong>예금·적금 이자</strong><span>예금·적금 단리·월복리 이자와 세후 수령액</span></a><a class="rel-card" href="../calc/brokerage-fee.html"><span class="pill cat-prop">부동산·대출</span><strong>부동산 중개보수(복비)</strong><span>매매·임대차·오피스텔·상가 중개보수 법정 상한</span></a></div>
+    </section>
+
+    <section class="doc sources">
+      <h2 class="section-title">계산 근거</h2>
+      <ul><li>은행·금융기관 대출 상환 방식(원리금균등·원금균등·만기일시) 표준 계산식</li><li>금융위원회 은행업감독규정 — 중도상환해약금</li></ul>
+      <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">한눈계산</p>
+        <p class="footer-txt">2026–2027년 공개 법령·고시를 반영한 무료 생활 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+        <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-31 · 투자·세무·법률 자문이 아닙니다.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">바로가기</p>
+        <a href="../index.html#tools">계산기 전체</a>
+        <a href="../index.html#guides">실전 가이드</a>
+        <a href="../methodology.html">계산 기준·출처</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">오류 제보·문의</p>
+        <a href="mailto:sexy.gold.teddy@gmail.com">sexy.gold.teddy@gmail.com</a>
+        <p class="footer-txt small">요율이 바뀌었거나 계산 결과가 이상하면 메일로 알려 주세요. 확인 후 반영합니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../calc/core.js" defer></script>
+<script src="../calc/engine.js" defer></script>
+</body>
+</html>

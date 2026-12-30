@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부동산 중개보수(복비) 계산기 — 매매·전월세 법정 상한 | 한눈계산</title>
+<meta name="description" content="주택 매매·임대차, 오피스텔, 상가·토지의 법정 상한 중개보수를 계산합니다. 월세는 보증금+월세×100으로 거래금액을 환산하고 부가세까지 반영합니다.">
+<meta name="keywords" content="부동산 중개보수 복비 중개수수료 매매 임대차 월세 오피스텔 상가 토지 상한요율">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://hannun-calc.github.io/calc/brokerage-fee.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="부동산 중개보수(복비) 계산기 — 매매·전월세 법정 상한 | 한눈계산">
+<meta property="og:description" content="공인중개사법 시행규칙 별표 1이 정한 상한요율입니다. 실제 보수는 이 안에서 협의해 정하고, 매수인과 매도인(임차인과 임대인)이 각각 부담합니다.">
+<meta property="og:url" content="https://hannun-calc.github.io/calc/brokerage-fee.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부동산 중개보수(복비) 계산기 — 매매·전월세 법정 상한 | 한눈계산">
+<meta name="twitter:description" content="공인중개사법 시행규칙 별표 1이 정한 상한요율입니다. 실제 보수는 이 안에서 협의해 정하고, 매수인과 매도인(임차인과 임대인)이 각각 부담합니다.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1764391546108983" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부동산 중개보수(복비) | 한눈계산",
+      "url": "https://hannun-calc.github.io/calc/brokerage-fee.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (browser)",
+      "inLanguage": "ko",
+      "description": "주택 매매·임대차, 오피스텔, 상가·토지의 법정 상한 중개보수를 계산합니다. 월세는 보증금+월세×100으로 거래금액을 환산하고 부가세까지 반영합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "한눈계산",
+        "url": "https://hannun-calc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부동산 중개보수(복비) 상한은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택 매매는 0.4~0.7%, 임대차는 0.3~0.6%이고 5천만원 미만 구간 등에는 한도액(매매 25만·80만원, 임대차 20만·30만원)이 있습니다. 월세는 보증금 + 월세×100으로 거래금액을 계산하고, 그 금액이 5천만원 미만이면 월세×70을 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중개보수는 매수인과 매도인이 각각 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공인중개사법 시행규칙은 중개의뢰인 쌍방으로부터 각각 받을 수 있는 상한을 정합니다. 이 계산기의 결과는 한쪽이 부담하는 상한 금액입니다. 실제 보수는 상한 안에서 협의해 정하고, 중개사무소가 일반과세자면 부가세 10%가 따로 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "오피스텔 중개보수는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전용 85㎡ 이하이면서 부엌·화장실·목욕시설을 갖춘 오피스텔은 주택 요율을 적용합니다. 매매 0.5%, 임대차 0.4%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상가·토지 중개보수는 어떻게 정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "거래금액의 0.9% 이내에서 중개사무소가 정한 요율을 적용합니다. 거래금액이 크면 협의 여지가 있으니 계약 전에 요율을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중개보수는 언제 지급하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원칙적으로 중개대상물에 관한 권리를 취득한 때(잔금일) 지급합니다. 계약 전에 지급 시점과 부가세 포함 여부를 확인하세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "한눈계산",
+          "item": "https://hannun-calc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "부동산·대출",
+          "item": "https://hannun-calc.github.io/index.html#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부동산 중개보수(복비)",
+          "item": "https://hannun-calc.github.io/calc/brokerage-fee.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc-page="broker">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html#tools">계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../methodology.html">계산 기준</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>부동산·대출</span><span aria-hidden="true">/</span><strong>부동산 중개보수(복비)</strong></nav>
+    <header class="page-head">
+      <span class="pill cat-prop">부동산·대출</span>
+      <h1>부동산 중개보수(복비) 계산기</h1>
+      <p class="page-lead">공인중개사법 시행규칙 별표 1이 정한 상한요율입니다. 실제 보수는 이 안에서 협의해 정하고, 매수인과 매도인(임차인과 임대인)이 각각 부담합니다.</p>
+      <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
+    </header>
+
+    <div class="panel-host">
+<section class="panel" id="calc-broker" data-calc="broker" data-tab="tab3" data-label="중개보수">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">부동산 중개보수(복비)</h2>
+              <p class="card-desc">공인중개사법 시행규칙 별표 1이 정한 상한요율입니다. 실제 보수는 이 안에서 협의합니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">거래 종류</span>
+              <div class="seg" role="group" data-seg="broker-type" aria-label="거래 종류">
+                <button type="button" class="seg-btn" data-v="sale" aria-selected="true">매매</button>
+                <button type="button" class="seg-btn" data-v="lease" aria-selected="false">임대차</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">대상 물건</span>
+              <div class="seg" role="group" data-seg="broker-target" aria-label="대상 물건">
+                <button type="button" class="seg-btn" data-v="house" aria-selected="true">주택</button>
+                <button type="button" class="seg-btn" data-v="officetel" aria-selected="false">오피스텔</button>
+                <button type="button" class="seg-btn" data-v="other" aria-selected="false">상가·토지</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="broker-price" id="broker-price-label">매매가</label>
+              <div class="input-wrap">
+                <input class="money" id="broker-price" inputmode="numeric" autocomplete="off" value="600,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="broker-price">
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="100000000">+1억</button>
+              </div>
+            </div>
+
+            <div class="field" id="broker-monthly-field" hidden>
+              <label class="label" for="broker-monthly">월세</label>
+              <div class="input-wrap">
+                <input class="money" id="broker-monthly" inputmode="numeric" autocomplete="off" value="700,000">
+                <span class="suffix">원</span>
+              </div>
+              <p class="hint">거래금액 = 보증금 + 월세×100 (5천만원 미만이면 월세×70)</p>
+            </div>
+
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="broker-other-rate"><span></span>상가·토지 요율 직접 적용(0.9% 이내)</label>
+            </div>
+
+            <div class="field">
+              <label class="switch"><input type="checkbox" id="broker-vat"><span></span>부가세 10% 포함(일반과세자)</label>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">중개보수 상한 (한쪽 부담)</p>
+            <p class="result-num" id="broker-main">0원</p>
+            <p class="result-sub" id="broker-sub">상한요율 0%</p>
+            <p class="insight" id="calc-insight" aria-live="polite"></p><div class="rows" id="broker-rows"></div>
+            <p class="note" id="broker-note"></p>
+            <div class="actions">
+      <button class="btn" type="button" data-copy="broker">결과 복사</button>
+      <div class="actions-row">
+        <button class="btn ghost" type="button" id="share-link">조건 링크 복사</button>
+        <button class="btn ghost" type="button" id="calc-reset">초기화</button>
+      </div>
+    </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <article class="content doc">
+<h2>복비는 ‘거래금액 × 상한요율’, 한도액도 있어요</h2>
+<p>주택 매매는 거래금액에 따라 0.4~0.7%, 임대차는 0.3~0.6%가 상한이고, 낮은 구간에는 한도액이 따로 있습니다. <strong>5천만원 미만 매매는 0.6%(한도 25만원), 5천만~2억원 미만은 0.5%(한도 80만원)</strong>, 임대차는 5천만원 미만 0.5%(한도 20만원)·1억원 미만 0.4%(한도 30만원)입니다.</p>
+<p>월세 계약은 <strong>보증금 + 월세 × 100</strong>으로 거래금액을 환산합니다. 다만 이 금액이 5천만원 미만이면 <mark>보증금 + 월세 × 70</mark>을 씁니다. 중개사무소가 일반과세자이면 부가세 10%가 따로 붙습니다.</p>
+<div class="callout tip"><strong>한 줄</strong> 중개보수는 ‘상한’이지 ‘정해진 요금’이 아니에요. 상한 안에서 협의해 정하고, 계약 전에 요율·부가세 포함 여부를 문서로 확인하세요.</div>
+<h2>중개보수(복비) 협의·분쟁 팁</h2>
+<ul>
+<li><strong>상한은 ‘최대치’</strong> — 법정 상한 안에서 협의해 정합니다. 시세 대비 상한 요율과 실제 관행을 비교해 보세요.</li>
+<li><strong>부가세 확인</strong> — 중개사무소가 일반과세자이면 보수에 10% 부가세가 붙습니다. ‘부가세 포함’인지 계약 전에 확인하세요.</li>
+<li><strong>지급 시점</strong> — 보수는 원칙적으로 중개대상물에 관한 권리를 취득한 때(잔금일) 지급합니다. 계약금만 낼 때 선지급을 요구받으면 확인하세요.</li>
+<li><strong>영수증·계산서</strong> — 중개보수를 냈으면 현금영수증이나 세금계산서를 받아 연말정산·비용 처리에 활용하세요.</li>
+</ul>
+    </article>
+
+    <section class="sec" aria-labelledby="sim-title">
+      <h2 class="section-title" id="sim-title">거래금액별 법정 상한 중개보수 (주택, 부가세 별도)</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">구분</th><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">중개보수 상한</th><th scope="col">부가세 포함</th></tr></thead><tbody><tr><th scope="row">매매</th><td>600,000,000원</td><td>0.4%</td><td>2,400,000원</td><td>2,640,000원</td></tr><tr><th scope="row">매매</th><td>1,200,000,000원</td><td>0.6%</td><td>7,200,000원</td><td>7,920,000원</td></tr><tr><th scope="row">매매</th><td>40,000,000원</td><td>0.6%</td><td>240,000원</td><td>264,000원</td></tr><tr><th scope="row">임대차(전세)</th><td>300,000,000원</td><td>0.3%</td><td>900,000원</td><td>990,000원</td></tr><tr><th scope="row">임대차(월세)</th><td>100,000,000원+월 700,000원 (170,000,000원)</td><td>0.3%</td><td>510,000원</td><td>561,000원</td></tr><tr><th scope="row">오피스텔 매매</th><td>250,000,000원</td><td>0.5%</td><td>1,250,000원</td><td>1,375,000원</td></tr></tbody></table></div><p class="note">공인중개사법 시행규칙 별표 1 상한요율 기준이며, 실제 보수는 상한 안에서 협의합니다.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details><summary>부동산 중개보수(복비) 상한은 어떻게 되나요?</summary><p>주택 매매는 0.4~0.7%, 임대차는 0.3~0.6%이고 5천만원 미만 구간 등에는 한도액(매매 25만·80만원, 임대차 20만·30만원)이 있습니다. 월세는 보증금 + 월세×100으로 거래금액을 계산하고, 그 금액이 5천만원 미만이면 월세×70을 씁니다.</p></details>
+<details><summary>중개보수는 매수인과 매도인이 각각 내나요?</summary><p>공인중개사법 시행규칙은 중개의뢰인 쌍방으로부터 각각 받을 수 있는 상한을 정합니다. 이 계산기의 결과는 한쪽이 부담하는 상한 금액입니다. 실제 보수는 상한 안에서 협의해 정하고, 중개사무소가 일반과세자면 부가세 10%가 따로 붙습니다.</p></details>
+<details><summary>오피스텔 중개보수는 얼마인가요?</summary><p>전용 85㎡ 이하이면서 부엌·화장실·목욕시설을 갖춘 오피스텔은 주택 요율을 적용합니다. 매매 0.5%, 임대차 0.4%입니다.</p></details>
+<details><summary>상가·토지 중개보수는 어떻게 정하나요?</summary><p>거래금액의 0.9% 이내에서 중개사무소가 정한 요율을 적용합니다. 거래금액이 크면 협의 여지가 있으니 계약 전에 요율을 확인하세요.</p></details>
+<details><summary>중개보수는 언제 지급하나요?</summary><p>원칙적으로 중개대상물에 관한 권리를 취득한 때(잔금일) 지급합니다. 계약 전에 지급 시점과 부가세 포함 여부를 확인하세요.</p></details>
+    </section>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <h2 class="section-title" id="rel-title">이어서 보면 좋은 계산기·가이드</h2>
+      <div class="related-grid"><a class="rel-card" href="../calc/acquisition-tax.html"><span class="pill cat-prop">부동산·대출</span><strong>주택 취득세</strong><span>취득가액·주택 수·조정대상지역으로 취득세·지방교육세·농특세 계산</span></a><a class="rel-card" href="../calc/jeonse-monthly.html"><span class="pill cat-prop">부동산·대출</span><strong>전월세 전환율</strong><span>전세↔월세 전환 시 법정 상한 월세·환산 보증금 계산</span></a><a class="rel-card" href="../calc/loan-interest.html"><span class="pill cat-prop">부동산·대출</span><strong>대출 이자 비교</strong><span>원리금균등·원금균등·만기일시 상환 방식별 총이자 비교</span></a><a class="rel-card" href="../guide/real-estate-tax-fee.html"><span class="pill cat-prop">가이드</span><strong>취득세·복비·전월세 전환</strong><span>집 계약 전에 필요한 세금·수수료 한 번에</span></a></div>
+    </section>
+
+    <section class="doc sources">
+      <h2 class="section-title">계산 근거</h2>
+      <ul><li>공인중개사법 제32조(보수)·시행규칙 제20조 별표 1·2</li><li>국토교통부 주택 중개보수 및 중개서비스 개선방안</li></ul>
+      <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">한눈계산</p>
+        <p class="footer-txt">2026–2027년 공개 법령·고시를 반영한 무료 생활 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+        <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-31 · 투자·세무·법률 자문이 아닙니다.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">바로가기</p>
+        <a href="../index.html#tools">계산기 전체</a>
+        <a href="../index.html#guides">실전 가이드</a>
+        <a href="../methodology.html">계산 기준·출처</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">오류 제보·문의</p>
+        <a href="mailto:sexy.gold.teddy@gmail.com">sexy.gold.teddy@gmail.com</a>
+        <p class="footer-txt small">요율이 바뀌었거나 계산 결과가 이상하면 메일로 알려 주세요. 확인 후 반영합니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../calc/core.js" defer></script>
+<script src="../calc/engine.js" defer></script>
+</body>
+</html>

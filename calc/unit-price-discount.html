@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단가 비교·할인율 계산기 — 100g당 가격·할인율 | 한눈계산</title>
+<meta name="description" content="용량과 가격이 다른 두 상품 중 어느 쪽이 싼지 100g·100ml·1개 기준 단가로 비교하고, 정가와 판매가로 할인율을 계산합니다.">
+<meta name="keywords" content="단가 비교 할인율 계산기 100g 가격 용량 대용량 가성비 정가 판매가 할인">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://hannun-calc.github.io/calc/unit-price-discount.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="단가 비교·할인율 계산기 — 100g당 가격·할인율 | 한눈계산">
+<meta property="og:description" content="용량이 다른 두 상품 중 어느 쪽이 싼지, 할인은 얼마나 되는지 계산합니다. 단위는 g·ml·개 중에서 고를 수 있어요.">
+<meta property="og:url" content="https://hannun-calc.github.io/calc/unit-price-discount.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="단가 비교·할인율 계산기 — 100g당 가격·할인율 | 한눈계산">
+<meta name="twitter:description" content="용량이 다른 두 상품 중 어느 쪽이 싼지, 할인은 얼마나 되는지 계산합니다. 단위는 g·ml·개 중에서 고를 수 있어요.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1764391546108983" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "단가 비교·할인율 | 한눈계산",
+      "url": "https://hannun-calc.github.io/calc/unit-price-discount.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (browser)",
+      "inLanguage": "ko",
+      "description": "용량과 가격이 다른 두 상품 중 어느 쪽이 싼지 100g·100ml·1개 기준 단가로 비교하고, 정가와 판매가로 할인율을 계산합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "한눈계산",
+        "url": "https://hannun-calc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "단가 비교는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가격을 용량으로 나눠 같은 단위로 맞춥니다. 이 계산기는 100g·100ml당 또는 1개당 단가로 환산해 더 싼 쪽과 차이율을 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "할인율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "(정가 − 판매가) ÷ 정가 × 100입니다. 정가 29,900원, 판매가 20,930원이면 (29,900−20,930) ÷ 29,900 × 100 = 30%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "100g당 단가와 1kg당 단가는 어떻게 바꾸나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100g당 단가에 10을 곱하면 1kg당 단가입니다. 100g당 1,320원이면 1kg당 13,200원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배송비까지 넣으면 어떤 게 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총비용 = 상품가 ÷ 용량 + 배송비 ÷ 용량입니다. 여러 개를 한 번에 살수록 배송비 부담이 줄어 단가가 내려가니 수량을 정한 뒤 비교해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1kg당 가격은 어떻게 구하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100g당 단가에 10을 곱하면 1kg당 가격입니다. 100ml당 단가 × 10이면 1L당 가격입니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "한눈계산",
+          "item": "https://hannun-calc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활·유틸",
+          "item": "https://hannun-calc.github.io/index.html#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "단가 비교·할인율",
+          "item": "https://hannun-calc.github.io/calc/unit-price-discount.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc-page="unit">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html#tools">계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../methodology.html">계산 기준</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>생활·유틸</span><span aria-hidden="true">/</span><strong>단가 비교·할인율</strong></nav>
+    <header class="page-head">
+      <span class="pill cat-life">생활·유틸</span>
+      <h1>단가 비교 · 할인율 계산기</h1>
+      <p class="page-lead">용량이 다른 두 상품 중 어느 쪽이 싼지, 할인은 얼마나 되는지 계산합니다. 단위는 g·ml·개 중에서 고를 수 있어요.</p>
+      <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
+    </header>
+
+    <div class="panel-host">
+<section class="panel" id="calc-unit" data-calc="unit" data-tab="tab5" data-label="단가 비교">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">단가 비교 · 할인율</h2>
+              <p class="card-desc">용량이 다른 두 상품 중 어느 쪽이 싼지, 할인은 얼마나 되는지 계산합니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="unit-a-qty">A 용량</label>
+                <div class="input-wrap"><input class="num" id="unit-a-qty" inputmode="decimal" value="900"><span class="suffix">g</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="unit-a-price">A 가격</label>
+                <div class="input-wrap"><input class="money" id="unit-a-price" inputmode="numeric" value="13,900"><span class="suffix">원</span></div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="unit-b-qty">B 용량</label>
+                <div class="input-wrap"><input class="num" id="unit-b-qty" inputmode="decimal" value="1,500"><span class="suffix">g</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="unit-b-price">B 가격</label>
+                <div class="input-wrap"><input class="money" id="unit-b-price" inputmode="numeric" value="19,800"><span class="suffix">원</span></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">단위</span>
+              <div class="seg" role="group" data-seg="unit-unit" aria-label="단가 단위">
+                <button type="button" class="seg-btn" data-v="g" aria-selected="true">g / 100g</button>
+                <button type="button" class="seg-btn" data-v="ml" aria-selected="false">ml / 100ml</button>
+                <button type="button" class="seg-btn" data-v="ea" aria-selected="false">개 / 1개</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <p class="label-strong">할인율 계산</p>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="disc-list">정가</label>
+                <div class="input-wrap"><input class="money" id="disc-list" inputmode="numeric" value="29,900"><span class="suffix">원</span></div>
+              </div>
+              <div class="field">
+                <label class="label" for="disc-sell">판매가</label>
+                <div class="input-wrap"><input class="money" id="disc-sell" inputmode="numeric" value="20,930"><span class="suffix">원</span></div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="disc-rate-in">할인율로 판매가 구하기</label>
+                <div class="input-wrap"><input class="num" id="disc-rate-in" inputmode="decimal" value="30"><span class="suffix">%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">더 싼 쪽</p>
+            <p class="result-num" id="unit-main">—</p>
+            <p class="result-sub" id="unit-sub">단가를 비교해 주세요</p>
+            <p class="insight" id="calc-insight" aria-live="polite"></p><div class="rows" id="unit-rows"></div>
+            <div class="divider"></div>
+            <div class="rows" id="disc-rows"></div>
+            <p class="note" id="unit-note"></p>
+            <div class="actions">
+      <button class="btn" type="button" data-copy="unit">결과 복사</button>
+      <div class="actions-row">
+        <button class="btn ghost" type="button" id="share-link">조건 링크 복사</button>
+        <button class="btn ghost" type="button" id="calc-reset">초기화</button>
+      </div>
+    </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <article class="content doc">
+<h2>용량이 다르면 ‘100g당 가격’으로 비교해요</h2>
+<p>단가는 가격 ÷ (용량 ÷ 100)입니다. 예를 들어 A 900g·13,900원이면 100g당 1,544원, B 1,500g·19,800원이면 100g당 1,320원으로 B가 더 쌉니다. 개수 단위라면 1개당 가격을 비교합니다.</p>
+<p>할인율은 (정가 − 판매가) ÷ 정가 × 100입니다. 정가 29,900원이 20,930원이면 30% 할인이에요. 반대로 정가에서 몇 % 할인한 가격을 구할 때도 바로 계산할 수 있습니다.</p>
+<div class="callout formula"><strong>계산 공식</strong> 100g당 단가 = 가격 ÷ (용량 ÷ 100) · 할인율 = (정가 − 판매가) ÷ 정가 × 100</div>
+<div class="callout tip"><strong>핵심 한 줄</strong> 대용량이 항상 싼 건 아니에요. 실제로 먹고 쓰는 양이 줄어들거나 배송비가 붙으면 100g당 단가가 역전될 수 있으니 단가 비교 후 배송비까지 더해 보세요.</div>
+<h2>장보기·쇼핑 단가 비교 팁</h2>
+<ul>
+<li><strong>배송비 포함 단가</strong> — 상품가 ÷ 용량에 배송비 ÷ 용량을 더해야 실제 단가입니다. 여러 개 사면 배송비가 분산돼 단가가 내려갑니다.</li>
+<li><strong>‘100g당’으로 통일</strong> — 100g·100ml는 표시가 모두 다릅니다. 1kg·1L로 바꾸려면 100g당 단가 × 10을 하세요.</li>
+<li><strong>1+1·번들 할인</strong> — 정가 기준처럼 보이지만 총액이 늘어날 수 있습니다. 총액 ÷ 총량으로 다시 계산하세요.</li>
+<li><strong>할인율의 함정</strong> — ‘정가 50% 할인’보다 원래 판매가를 비교해야 진짜 이득인지 알 수 있습니다.</li>
+</ul>
+
+<h2>할인율 계산 공식 3가지</h2>
+<ul>
+<li><strong>할인율 구하기</strong> — (정가 − 판매가) ÷ 정가 × 100. 예: 29,900원 → 20,930원이면 30% 할인입니다.</li>
+<li><strong>할인가 구하기</strong> — 정가 × (1 − 할인율 ÷ 100). 29,900원의 30% 할인가는 20,930원입니다.</li>
+<li><strong>정가 구하기</strong> — 판매가 ÷ (1 − 할인율 ÷ 100). 20,930원이 30% 할인가라면 원래 정가는 29,900원입니다.</li>
+</ul>
+<p>두 상품의 용량이 2배 차이 나면 단가를 비교하는 것이 정확합니다. ‘대용량’이 무조건 싼 것은 아니므로 이 계산기에서 100g당 단가를 먼저 확인해 보세요.</p>
+    </article>
+
+    <section class="sec" aria-labelledby="sim-title">
+      <h2 class="section-title" id="sim-title">용량·가격별 100g당 단가 비교</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">상품 A</th><th scope="col">상품 B</th><th scope="col">A 단가(100g)</th><th scope="col">B 단가(100g)</th><th scope="col">더 싼 쪽</th><th scope="col">절약률</th></tr></thead><tbody><tr><th scope="row">900g · 13,900원</th><td>1500g · 19,800원</td><td>1,544원</td><td>1,320원</td><td>B</td><td>14.5%</td></tr><tr><th scope="row">500g · 9,900원</th><td>1000g · 17,900원</td><td>1,980원</td><td>1,790원</td><td>B</td><td>9.6%</td></tr><tr><th scope="row">100g · 3,000원</th><td>300g · 7,500원</td><td>3,000원</td><td>2,500원</td><td>B</td><td>16.7%</td></tr></tbody></table></div><p class="note">가격은 원 단위로 반올림했습니다. 배송비·쿠폰은 반영하지 않았습니다.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details><summary>단가 비교는 어떻게 하나요?</summary><p>가격을 용량으로 나눠 같은 단위로 맞춥니다. 이 계산기는 100g·100ml당 또는 1개당 단가로 환산해 더 싼 쪽과 차이율을 보여 줍니다.</p></details>
+<details><summary>할인율은 어떻게 계산하나요?</summary><p>(정가 − 판매가) ÷ 정가 × 100입니다. 정가 29,900원, 판매가 20,930원이면 (29,900−20,930) ÷ 29,900 × 100 = 30%입니다.</p></details>
+<details><summary>100g당 단가와 1kg당 단가는 어떻게 바꾸나요?</summary><p>100g당 단가에 10을 곱하면 1kg당 단가입니다. 100g당 1,320원이면 1kg당 13,200원입니다.</p></details>
+<details><summary>배송비까지 넣으면 어떤 게 유리한가요?</summary><p>총비용 = 상품가 ÷ 용량 + 배송비 ÷ 용량입니다. 여러 개를 한 번에 살수록 배송비 부담이 줄어 단가가 내려가니 수량을 정한 뒤 비교해 보세요.</p></details>
+<details><summary>1kg당 가격은 어떻게 구하나요?</summary><p>100g당 단가에 10을 곱하면 1kg당 가격입니다. 100ml당 단가 × 10이면 1L당 가격입니다.</p></details>
+    </section>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <h2 class="section-title" id="rel-title">이어서 보면 좋은 계산기·가이드</h2>
+      <div class="related-grid"><a class="rel-card" href="../calc/vat.html"><span class="pill cat-pay">급여·세금</span><strong>부가세 VAT</strong><span>공급가액과 부가세 10%를 더하거나 포함 금액에서 거꾸로 분리</span></a><a class="rel-card" href="../calc/fuel-cost.html"><span class="pill cat-life">생활·유틸</span><strong>주행 유류비</strong><span>주행거리·연비·유가로 1회 주행비와 월 주유비</span></a><a class="rel-card" href="../calc/deposit-savings.html"><span class="pill cat-invest">주식·투자</span><strong>예금·적금 이자</strong><span>예금·적금 단리·월복리 이자와 세후 수령액</span></a><a class="rel-card" href="../calc/hourly-lotto.html"><span class="pill cat-pay">급여·세금</span><strong>시급·주휴수당·로또</strong><span>아르바이트 월급(주휴수당 포함)과 로또 당첨금 실수령액</span></a></div>
+    </section>
+
+    <section class="doc sources">
+      <h2 class="section-title">계산 근거</h2>
+      <ul><li>단가·할인율 표준 산식(가격/용량, (정가−판매가)/정가)</li></ul>
+      <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">한눈계산</p>
+        <p class="footer-txt">2026–2027년 공개 법령·고시를 반영한 무료 생활 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+        <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-31 · 투자·세무·법률 자문이 아닙니다.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">바로가기</p>
+        <a href="../index.html#tools">계산기 전체</a>
+        <a href="../index.html#guides">실전 가이드</a>
+        <a href="../methodology.html">계산 기준·출처</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">오류 제보·문의</p>
+        <a href="mailto:sexy.gold.teddy@gmail.com">sexy.gold.teddy@gmail.com</a>
+        <p class="footer-txt small">요율이 바뀌었거나 계산 결과가 이상하면 메일로 알려 주세요. 확인 후 반영합니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../calc/core.js" defer></script>
+<script src="../calc/engine.js" defer></script>
+</body>
+</html>

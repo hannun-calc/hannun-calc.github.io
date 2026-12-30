@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퇴직금·실업급여(구직급여) 계산기 — 2026·2027 상·하한 반영 | 한눈계산</title>
+<meta name="description" content="입사일·퇴사일·월급으로 퇴직금과 실업급여(구직급여)를 함께 계산합니다. 2026년 하한 66,048원, 2027년 하한 68,480원과 소정급여일수(120~270일)를 반영했습니다.">
+<meta name="keywords" content="퇴직금 실업급여 구직급여 퇴사 평균임금 상한 하한 최저임금 소정급여일수 고용24">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://hannun-calc.github.io/calc/severance-unemployment.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="퇴직금·실업급여(구직급여) 계산기 — 2026·2027 상·하한 반영 | 한눈계산">
+<meta property="og:description" content="퇴직금은 평균임금 × 30일 × 재직일수/365, 실업급여는 평균임금의 60%에 상·하한을 적용합니다. 2026년·2027년 이직 기준을 골라 비교해 보세요.">
+<meta property="og:url" content="https://hannun-calc.github.io/calc/severance-unemployment.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금·실업급여(구직급여) 계산기 — 2026·2027 상·하한 반영 | 한눈계산">
+<meta name="twitter:description" content="퇴직금은 평균임금 × 30일 × 재직일수/365, 실업급여는 평균임금의 60%에 상·하한을 적용합니다. 2026년·2027년 이직 기준을 골라 비교해 보세요.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1764391546108983" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "퇴직금·실업급여 | 한눈계산",
+      "url": "https://hannun-calc.github.io/calc/severance-unemployment.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (browser)",
+      "inLanguage": "ko",
+      "description": "입사일·퇴사일·월급으로 퇴직금과 실업급여(구직급여)를 함께 계산합니다. 2026년 하한 66,048원, 2027년 하한 68,480원과 소정급여일수(120~270일)를 반영했습니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "한눈계산",
+        "url": "https://hannun-calc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "퇴직금은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 금액이고, 1년 이상 계속 근로한 경우에 발생합니다. 3개월 임금총액에는 상여금·연차수당이 일정 비율로 포함될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년 실업급여 상한액·하한액은?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 1월 1일 이후 이직자는 1일 상한 68,100원(기초일액 상한 113,500원의 60%), 하한 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 2027년에는 최저임금 10,700원으로 하한이 68,480원이 되고, 상한 개정 전이라 하한이 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실업급여를 받을 수 있는 조건은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이직 전 18개월 동안 고용보험 가입기간이 180일 이상이고, 권고사직·계약만료·경영악화 등 비자발적 사유로 이직했으며, 재취업 위해 적극적으로 노력한 경우에 받을 수 있습니다. 자발적 퇴사는 원칙적으로 해당되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실업급여는 얼마 동안 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "나이와 고용보험 가입기간에 따라 120일에서 270일입니다. 50세 미만은 1년 미만 120일·1~3년 150일·3~5년 180일·5~10년 210일·10년 이상 240일이고, 50세 이상이나 장애인은 1년 미만 120일을 뺀 나머지 구간이 30일씩 늘어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금에 상여금·연차수당도 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴직 전 3개월 임금총액에 상여금(연간 상여금 × 3/12)과 미사용 연차수당이 포함됩니다. 계산기의 ‘3개월 임금총액’에 반영해 넣으면 됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "한눈계산",
+          "item": "https://hannun-calc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "급여·세금",
+          "item": "https://hannun-calc.github.io/index.html#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "퇴직금·실업급여",
+          "item": "https://hannun-calc.github.io/calc/severance-unemployment.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc-page="sever">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html#tools">계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../methodology.html">계산 기준</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>급여·세금</span><span aria-hidden="true">/</span><strong>퇴직금·실업급여</strong></nav>
+    <header class="page-head">
+      <span class="pill cat-pay">급여·세금</span>
+      <h1>퇴직금 · 실업급여(구직급여) 계산기</h1>
+      <p class="page-lead">퇴직금은 평균임금 × 30일 × 재직일수/365, 실업급여는 평균임금의 60%에 상·하한을 적용합니다. 2026년·2027년 이직 기준을 골라 비교해 보세요.</p>
+      <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
+    </header>
+
+    <div class="panel-host">
+<section class="panel" id="calc-sever" data-calc="sever" data-tab="tab2" data-label="퇴직금·실업급여">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">퇴직금 · 실업급여(구직급여)</h2>
+              <p class="card-desc">퇴직금은 평균임금 × 30일 × 재직일수/365, 실업급여는 평균임금의 60%에 상·하한을 적용합니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="sever-join">입사일</label>
+                <div class="input-wrap">
+                  <input class="date" id="sever-join" type="date" value="2019-03-02">
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="sever-leave">퇴사일</label>
+                <div class="input-wrap">
+                  <input class="date" id="sever-leave" type="date" value="2026-12-31">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="sever-wage">퇴직 전 월급 (세전)</label>
+              <div class="input-wrap">
+                <input class="money" id="sever-wage" inputmode="numeric" autocomplete="off" value="3,500,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="sever-wage">
+                <button type="button" class="chip" data-add="100000">+10만</button>
+                <button type="button" class="chip" data-add="500000">+50만</button>
+              </div>
+            </div>
+
+            <details class="more">
+              <summary>3개월 임금총액 직접 입력</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label class="label" for="sever-total">최근 3개월 임금총액</label>
+                  <div class="input-wrap">
+                    <input class="money" id="sever-total" inputmode="numeric" value="10,500,000">
+                    <span class="suffix">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="sever-days">3개월 총일수</label>
+                  <div class="input-wrap small">
+                    <input class="num" id="sever-days" inputmode="numeric" value="92">
+                    <span class="suffix">일</span>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="field">
+              <span class="label">적용 요율</span>
+              <div class="seg" role="group" data-seg="sever-year" aria-label="실업급여 기준 연도">
+                <button type="button" class="seg-btn" data-v="2026" aria-selected="true">2026년 이직</button>
+                <button type="button" class="seg-btn" data-v="2027" aria-selected="false">2027년 이직</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="sever-age">퇴직 당시 만 나이</label>
+                <div class="input-wrap small">
+                  <input class="num" id="sever-age" inputmode="numeric" value="45" min="15" max="80">
+                  <span class="suffix">세</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="sever-insured">고용보험 가입기간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="sever-insured" inputmode="numeric" value="84" min="0" max="600">
+                  <span class="suffix">개월</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="sever-hours">1일 소정근로시간</label>
+                <div class="input-wrap small">
+                  <input class="num" id="sever-hours" inputmode="numeric" value="8" min="1" max="12">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">장애인 여부</label>
+                <label class="switch"><input type="checkbox" id="sever-disabled"><span></span>장애인</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap">예상 퇴직금</p>
+            <p class="result-num" id="sever-main">0원</p>
+            <p class="result-sub" id="sever-sub">재직 0일</p>
+            <p class="insight" id="calc-insight" aria-live="polite"></p><div class="rows" id="sever-rows"></div>
+            <div class="divider"></div>
+            <p class="result-cap">예상 실업급여</p>
+            <p class="result-num small" id="sever-benefit">0원</p>
+            <p class="result-sub" id="sever-benefit-sub">1일 0원 × 0일</p>
+            <div class="rows" id="sever-benefit-rows"></div>
+            <p class="note" id="sever-note"></p>
+            <div class="actions">
+      <button class="btn" type="button" data-copy="sever">결과 복사</button>
+      <div class="actions-row">
+        <button class="btn ghost" type="button" id="share-link">조건 링크 복사</button>
+        <button class="btn ghost" type="button" id="calc-reset">초기화</button>
+      </div>
+    </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <article class="content doc">
+<h2>퇴직금과 실업급여, 한 번에 계산해요</h2>
+<p>퇴직금은 <strong>1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong>입니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금총액을 그 기간의 총일수로 나눈 금액이고, 1년 이상 계속 근로한 경우에만 발생합니다.</p>
+<p>실업급여(구직급여)는 1일 <strong>평균임금의 60%</strong>에 상·하한을 씌운 금액을 소정급여일수만큼 받습니다. 2026년 1월 1일 이후 이직자는 하한 66,048원(최저임금 10,320원 × 8시간 × 80%), 상한 68,100원입니다. 2027년에는 최저임금이 10,700원으로 올라 <mark>하한이 68,480원</mark>이 되고, 상한(68,100원)이 개정되기 전이라 하한액이 적용됩니다.</p>
+<div class="callout formula"><strong>계산 공식</strong> 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365) · 구직급여 1일액 = 평균임금 × 60% (상·하한 적용)</div>
+<h3>소정급여일수(고용보험 가입기간별)</h3>
+<div class="table-wrap"><table class="rate-table"><thead><tr><th>가입기간</th><th>150 / 180 / 210 / 240 / 270일</th><th>50세 이상·장애인</th></tr></thead><tbody>
+<tr><td>1년 미만</td><td>120일</td><td>120일</td></tr>
+<tr><td>1년~3년 미만</td><td>150일</td><td>180일</td></tr>
+<tr><td>3년~5년 미만</td><td>180일</td><td>210일</td></tr>
+<tr><td>5년~10년 미만</td><td>210일</td><td>240일</td></tr>
+<tr><td>10년 이상</td><td>240일</td><td>270일</td></tr>
+</tbody></table></div>
+<div class="callout warn"><strong>꼭 확인</strong> 권고사직·계약만료·정리해고 등 비자발적 이직이어야 구직급여를 받을 수 있어요. 대기기간 7일은 지급되지 않고, 이직일 다음 날부터 12개월 안에 신청·수급해야 합니다.</div>
+<h2>퇴사 전에 챙기면 좋은 것들</h2>
+<ul>
+<li><strong>3개월 임금총액 정확히</strong> — 퇴직 전 3개월 급여명세서를 모아 상여금·연차수당 포함 여부를 확인하세요. 3개월 임금총액이 조금만 늘어도 퇴직금·실업급여가 함께 올라갑니다.</li>
+<li><strong>이직 사유 기록</strong> — 실업급여는 비자발적 이직이어야 하므로 권고사직서·계약만료 통지서 등 사유를 남겨 두세요.</li>
+<li><strong>상한액 적용 여부</strong> — 월급이 높아 평균임금의 60%가 상한(68,100원)을 넘으면 초과분은 실업급여에 반영되지 않습니다.</li>
+<li><strong>2027년 이직이라면</strong> — 최저임금 인상으로 하한이 68,480원이 됩니다. 이직 시점을 조금 늦추면 하루 380원, 210일 기준 약 8만원이 늘어납니다.</li>
+</ul>
+    </article>
+
+    <section class="sec" aria-labelledby="sim-title">
+      <h2 class="section-title" id="sim-title">근무기간·월급별 퇴직금과 실업급여 (2026년 이직 / 2027년 이직 비교)</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">상황</th><th scope="col">재직기간</th><th scope="col">월급</th><th scope="col">퇴직금</th><th scope="col">1일 구직급여</th><th scope="col">소정급여일수</th><th scope="col">실업급여 총액</th></tr></thead><tbody><tr><th scope="row">약 7.8년 근무·월 350만(2026)</th><td>7.8년</td><td>3,500,000원</td><td>26,847,230원</td><td>68,100원</td><td>210일</td><td>14,301,000원</td></tr><tr><th scope="row">약 7.8년 근무·월 350만(2027)</th><td>7.8년</td><td>3,500,000원</td><td>26,847,230원</td><td>68,480원</td><td>210일</td><td>14,380,800원</td></tr><tr><th scope="row">약 11년 근무·월 500만(2027)</th><td>11년</td><td>5,000,000원</td><td>53,804,348원</td><td>68,480원</td><td>270일</td><td>18,489,600원</td></tr><tr><th scope="row">1년 미만·월 280만(2027)</th><td>0.8년</td><td>2,800,000원</td><td>0원</td><td>68,480원</td><td>120일</td><td>8,217,600원</td></tr></tbody></table></div><p class="note">2026년 이직 하한 66,048원·상한 68,100원, 2027년 이직 하한 68,480원 기준. 대기기간 7일과 소득세·건강보험료 공제는 반영하지 않았습니다.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details><summary>퇴직금은 어떻게 계산하나요?</summary><p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 금액이고, 1년 이상 계속 근로한 경우에 발생합니다. 3개월 임금총액에는 상여금·연차수당이 일정 비율로 포함될 수 있습니다.</p></details>
+<details><summary>2026년과 2027년 실업급여 상한액·하한액은?</summary><p>2026년 1월 1일 이후 이직자는 1일 상한 68,100원(기초일액 상한 113,500원의 60%), 하한 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 2027년에는 최저임금 10,700원으로 하한이 68,480원이 되고, 상한 개정 전이라 하한이 적용됩니다.</p></details>
+<details><summary>실업급여를 받을 수 있는 조건은 무엇인가요?</summary><p>이직 전 18개월 동안 고용보험 가입기간이 180일 이상이고, 권고사직·계약만료·경영악화 등 비자발적 사유로 이직했으며, 재취업 위해 적극적으로 노력한 경우에 받을 수 있습니다. 자발적 퇴사는 원칙적으로 해당되지 않습니다.</p></details>
+<details><summary>실업급여는 얼마 동안 받나요?</summary><p>나이와 고용보험 가입기간에 따라 120일에서 270일입니다. 50세 미만은 1년 미만 120일·1~3년 150일·3~5년 180일·5~10년 210일·10년 이상 240일이고, 50세 이상이나 장애인은 1년 미만 120일을 뺀 나머지 구간이 30일씩 늘어납니다.</p></details>
+<details><summary>퇴직금에 상여금·연차수당도 포함되나요?</summary><p>퇴직 전 3개월 임금총액에 상여금(연간 상여금 × 3/12)과 미사용 연차수당이 포함됩니다. 계산기의 ‘3개월 임금총액’에 반영해 넣으면 됩니다.</p></details>
+    </section>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <h2 class="section-title" id="rel-title">이어서 보면 좋은 계산기·가이드</h2>
+      <div class="related-grid"><a class="rel-card" href="../calc/salary-2027.html"><span class="pill cat-pay">급여·세금</span><strong>2027 실수령액</strong><span>연봉·월급에서 4대보험·소득세를 떼고 통장에 들어오는 금액</span></a><a class="rel-card" href="../calc/hourly-lotto.html"><span class="pill cat-pay">급여·세금</span><strong>시급·주휴수당·로또</strong><span>아르바이트 월급(주휴수당 포함)과 로또 당첨금 실수령액</span></a><a class="rel-card" href="../calc/card-deduction.html"><span class="pill cat-pay">급여·세금</span><strong>연말정산 카드공제</strong><span>총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제</span></a><a class="rel-card" href="../guide/severance-unemployment-2027.html"><span class="pill cat-pay">가이드</span><strong>퇴직금·실업급여 총정리</strong><span>2026·2027 상·하한과 소득급여일수</span></a></div>
+    </section>
+
+    <section class="doc sources">
+      <h2 class="section-title">계산 근거</h2>
+      <ul><li>근로기준법 제34조·근로자퇴직급여 보장법 — 퇴직급여</li><li>고용보험법 제46조·별표 1 — 구직급여 소정급여일수</li><li>고용보험법 시행령 제68조 — 기초일액 상한 113,500원</li><li>2026년·2027년 최저임금 고시(10,320원·10,700원)</li></ul>
+      <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">한눈계산</p>
+        <p class="footer-txt">2026–2027년 공개 법령·고시를 반영한 무료 생활 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+        <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-31 · 투자·세무·법률 자문이 아닙니다.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">바로가기</p>
+        <a href="../index.html#tools">계산기 전체</a>
+        <a href="../index.html#guides">실전 가이드</a>
+        <a href="../methodology.html">계산 기준·출처</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">오류 제보·문의</p>
+        <a href="mailto:sexy.gold.teddy@gmail.com">sexy.gold.teddy@gmail.com</a>
+        <p class="footer-txt small">요율이 바뀌었거나 계산 결과가 이상하면 메일로 알려 주세요. 확인 후 반영합니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../calc/core.js" defer></script>
+<script src="../calc/engine.js" defer></script>
+</body>
+</html>

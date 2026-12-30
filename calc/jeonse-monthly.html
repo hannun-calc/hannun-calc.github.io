@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전월세 전환율 계산기 — 전세→월세·월세→전세 법정 상한 | 한눈계산</title>
+<meta name="description" content="전세 보증금을 월세로, 월세를 전세로 바꿀 때 법정 상한 전환율(기준금리+2%, 최대 10%)을 적용한 월세와 환산 보증금을 계산합니다.">
+<meta name="keywords" content="전월세 전환 전세 월세 전환율 전세보증금 반전세 월세 계산 법정 상한 기준금리">
+<meta name="author" content="한눈계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://hannun-calc.github.io/calc/jeonse-monthly.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한눈계산">
+<meta property="og:title" content="전월세 전환율 계산기 — 전세→월세·월세→전세 법정 상한 | 한눈계산">
+<meta property="og:description" content="법정 상한은 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 기준금리 3.25% 적용 시 상한은 연 5.25%입니다.">
+<meta property="og:url" content="https://hannun-calc.github.io/calc/jeonse-monthly.html">
+<meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전월세 전환율 계산기 — 전세→월세·월세→전세 법정 상한 | 한눈계산">
+<meta name="twitter:description" content="법정 상한은 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 기준금리 3.25% 적용 시 상한은 연 5.25%입니다.">
+<meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1764391546108983" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "전월세 전환율 | 한눈계산",
+      "url": "https://hannun-calc.github.io/calc/jeonse-monthly.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (browser)",
+      "inLanguage": "ko",
+      "description": "전세 보증금을 월세로, 월세를 전세로 바꿀 때 법정 상한 전환율(기준금리+2%, 최대 10%)을 적용한 월세와 환산 보증금을 계산합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "한눈계산",
+        "url": "https://hannun-calc.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전월세 전환율 법정 상한은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리 3.25%가 적용되어 상한은 연 5.25%이고, 보증금 1억원을 월세로 바꾸면 월 43만 7,500원을 넘을 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "집주인이 법정 상한보다 높은 전환율을 요구하면?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법정 상한을 초과한 부분은 효력이 없습니다. 계약서에 적힌 전환율이 상한보다 높다면 초과분의 월세는 돌려받을 수 있으니, 계약 전에 기준금리와 상한을 직접 계산해 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세를 전세로 바꿀 때는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월세 × 12를 전환율로 나눈 금액이 보증금으로 올려야 하는 금액입니다. 전환율은 법정 상한(5.25%)을 넘지 않는 범위에서 양쪽이 협의해 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기준금리가 바뀌면 상한도 바뀌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 전환율 상한은 계약 시점의 기준금리 + 2%에 연동됩니다. 기준금리가 4%가 되면 상한은 6%, 8%가 되면 연 10%에서 멈춥니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계약 갱신 때 5% 증액 한도는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "임대차 계약 갱신 시 보증금·월세 증액은 기존의 5%를 넘지 못합니다. 전월세 전환은 전환율 상한(5.25%)이 별도로 적용됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "한눈계산",
+          "item": "https://hannun-calc.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "부동산·대출",
+          "item": "https://hannun-calc.github.io/index.html#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "전월세 전환율",
+          "item": "https://hannun-calc.github.io/calc/jeonse-monthly.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-calc-page="rent">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="한눈계산 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="var(--brand)"/>
+        <rect x="11" y="12" width="18" height="3.6" rx="1.8" fill="#fff"/>
+        <rect x="11" y="18.2" width="18" height="3.6" rx="1.8" fill="#fff" opacity=".75"/>
+        <circle cx="14.6" cy="27.4" r="2.3" fill="#fff"/>
+        <circle cx="20" cy="27.4" r="2.3" fill="#fff" opacity=".75"/>
+        <circle cx="25.4" cy="27.4" r="2.3" fill="#fff" opacity=".5"/>
+      </svg>
+      <span class="brand-name">한눈계산</span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html#tools">계산기</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../methodology.html">계산 기준</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12h2.6M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>부동산·대출</span><span aria-hidden="true">/</span><strong>전월세 전환율</strong></nav>
+    <header class="page-head">
+      <span class="pill cat-prop">부동산·대출</span>
+      <h1>전월세 전환 계산기</h1>
+      <p class="page-lead">법정 상한은 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 기준금리 3.25% 적용 시 상한은 연 5.25%입니다.</p>
+      <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
+    </header>
+
+    <div class="panel-host">
+<section class="panel" id="calc-rent" data-calc="rent" data-tab="tab3" data-label="전월세 전환">
+        <div class="calc-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">전월세 전환 계산</h2>
+              <p class="card-desc">법정 상한은 연 10%와 기준금리+2% 중 낮은 비율입니다.</p>
+            </div>
+
+            <div class="field">
+              <span class="label">전환 방향</span>
+              <div class="seg" role="group" data-seg="rent-dir" aria-label="전환 방향">
+                <button type="button" class="seg-btn" data-v="toMonthly" aria-selected="true">전세 → 월세</button>
+                <button type="button" class="seg-btn" data-v="toJeonse" aria-selected="false">월세 → 전세</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="rent-deposit" id="rent-deposit-label">전세 보증금</label>
+              <div class="input-wrap">
+                <input class="money" id="rent-deposit" inputmode="numeric" autocomplete="off" value="300,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" data-target="rent-deposit">
+                <button type="button" class="chip" data-add="10000000">+1,000만</button>
+                <button type="button" class="chip" data-add="50000000">+5,000만</button>
+              </div>
+            </div>
+
+            <div class="field" id="rent-keep-field">
+              <label class="label" for="rent-keep">바꾼 뒤 남길 보증금</label>
+              <div class="input-wrap">
+                <input class="money" id="rent-keep" inputmode="numeric" autocomplete="off" value="100,000,000">
+                <span class="suffix">원</span>
+              </div>
+              <p class="hint">이 금액만큼은 보증금으로 두고 나머지를 월세로 바꿉니다</p>
+            </div>
+
+            <div class="field" id="rent-monthly-field" hidden>
+              <label class="label" for="rent-monthly">현재 월세</label>
+              <div class="input-wrap">
+                <input class="money" id="rent-monthly" inputmode="numeric" autocomplete="off" value="600,000">
+                <span class="suffix">원</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="rent-base">한국은행 기준금리</label>
+                <div class="input-wrap small">
+                  <input class="num" id="rent-base" inputmode="decimal" value="3.25">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="rent-rate">적용 전환율</label>
+                <div class="input-wrap small">
+                  <input class="num" id="rent-rate" inputmode="decimal" value="5.25">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <p class="result-cap" id="rent-cap">법정 상한 월세</p>
+            <p class="result-num" id="rent-main">0원</p>
+            <p class="result-sub" id="rent-sub">연 환산 0원</p>
+            <p class="insight" id="calc-insight" aria-live="polite"></p><div class="rows" id="rent-rows"></div>
+            <p class="note" id="rent-note"></p>
+            <div class="actions">
+      <button class="btn" type="button" data-copy="rent">결과 복사</button>
+      <div class="actions-row">
+        <button class="btn ghost" type="button" id="share-link">조건 링크 복사</button>
+        <button class="btn ghost" type="button" id="calc-reset">초기화</button>
+      </div>
+    </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <article class="content doc">
+<h2>전월세 전환율, 법정 상한을 넘으면 안 돼요</h2>
+<p>주택임대차보호법에 따라 전세 보증금을 월세로 바꿀 때 적용하는 전환율은 <strong>연 10%와 한국은행 기준금리 + 2%p 중 낮은 비율</strong>을 넘을 수 없습니다. 2026년 11월 26일 기준금리 3.25% 기준으로 상한은 <mark>연 5.25%</mark>입니다.</p>
+<p>월세 = (전세 보증금 − 남길 보증금) × 전환율 ÷ 12입니다. 예를 들어 전세 3억원을 보증금 1억원 + 월세로 바꾸면 전환 대상은 2억원, 상한 월세는 2억 × 5.25% ÷ 12 = 87만 5,000원입니다. 거꾸로 월세를 전세로 환산할 때는 월세 × 12 ÷ 전환율로 계산합니다.</p>
+<div class="callout formula"><strong>계산 공식</strong> 월세 = (보증금 − 남길 보증금) × 전환율 ÷ 12 · 환산 전세 = 보증금 + (월세 × 12 ÷ 전환율)</div>
+<div class="callout warn"><strong>꼭 확인</strong> 2020년 이후 계약 갱신 시에는 증액 한도(기존 보증금·월세의 5%)가 따로 적용되고, 전환율 상한은 ‘전환할 때’ 기준이에요. 계약서에 전환율이 적혀 있지 않으면 다시 확인하세요.</div>
+<h2>전월세 계약 전 꼭 확인할 것</h2>
+<ul>
+<li><strong>전환율 상한 계산</strong> — 전세 3억원을 보증금 1억원으로 낮추고 월세로 바꿀 때 상한 월세는 87만 5,000원입니다. 이보다 높으면 초과분은 효력이 없습니다.</li>
+<li><strong>5% 증액 한도</strong> — 계약 갱신 시 보증금·월세는 기존의 5%를 넘기지 못합니다. 전월세 전환과 증액 한도는 별개로 적용됩니다.</li>
+<li><strong>확정일자·전입신고</strong> — 보증금을 보호받으려면 잔금일에 전입신고와 확정일자를 받아야 합니다. 임대인의 근저당도 확인하세요.</li>
+<li><strong>관리비 별도</strong> — 월세에 관리비가 포함인지 별도인지 계약서에서 확인하세요.</li>
+</ul>
+    </article>
+
+    <section class="sec" aria-labelledby="sim-title">
+      <h2 class="section-title" id="sim-title">보증금·전환율별 상한 월세 (2026년 기준금리 3.25% → 상한 5.25%)</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">전세 보증금</th><th scope="col">남길 보증금</th><th scope="col">전환 대상</th><th scope="col">상한 전환율</th><th scope="col">상한 월세</th><th scope="col">연 임대료</th></tr></thead><tbody><tr><th scope="row">100,000,000원</th><td>0원</td><td>100,000,000원</td><td>5.25%</td><td>437,500원</td><td>5,250,000원</td></tr><tr><th scope="row">200,000,000원</th><td>0원</td><td>200,000,000원</td><td>5.25%</td><td>875,000원</td><td>10,500,000원</td></tr><tr><th scope="row">300,000,000원</th><td>100,000,000원</td><td>200,000,000원</td><td>5.25%</td><td>875,000원</td><td>10,500,000원</td></tr><tr><th scope="row">500,000,000원</th><td>200,000,000원</td><td>300,000,000원</td><td>5.25%</td><td>1,312,500원</td><td>15,750,000원</td></tr></tbody></table></div><p class="note">주택임대차보호법 제7조의2·시행령 제9조에 따른 법정 상한(연 10%와 기준금리+2% 중 낮은 값) 기준입니다.</p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details><summary>전월세 전환율 법정 상한은 얼마인가요?</summary><p>주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리 3.25%가 적용되어 상한은 연 5.25%이고, 보증금 1억원을 월세로 바꾸면 월 43만 7,500원을 넘을 수 없습니다.</p></details>
+<details><summary>집주인이 법정 상한보다 높은 전환율을 요구하면?</summary><p>법정 상한을 초과한 부분은 효력이 없습니다. 계약서에 적힌 전환율이 상한보다 높다면 초과분의 월세는 돌려받을 수 있으니, 계약 전에 기준금리와 상한을 직접 계산해 확인하세요.</p></details>
+<details><summary>월세를 전세로 바꿀 때는 어떻게 계산하나요?</summary><p>월세 × 12를 전환율로 나눈 금액이 보증금으로 올려야 하는 금액입니다. 전환율은 법정 상한(5.25%)을 넘지 않는 범위에서 양쪽이 협의해 정합니다.</p></details>
+<details><summary>기준금리가 바뀌면 상한도 바뀌나요?</summary><p>네. 전환율 상한은 계약 시점의 기준금리 + 2%에 연동됩니다. 기준금리가 4%가 되면 상한은 6%, 8%가 되면 연 10%에서 멈춥니다.</p></details>
+<details><summary>계약 갱신 때 5% 증액 한도는 어떻게 되나요?</summary><p>임대차 계약 갱신 시 보증금·월세 증액은 기존의 5%를 넘지 못합니다. 전월세 전환은 전환율 상한(5.25%)이 별도로 적용됩니다.</p></details>
+    </section>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <h2 class="section-title" id="rel-title">이어서 보면 좋은 계산기·가이드</h2>
+      <div class="related-grid"><a class="rel-card" href="../calc/loan-interest.html"><span class="pill cat-prop">부동산·대출</span><strong>대출 이자 비교</strong><span>원리금균등·원금균등·만기일시 상환 방식별 총이자 비교</span></a><a class="rel-card" href="../calc/brokerage-fee.html"><span class="pill cat-prop">부동산·대출</span><strong>부동산 중개보수(복비)</strong><span>매매·임대차·오피스텔·상가 중개보수 법정 상한</span></a><a class="rel-card" href="../calc/acquisition-tax.html"><span class="pill cat-prop">부동산·대출</span><strong>주택 취득세</strong><span>취득가액·주택 수·조정대상지역으로 취득세·지방교육세·농특세 계산</span></a><a class="rel-card" href="../guide/real-estate-tax-fee.html"><span class="pill cat-prop">가이드</span><strong>취득세·복비·전월세 전환</strong><span>집 계약 전에 필요한 세금·수수료 한 번에</span></a></div>
+    </section>
+
+    <section class="doc sources">
+      <h2 class="section-title">계산 근거</h2>
+      <ul><li>주택임대차보호법 제7조의2(차임 등의 증감청구권)</li><li>주택임대차보호법 시행령 제9조 — 전환율 상한</li><li>한국은행 기준금리 결정(2026년 11월 26일 3.25%)</li></ul>
+      <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">한눈계산</p>
+        <p class="footer-txt">2026–2027년 공개 법령·고시를 반영한 무료 생활 계산기입니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+        <p class="footer-txt small">© 2026 한눈계산 · 기준일 2026-12-31 · 투자·세무·법률 자문이 아닙니다.</p>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">바로가기</p>
+        <a href="../index.html#tools">계산기 전체</a>
+        <a href="../index.html#guides">실전 가이드</a>
+        <a href="../methodology.html">계산 기준·출처</a>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </div>
+      <div class="footer-links">
+        <p class="footer-h">오류 제보·문의</p>
+        <a href="mailto:sexy.gold.teddy@gmail.com">sexy.gold.teddy@gmail.com</a>
+        <p class="footer-txt small">요율이 바뀌었거나 계산 결과가 이상하면 메일로 알려 주세요. 확인 후 반영합니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../calc/core.js" defer></script>
+<script src="../calc/engine.js" defer></script>
+</body>
+</html>
