@@ -154,6 +154,45 @@
     </button>
   </div>
 </header>
+<div class="notice-bar" id="notice-bar" role="region" aria-label="2027년 달라진 기준 안내">
+  <div class="wrap notice-in">
+    <p class="notice-txt"><strong>2027년 1월 1일</strong>부터 4대보험·실업급여·카드공제·취득세 기준이 바뀝니다</p>
+    <button type="button" class="notice-btn" id="notice-open" aria-haspopup="dialog" aria-controls="notice-dialog">달라진 점 보기</button>
+    <button type="button" class="notice-x" id="notice-bar-close" aria-label="배너 닫기">×</button>
+  </div>
+</div>
+<dialog class="notice-modal" id="notice-dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-head">
+    <h2 class="notice-title" id="notice-title">2027년 달라진 기준</h2>
+    <button type="button" class="notice-x" id="notice-x" aria-label="모달 닫기">×</button>
+  </div>
+  <div class="notice-body">
+    <p class="notice-sub">2027년 1월 1일부터 시행·적용되는 <strong>확정 변경</strong>만 계산에 반영했습니다. (기준일 2026-12-31)</p>
+    <ol class="notice-list">
+      <li><strong>4대보험 확정</strong> — 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호). 근로자 합계 <b>약 10.09%</b>. <a href="../calc/salary-2027.html">실수령액</a> · <a href="../guide/insurance-2027.html">4대보험 정리</a></li>
+      <li><strong>실업급여 70,568원</strong> — 2027년 이직 1일 하한 68,480원·상한 70,568원(기초일액 상한 117,614원, 대통령령 제37052호). 2026년 이직자는 종전 68,100원. <a href="../calc/severance-unemployment.html">계산기</a> · <a href="../guide/severance-unemployment-2027.html">가이드</a></li>
+      <li><strong>최저임금 10,700원</strong> — 월 환산 2,236,300원(10,700×209). <a href="../calc/hourly-lotto.html">시급·주휴수당</a></li>
+      <li><strong>카드공제 2027 vs 2026</strong> — 2027년 사용분부터 대중교통 40% 폐지(신용 15%·체크 30% 통합), 문화체육 30% 총급여 제한 해제, 추가한도 200/100만원. 2026년 귀속(1~2월 연말정산)은 종전 그대로. <a href="../calc/card-deduction.html">계산기</a> · <a href="../guide/year-end-card-2026.html">2026 귀속 정리</a></li>
+      <li><strong>2027년 귀속 세제</strong> — 부양가족 소득요건 300만원(총급여 750만원), 월세 세액공제 1,400만원·청년 17%, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지·혼인세액공제 종료. <a href="../calc/salary-2027.html">실수령액</a></li>
+      <li><strong>프리랜서 원천징수 3.3% → 2.2%</strong> — 2027-01-01 이후 <b>지급분</b>부터(일한 날 아님) 소득세 2%+지방소득세 0.2%. 보험모집인·방문판매·음료품 계약배달·의료보건 용역만 3.3% 유지, 최종 종합소득세는 동일(5월 환급액 감소). 소득세법 법률 제22151호 제129조①3. <a href="../calc/vat.html">부가세·프리랜서</a> · <a href="../guide/insurance-2027.html">2027 세제 정리</a></li>
+      <li><strong>건강보험료 상한 4,715,790원</strong>(근로자 몫)·하한 10,080원 — 고시 제2026-280호. <a href="../calc/salary-2027.html">실수령액</a></li>
+      <li><strong>취득세 생애최초 300/200만원</strong> — 60㎡ 이하·3억/수도권 6억 이하 비아파트 등 300만원, 그 외 200만원, 12억 이하·거주 목적(제36조의3). 금통위 1/14·HUG 6.7%. <a href="../calc/acquisition-tax.html">취득세</a> · <a href="../calc/jeonse-monthly.html">전월세</a> · <a href="../guide/real-estate-tax-fee.html">부동산 가이드</a></li>
+      <li><strong>유류세 1/31까지·증권거래세 0.20%·부가세 7/1</strong> — 유류세 인하(휘발유 15%·경유/부탄 25%)는 2027-01-31까지, 증권거래세 0.20% 유지, 2027-07-01부터 세금계산서 작성일=공급일. <a href="../calc/fuel-cost.html">유류비</a> · <a href="../calc/stock-average.html">주식</a> · <a href="../calc/vat.html">부가세</a></li>
+    </ol>
+    <div class="notice-pending">
+      <p class="notice-pending-h">아직 확정 전(공포·통과 대기) — 계산 미반영</p>
+      <ul>
+        <li>40세 미만 생애최초 취득세 300만원·오피스텔 포함 — 12/29 국회 통과, <b>공포 전</b></li>
+        <li>실업급여 주 6일 지급 — 2027-04-01 예정, <b>국회 계류</b></li>
+        <li>소득세 과표 1,500/5,300만원·식대 25만원 — <b>정부안(국회 미통과)</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice-foot">
+    <button type="button" class="btn ghost" id="notice-today">오늘 다시 보지 않기</button>
+    <button type="button" class="btn" id="notice-close">닫기</button>
+  </div>
+</dialog>
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>주식·투자</span><span aria-hidden="true">/</span><strong>예금·적금 이자</strong></nav>
@@ -254,6 +293,7 @@
 <p><strong>예금</strong>은 목돈을 한 번에 넣고 만기까지 두는 상품이라 이자 = 원금 × 연이율 × 기간입니다. <strong>적금</strong>은 매달 나눠 넣기 때문에 마지막 달에 넣은 돈에는 한 달치 이자만 붙어, 1년 만기 적금의 실효 이자율은 표시 금리의 절반 수준입니다.</p>
 <p>이자에는 <strong>15.4%</strong>(소득세 14% + 지방소득세 1.4%) 이자과세가 붙습니다. 세금우대(9.5%)나 비과세 상품도 선택할 수 있어요. 세후 수익률 = 세후 이자 ÷ 원금입니다.</p>
 <div class="callout tip"><strong>핵심 한 줄</strong> 500만원을 연 3.5% 정기예금에 12개월 넣으면 세전 이자 175,000원, 15.4% 세금을 떼고 148,050원을 받아요. 비과세라면 26,950원을 더 받아요.</div>
+<div class="callout info"><strong>2027년 제도 메모</strong> 생산적금융 ISA(조세특례제한법 제91조의29, 2027-01-01 시행·계좌 출시일은 시행령에 따름·총 2억원, 청년 10% 소득공제 연 200만원)와 청년미래적금 개편(소득요건 폐지·우대금리 15%)이 새로 생깁니다. 금액·연령 등 세부 산식은 시행령 위임 사항이라 확정 전에는 금액을 단정하지 않습니다.</div>
 <h2>예·적금 고르는 실전 팁</h2>
 <ul>
 <li><strong>금리 0.1%p 차이의 크기</strong> — 1,000만원 · 1년 기준 0.1%p 차이는 세전 1만원, 세후 8,460원입니다. 금리보다 중도해지 이율·우대 조건을 함께 보세요.</li>
@@ -284,7 +324,7 @@
 
     <section class="doc sources">
       <h2 class="section-title">계산 근거</h2>
-      <ul><li>소득세법 제16조·제129조 — 이자소득 원천징수 14%</li><li>지방소득세법 제103조의3 — 지방소득세 1.4%</li><li>조세특례제한법 — 비과세종합저축·세금우대저축</li></ul>
+      <ul><li>소득세법 제16조·제129조 — 이자소득 원천징수 14%</li><li>지방소득세법 제103조의3 — 지방소득세 1.4%</li><li>조세특례제한법 — 비과세종합저축·세금우대저축, 생산적금융 ISA(제91조의29, 2027-01-01 시행)</li></ul>
       <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
     </section>
   </div>
@@ -316,5 +356,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../calc/core.js" defer></script>
 <script src="../calc/engine.js" defer></script>
+<script src="../notice.js" defer></script>
 </body>
 </html>

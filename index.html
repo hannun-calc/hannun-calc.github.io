@@ -140,6 +140,45 @@
     </button>
   </div>
 </header>
+<div class="notice-bar" id="notice-bar" role="region" aria-label="2027년 달라진 기준 안내">
+  <div class="wrap notice-in">
+    <p class="notice-txt"><strong>2027년 1월 1일</strong>부터 4대보험·실업급여·카드공제·취득세 기준이 바뀝니다</p>
+    <button type="button" class="notice-btn" id="notice-open" aria-haspopup="dialog" aria-controls="notice-dialog">달라진 점 보기</button>
+    <button type="button" class="notice-x" id="notice-bar-close" aria-label="배너 닫기">×</button>
+  </div>
+</div>
+<dialog class="notice-modal" id="notice-dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-head">
+    <h2 class="notice-title" id="notice-title">2027년 달라진 기준</h2>
+    <button type="button" class="notice-x" id="notice-x" aria-label="모달 닫기">×</button>
+  </div>
+  <div class="notice-body">
+    <p class="notice-sub">2027년 1월 1일부터 시행·적용되는 <strong>확정 변경</strong>만 계산에 반영했습니다. (기준일 2026-12-31)</p>
+    <ol class="notice-list">
+      <li><strong>4대보험 확정</strong> — 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호). 근로자 합계 <b>약 10.09%</b>. <a href="calc/salary-2027.html">실수령액</a> · <a href="guide/insurance-2027.html">4대보험 정리</a></li>
+      <li><strong>실업급여 70,568원</strong> — 2027년 이직 1일 하한 68,480원·상한 70,568원(기초일액 상한 117,614원, 대통령령 제37052호). 2026년 이직자는 종전 68,100원. <a href="calc/severance-unemployment.html">계산기</a> · <a href="guide/severance-unemployment-2027.html">가이드</a></li>
+      <li><strong>최저임금 10,700원</strong> — 월 환산 2,236,300원(10,700×209). <a href="calc/hourly-lotto.html">시급·주휴수당</a></li>
+      <li><strong>카드공제 2027 vs 2026</strong> — 2027년 사용분부터 대중교통 40% 폐지(신용 15%·체크 30% 통합), 문화체육 30% 총급여 제한 해제, 추가한도 200/100만원. 2026년 귀속(1~2월 연말정산)은 종전 그대로. <a href="calc/card-deduction.html">계산기</a> · <a href="guide/year-end-card-2026.html">2026 귀속 정리</a></li>
+      <li><strong>2027년 귀속 세제</strong> — 부양가족 소득요건 300만원(총급여 750만원), 월세 세액공제 1,400만원·청년 17%, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지·혼인세액공제 종료. <a href="calc/salary-2027.html">실수령액</a></li>
+      <li><strong>프리랜서 원천징수 3.3% → 2.2%</strong> — 2027-01-01 이후 <b>지급분</b>부터(일한 날 아님) 소득세 2%+지방소득세 0.2%. 보험모집인·방문판매·음료품 계약배달·의료보건 용역만 3.3% 유지, 최종 종합소득세는 동일(5월 환급액 감소). 소득세법 법률 제22151호 제129조①3. <a href="calc/vat.html">부가세·프리랜서</a> · <a href="guide/insurance-2027.html">2027 세제 정리</a></li>
+      <li><strong>건강보험료 상한 4,715,790원</strong>(근로자 몫)·하한 10,080원 — 고시 제2026-280호. <a href="calc/salary-2027.html">실수령액</a></li>
+      <li><strong>취득세 생애최초 300/200만원</strong> — 60㎡ 이하·3억/수도권 6억 이하 비아파트 등 300만원, 그 외 200만원, 12억 이하·거주 목적(제36조의3). 금통위 1/14·HUG 6.7%. <a href="calc/acquisition-tax.html">취득세</a> · <a href="calc/jeonse-monthly.html">전월세</a> · <a href="guide/real-estate-tax-fee.html">부동산 가이드</a></li>
+      <li><strong>유류세 1/31까지·증권거래세 0.20%·부가세 7/1</strong> — 유류세 인하(휘발유 15%·경유/부탄 25%)는 2027-01-31까지, 증권거래세 0.20% 유지, 2027-07-01부터 세금계산서 작성일=공급일. <a href="calc/fuel-cost.html">유류비</a> · <a href="calc/stock-average.html">주식</a> · <a href="calc/vat.html">부가세</a></li>
+    </ol>
+    <div class="notice-pending">
+      <p class="notice-pending-h">아직 확정 전(공포·통과 대기) — 계산 미반영</p>
+      <ul>
+        <li>40세 미만 생애최초 취득세 300만원·오피스텔 포함 — 12/29 국회 통과, <b>공포 전</b></li>
+        <li>실업급여 주 6일 지급 — 2027-04-01 예정, <b>국회 계류</b></li>
+        <li>소득세 과표 1,500/5,300만원·식대 25만원 — <b>정부안(국회 미통과)</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice-foot">
+    <button type="button" class="btn ghost" id="notice-today">오늘 다시 보지 않기</button>
+    <button type="button" class="btn" id="notice-close">닫기</button>
+  </div>
+</dialog>
 <main id="main">
   <section class="hub-hero">
     <div class="wrap">
@@ -235,15 +274,15 @@
                   <input class="num" id="net-dependents" inputmode="numeric" value="1" min="1" max="10">
                   <span class="suffix">명</span>
                 </div>
-                <p class="hint">본인 포함</p>
+                <p class="hint">본인 포함 · 2027년 귀속 소득요건 300만원(총급여 750만)</p>
               </div>
               <div class="field">
-                <label class="label" for="net-children">20세 이하 자녀</label>
+                <label class="label" for="net-children">자녀 수 (세액공제)</label>
                 <div class="input-wrap small">
                   <input class="num" id="net-children" inputmode="numeric" value="0" min="0" max="6">
                   <span class="suffix">명</span>
                 </div>
-                <p class="hint">자녀세액공제 대상</p>
+                <p class="hint">2027년 귀속 10세 이상 · 2026년 귀속 9세 이상</p>
               </div>
             </div>
           </div>
@@ -286,14 +325,14 @@
       <p class="search-status" id="search-status" aria-live="polite"></p>
       <div class="tool-grid" id="tool-grid">
 <a class="tool-card" href="calc/salary-2027.html" data-cat="pay" data-slug="salary-2027" data-search="2027 실수령액 실수령액 연봉 월급 4대보험 국민연금 건강보험 소득세 세후 월급여 연봉·월급에서 4대보험·소득세를 떼고 통장에 들어오는 금액"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M16.5 14.5h2"/></svg></span><span class="tool-body"><strong class="tool-name">2027 실수령액</strong><span class="tool-desc">연봉·월급에서 4대보험·소득세를 떼고 통장에 들어오는 금액</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
-<a class="tool-card" href="calc/card-deduction.html" data-cat="pay" data-slug="card-deduction" data-search="연말정산 카드공제 연말정산 카드 소득공제 신용카드 체크카드 현금영수증 25% 문턱 공제한도 자녀 한도 총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span><span class="tool-body"><strong class="tool-name">연말정산 카드공제</strong><span class="tool-desc">총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
-<a class="tool-card" href="calc/severance-unemployment.html" data-cat="pay" data-slug="severance-unemployment" data-search="퇴직금·실업급여 퇴직금 실업급여 구직급여 퇴사 평균임금 상한 하한 최저임금 소정급여일수 고용24 평균임금으로 퇴직금을, 2026·2027 상·하한으로 실업급여를 계산"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/><path d="M12 3v1.5"/></svg></span><span class="tool-body"><strong class="tool-name">퇴직금·실업급여</strong><span class="tool-desc">평균임금으로 퇴직금을, 2026·2027 상·하한으로 실업급여를 계산</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
+<a class="tool-card" href="calc/card-deduction.html" data-cat="pay" data-slug="card-deduction" data-search="연말정산 카드공제 연말정산 카드 소득공제 신용카드 체크카드 현금영수증 25% 문턱 공제한도 자녀 한도 2027 대중교통 폐지 문화체육 총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제 (2026/2027년 사용분)"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span><span class="tool-body"><strong class="tool-name">연말정산 카드공제</strong><span class="tool-desc">총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제 (2026/2027년 사용분)</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
+<a class="tool-card" href="calc/severance-unemployment.html" data-cat="pay" data-slug="severance-unemployment" data-search="퇴직금·실업급여 퇴직금 실업급여 구직급여 퇴사 평균임금 상한 하한 최저임금 소정급여일수 고용24 2027 70568 평균임금으로 퇴직금을, 2026·2027 확정 상·하한으로 실업급여를 계산"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/><path d="M12 3v1.5"/></svg></span><span class="tool-body"><strong class="tool-name">퇴직금·실업급여</strong><span class="tool-desc">평균임금으로 퇴직금을, 2026·2027 확정 상·하한으로 실업급여를 계산</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/hourly-lotto.html" data-cat="pay" data-slug="hourly-lotto" data-search="시급·주휴수당·로또 시급 주휴수당 알바 월급 최저임금 로또 당첨금 세금 실수령 아르바이트 월급(주휴수당 포함)과 로또 당첨금 실수령액"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tool-body"><strong class="tool-name">시급·주휴수당·로또</strong><span class="tool-desc">아르바이트 월급(주휴수당 포함)과 로또 당첨금 실수령액</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/vat.html" data-cat="pay" data-slug="vat" data-search="부가세 vat 부가세 vat 공급가액 합계 금액 포함 별도 10% 계산 프리랜서 인보이스 공급가액과 부가세 10%를 더하거나 포함 금액에서 거꾸로 분리"><span class="tool-ic ico-pay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6"/><path d="M9 12h6"/></svg></span><span class="tool-body"><strong class="tool-name">부가세 VAT</strong><span class="tool-desc">공급가액과 부가세 10%를 더하거나 포함 금액에서 거꾸로 분리</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/loan-interest.html" data-cat="prop" data-slug="loan-interest" data-search="대출 이자 비교 대출 이자 계산기 원리금균등 원금균등 만기일시 주택담보대출 신용대출 월 상환액 원리금균등·원금균등·만기일시 상환 방식별 총이자 비교"><span class="tool-ic ico-prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 20h18"/></svg></span><span class="tool-body"><strong class="tool-name">대출 이자 비교</strong><span class="tool-desc">원리금균등·원금균등·만기일시 상환 방식별 총이자 비교</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/jeonse-monthly.html" data-cat="prop" data-slug="jeonse-monthly" data-search="전월세 전환율 전월세 전환 전세 월세 전환율 전세보증금 반전세 월세 계산 법정 상한 기준금리 전세↔월세 전환 시 법정 상한 월세·환산 보증금 계산"><span class="tool-ic ico-prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span class="tool-body"><strong class="tool-name">전월세 전환율</strong><span class="tool-desc">전세↔월세 전환 시 법정 상한 월세·환산 보증금 계산</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/brokerage-fee.html" data-cat="prop" data-slug="brokerage-fee" data-search="부동산 중개보수(복비) 부동산 중개보수 복비 중개수수료 매매 임대차 월세 오피스텔 상가 토지 상한요율 매매·임대차·오피스텔·상가 중개보수 법정 상한"><span class="tool-ic ico-prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l4-4 4 3 4-3 4 4"/><path d="M8 12l3 3"/><path d="M12 15l2-2"/><path d="M4 12v3l4 4h8l4-4v-3"/></svg></span><span class="tool-body"><strong class="tool-name">부동산 중개보수(복비)</strong><span class="tool-desc">매매·임대차·오피스텔·상가 중개보수 법정 상한</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
-<a class="tool-card" href="calc/acquisition-tax.html" data-cat="prop" data-slug="acquisition-tax" data-search="주택 취득세 취득세 주택 취득세 계산기 아파트 생애최초 감면 다주택 중과 조정대상지역 지방교육세 농어촌특별세 취득가액·주택 수·조정대상지역으로 취득세·지방교육세·농특세 계산"><span class="tool-ic ico-prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l3 3"/><path d="M13 10l2 2"/></svg></span><span class="tool-body"><strong class="tool-name">주택 취득세</strong><span class="tool-desc">취득가액·주택 수·조정대상지역으로 취득세·지방교육세·농특세 계산</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
+<a class="tool-card" href="calc/acquisition-tax.html" data-cat="prop" data-slug="acquisition-tax" data-search="주택 취득세 취득세 주택 취득세 계산기 아파트 생애최초 감면 300만원 200만원 제36조의3 다주택 중과 조정대상지역 지방교육세 농어촌특별세 일시적 2주택 취득가액·주택 수·조정대상지역·생애최초 감면(300/200만)으로 취득세 계산"><span class="tool-ic ico-prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l3 3"/><path d="M13 10l2 2"/></svg></span><span class="tool-body"><strong class="tool-name">주택 취득세</strong><span class="tool-desc">취득가액·주택 수·조정대상지역·생애최초 감면(300/200만)으로 취득세 계산</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/stock-average.html" data-cat="invest" data-slug="stock-average" data-search="주식 물타기·평단가 주식 물타기 평단가 계산기 추가매수 목표가 손익분기 주식 평균단가 추가 매수 후 새 평단가와 목표 수익률 도달가"><span class="tool-ic ico-invest"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l3-4 3 2 5-6"/></svg></span><span class="tool-body"><strong class="tool-name">주식 물타기·평단가</strong><span class="tool-desc">추가 매수 후 새 평단가와 목표 수익률 도달가</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/deposit-savings.html" data-cat="invest" data-slug="deposit-savings" data-search="예금·적금 이자 예금 적금 이자 계산기 단리 월복리 세후 이자 과세 15.4% 비과세 세금우대 예금·적금 단리·월복리 이자와 세후 수령액"><span class="tool-ic ico-invest"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a7 7 0 0 1 14 0v3a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-3Z"/><path d="M9 10V8a3 3 0 0 1 6 0v2"/><path d="M19 13h2v3h-2"/><circle cx="15" cy="13" r=".8"/></svg></span><span class="tool-body"><strong class="tool-name">예금·적금 이자</strong><span class="tool-desc">예금·적금 단리·월복리 이자와 세후 수령액</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
 <a class="tool-card" href="calc/unit-price-discount.html" data-cat="life" data-slug="unit-price-discount" data-search="단가 비교·할인율 단가 비교 할인율 계산기 100g 가격 용량 대용량 가성비 정가 판매가 할인 용량이 다른 두 상품의 단가 비교와 할인율 계산"><span class="tool-ic ico-life"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12 4h8v8l-8.5 8.5-8-8Z"/><circle cx="16" cy="8" r="1.4"/></svg></span><span class="tool-body"><strong class="tool-name">단가 비교·할인율</strong><span class="tool-desc">용량이 다른 두 상품의 단가 비교와 할인율 계산</span></span><span class="tool-arrow" aria-hidden="true">→</span></a>
@@ -328,9 +367,10 @@
           <tbody>
             <tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>법률 확정</td></tr>
             <tr><td>건강보험</td><td>3.595% (총 7.19%)</td><td>3.595% (총 7.19%)</td><td>동결 확정</td></tr>
-            <tr><td>장기요양 (건강보험료의)</td><td>13.14% (0.9448%)</td><td>13.90% (0.9994%)</td><td>위원회 의결</td></tr>
-            <tr><td>고용보험 (실업급여)</td><td>0.9%</td><td>1.0%</td><td>개정안</td></tr>
-            <tr><td><strong>합계</strong></td><td><strong>약 9.72%</strong></td><td><strong>약 10.02%</strong></td><td>—</td></tr>
+            <tr><td>장기요양 (건강보험료의)</td><td>13.14% (0.9448%)</td><td>13.90% (0.9994%)</td><td>대통령령 확정(제37003호)</td></tr>
+            <tr><td>고용보험 (실업급여)</td><td>0.9%</td><td>1.0%</td><td>대통령령 확정(제37053호)</td></tr>
+            <tr><td><strong>합계</strong></td><td><strong>약 9.72%</strong></td><td><strong>약 10.09%</strong></td><td>—</td></tr>
+            <tr><td>건강보험료 상한·하한(근로자 몫)</td><td>4,591,740원 · 10,080원</td><td><strong>4,715,790원</strong> · 10,080원</td><td>고시 확정(제2026-280호)</td></tr>
           </tbody>
         </table>
       </div>
@@ -341,25 +381,28 @@
           <caption class="sr-only">최저임금과 구직급여 상·하한</caption>
           <thead><tr><th scope="col">구분</th><th scope="col">2026년</th><th scope="col">2027년</th></tr></thead>
           <tbody>
-            <tr><td>최저임금(시간급)</td><td>10,320원</td><td>10,700원</td></tr>
+            <tr><td>최저임금(시간급)</td><td>10,320원</td><td>10,700원 (월 환산 2,236,300원)</td></tr>
             <tr><td>구직급여 1일 하한(8시간)</td><td>66,048원</td><td>68,480원</td></tr>
-            <tr><td>구직급여 1일 상한</td><td>68,100원</td><td>68,100원(개정 전)</td></tr>
-            <tr><td>소정급여일수</td><td>120~270일</td><td>120~270일</td></tr>
+            <tr><td>구직급여 기초일액 상한</td><td>113,500원</td><td>117,614원</td></tr>
+            <tr><td>구직급여 1일 상한</td><td>68,100원</td><td><strong>70,568원</strong> (대통령령 제37052호)</td></tr>
+            <tr><td>소정급여일수</td><td>120~270일</td><td>120~270일 (주 6일 지급안은 계류 중)</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="sub-title">신용카드 소득공제 (2026년 귀속)</h3>
+      <h3 class="sub-title">신용카드 소득공제 (2026년 사용분 / 2027년 사용분)</h3>
       <div class="table-wrap">
         <table class="rate-table">
-          <caption class="sr-only">신용카드 소득공제 공제율과 한도</caption>
-          <thead><tr><th scope="col">결제 수단·사용처</th><th scope="col">공제율</th><th scope="col">비고</th></tr></thead>
+          <caption class="sr-only">신용카드 소득공제 공제율과 한도 — 2026년 사용분과 2027년 사용분</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">2026년 사용분 (2027년 1~2월 연말정산)</th><th scope="col">2027년 사용분 (2028년 연말정산)</th></tr></thead>
           <tbody>
-            <tr><td>신용카드</td><td>15%</td><td>문턱(총급여 25%)을 먼저 채움</td></tr>
-            <tr><td>체크카드·현금영수증</td><td>30%</td><td>문턱을 넘은 뒤 늘리면 유리</td></tr>
-            <tr><td>전통시장·대중교통</td><td>40%</td><td>추가한도 별도</td></tr>
-            <tr><td>기본 한도</td><td>300만원</td><td>총급여 7천만원 초과 250만원</td></tr>
-            <tr><td>자녀 한도</td><td>350·400만원</td><td>자녀 1명 / 2명 이상(7천만원 초과 275·300만원)</td></tr>
+            <tr><td>신용카드</td><td>15%</td><td>15%</td></tr>
+            <tr><td>체크카드·현금영수증</td><td>30%</td><td>30%</td></tr>
+            <tr><td>전통시장</td><td>40%</td><td>40%</td></tr>
+            <tr><td>대중교통</td><td>40% 별도공제</td><td><strong>폐지</strong>(신용 15%·체크 30% 통합)</td></tr>
+            <tr><td>문화체육관광</td><td>30% (총급여 7천만원 이하만)</td><td>30% (총급여 제한 없음)</td></tr>
+            <tr><td>기본 한도</td><td>300만원 (자녀 1명 350·2명 이상 400)</td><td>동일</td></tr>
+            <tr><td>추가한도(전통시장 등 40%)</td><td>300 / 200만원</td><td><strong>200 / 100만원</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -375,12 +418,14 @@
             <tr><td>취득세 3~4주택</td><td>8~12%</td><td>조정 여부와 주택 수에 따라</td></tr>
             <tr><td>지방교육세</td><td>0.1~0.4%</td><td>기본세율은 취득세율의 10%</td></tr>
             <tr><td>농어촌특별세</td><td>0.2~1.0%</td><td>전용 85㎡ 초과 시</td></tr>
-            <tr><td>중개보수 매매</td><td>0.4~0.7%</td><td>5천만원 미만 0.6%(한도 25만), 2억 미만 0.5%(한도 80만)</td></tr>
-            <tr><td>중개보수 임대차</td><td>0.3~0.6%</td><td>5천만원 미만 0.5%(한도 20만), 1억 미만 0.4%(한도 30만)</td></tr>
+            <tr><td>취득세 생애최초 감면</td><td>300만 / 200만원</td><td>제36조의3 · 12억원 이하·거주 목적(300만: 60㎡ 이하·3억/수도권 6억 이하 비아파트 등)</td></tr>
+            <tr><td>일시적 2주택</td><td>2년 / 3년</td><td>조정대상지역 2년, 그 외 3년(시행령 제28조의 5)</td></tr>
+            <tr><td>중개보수 매매</td><td>0.4~0.7%</td><td>5천만원 미만 0.6%(한도 25만), 2억 미만 0.5%(한도 80만), 2억~9억 0.4%</td></tr>
+            <tr><td>중개보수 임대차</td><td>0.3~0.6%</td><td>5천만 미만 0.5%(20만), 1억 미만 0.4%(30만), 1억~6억 0.3%, 6억~12억 0.4%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">출처: 국민연금법 부칙(법률 제20903호), 보건복지부 보도자료(2026년 건강보험료율 7.19%, 2026년 장기요양보험료율 0.9448%), 2026년 제5차 장기요양위원회(2027년 0.9994%), 고용산재보험료징수법 시행령 제12조·개정안, 고용보험법 시행령 제68조(기초일액 상한 113,500원), 고용노동부 최저임금 고시, 조세특례제한법 제126조의2, 지방세법 제11조·제13조의2·제151조, 공인중개사법 시행규칙 별표 1·2, 주택임대차보호법 제7조의2·시행령 제9조. · <a href="methodology.html">계산 기준·검수 절차 자세히 보기</a></p>
+      <p class="note">출처: 국민연금법 부칙(법률 제20903호), 보건복지부 2026년 건강보험료율 7.19%·2026-09-08 건정심 동결 의결, 노인장기요양보험법 시행령(대통령령 제37003호, 0.9994%), 고용산재보험료징수법 시행령(대통령령 제37053호, 1.0%), 보건복지부고시 제2026-280호(건강보험료 상한 4,715,790원), 고용보험법 시행령(대통령령 제37052호, 기초일액 상한 117,614원·상한 70,568원), 고용노동부고시 제2026-60호(최저임금 10,700원), 소득세법·조세특례제한법(법률 제22151호·제22152호, 2026-12-22), 조세특례제한법 시행령 제121조의2, 지방세법 제11조·제13조의2·제151조, 지방세특례제한법 제36조의3, 공인중개사법 시행규칙 별표 1·2, 주택임대차보호법 제7조의2·시행령 제9조. · <a href="methodology.html">계산 기준·검수 절차 자세히 보기</a></p>
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
@@ -399,7 +444,7 @@
       </details>
       <details>
         <summary>퇴직금·실업급여는 어떻게 계산하나요?</summary>
-        <p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)이고, 1년 이상 계속 근로한 경우에 발생합니다. 실업급여(구직급여)는 평균임금의 60%에 상·하한을 적용하며, 2027년 이직자는 하한 68,480원이 적용됩니다.</p>
+        <p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)이고, 1년 이상 계속 근로한 경우에 발생합니다. 실업급여(구직급여)는 평균임금의 60%에 상·하한을 적용하며, 2027년 이직자는 하한 68,480원·상한 70,568원이 나란히 적용됩니다(대통령령 제37052호).</p>
       </details>
       <details>
         <summary>주택 취득세율은 얼마인가요?</summary>
@@ -440,5 +485,6 @@
 <script src="calc/core.js" defer></script>
 <script src="calc/engine.js" defer></script>
 <script src="hub.js" defer></script>
+<script src="notice.js" defer></script>
 </body>
 </html>

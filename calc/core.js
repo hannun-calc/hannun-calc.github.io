@@ -21,14 +21,14 @@
       label: '2026년'
     },
     2027: {
-      pension: 5.0,         // 2027년 근로자 5.0% (전체 10%) — 국민연금법 부칙
-      healthTotal: 7.19,    // 동결
-      ltcIncome: 0.9994,    // 장기요양위원회 의결 (시행령 개정 전)
-      emp: 1.0,             // 개정안 기준 (시행령 개정 전, 미확정)
-      pensionMin: 410000, pensionMax: 6590000,
-      healthMin: 10080, healthMax: 4591740,
+      pension: 5.0,         // 국민연금 근로자 5.0% (전체 10%) — 국민연금법 부칙(법률 제20903호) 확정
+      healthTotal: 7.19,    // 동결 확정 (건정심 2026-09-08)
+      ltcIncome: 0.9994,    // 확정 — 노인장기요양보험법 시행령 대통령령 제37003호(2026-12-29 공포, 2027-01-01 시행), 건보료의 13.90%
+      emp: 1.0,             // 확정 — 고용산재보험료징수법 시행령 대통령령 제37053호(2026-12-31 공포, 2027-01-01 시행), 전체 2.0%
+      pensionMin: 410000, pensionMax: 6590000,   // 2026.7~2027.6 고시(제2026-31호). 2027.7~2028.6은 시한 2027-03-31 재고시 전
+      healthMin: 10080, healthMax: 4715790,      // 근로자 몫 상·하한 — 보건복지부고시 제2026-280호(2026-12-28 발령, 2027-01-01 시행)
       minWage: 10700,
-      benefitCap: 68100, benefitLowerRate: 0.8, baseCap: 113500,
+      benefitCap: 70568, benefitLowerRate: 0.8, baseCap: 117614.4, // 고용보험법 시행령 대통령령 제37052호(2026-12-31 공포, 2027-01-01 시행)
       label: '2027년'
     }
   };
@@ -157,7 +157,8 @@
     };
   };
 
-  // 카드 소득공제 (조세특례제한법 제126조의2)
+  // 카드 소득공제 (조세특례제한법 제126조의2, 시행령 제121조의2)
+  // year: '2026'(2027년 1~2월 연말정산, 부칙 제68조로 종전 규칙 유지) / '2027'(법률 제22152호, 2026-12-22)
   CALC.cardLimit = function (gross, children) {
     const n = Math.max(0, Math.round(children || 0));
     if (gross <= 70000000) return n >= 2 ? 4000000 : n === 1 ? 3500000 : 3000000;
@@ -165,25 +166,30 @@
   };
 
   CALC.cardDeduction = function (o) {
+    const year = String(o.year || '2026') === '2027' ? '2027' : '2026';
     const gross = Math.max(0, o.gross);
     const credit = Math.max(0, o.credit);
     const debit = Math.max(0, o.debit);
-    const transit = Math.max(0, o.transit || 0);
+    // 2027년 사용분부터 대중교통 40% 별도공제는 폐지(신용 15%·체크 30%로 통합)되어 계산에서 제외합니다.
+    const transit = year === '2026' ? Math.max(0, o.transit || 0) : 0;
     const market = Math.max(0, o.market || 0);
-    const cultural = Math.max(0, o.cultural || 0); // 총급여 7천만 이하 문화체육 30%
+    const cultural = Math.max(0, o.cultural || 0);
     const total = credit + debit + transit + market + cultural;
     const threshold = gross * 0.25;
     const creditUse = Math.max(0, total - debit - transit - market - cultural);
 
+    // 문화체육관광 30%: 2026년 사용분은 총급여 7천만원 이하만, 2027년 사용분은 총급여 제한 없음
+    const culturalOK = year === '2027' ? true : gross <= 70000000;
+    const soft = debit + (culturalOK ? cultural : 0);
+
     const dedRaw = creditUse * 0.15 + debit * 0.30 + transit * 0.40 + market * 0.40
-      + (gross <= 70000000 ? cultural * 0.30 : 0);
+      + (culturalOK ? cultural * 0.30 : 0);
 
     let orderDed;
     if (threshold <= creditUse) orderDed = threshold * 0.15;
-    else if (threshold <= creditUse + debit + (gross <= 70000000 ? cultural : 0)) {
+    else if (threshold <= creditUse + soft) {
       orderDed = creditUse * 0.15 + (threshold - creditUse) * 0.30;
     } else {
-      const soft = debit + (gross <= 70000000 ? cultural : 0);
       orderDed = creditUse * 0.15 + soft * 0.30 + (threshold - creditUse - soft) * 0.40;
     }
 
@@ -195,7 +201,10 @@
 
     if (baseDed > limit) {
       const extraAvailable = (transit + market) * 0.40;
-      const extraLimit = gross <= 70000000 ? 3000000 : 2000000;
+      // 추가한도: 2026년 사용분 300/200만원 → 2027년 사용분 200/100만원
+      const extraLimit = year === '2027'
+        ? (gross <= 70000000 ? 2000000 : 1000000)
+        : (gross <= 70000000 ? 3000000 : 2000000);
       extra = Math.min(baseDed - limit, extraAvailable, extraLimit);
       deduction = limit + extra;
       capped = true;
@@ -215,9 +224,10 @@
     }
 
     return {
-      gross, total, threshold, creditUse, baseDed, limit, extra, deduction,
+      year, gross, total, threshold, creditUse, baseDed, limit, extra, deduction,
       capped, shortfall, progress: threshold > 0 ? Math.min(100, (total / threshold) * 100) : 0,
-      shiftGain,
+      shiftGain, culturalOK,
+      transitIgnored: year === '2027' && Math.max(0, o.transit || 0) > 0,
       saving: Math.round(deduction * 0.165) // 소득세 15% + 지방세 가정
     };
   };
@@ -386,14 +396,19 @@
     if (over85) farmRate = basic ? 0.2 : (rate === 8 ? 0.6 : 1.0);
     const farm = Math.floor(price * farmRate / 100);
 
-    const reliefOK = !!o.first && price <= 1200000000;
-    const relief = reliefOK ? Math.min(tax, 2000000) : 0;
+    // 생애최초 취득세 감면 (지방세특례제한법 제36조의3) — 취득가액 12억원 이하·거주 목적
+    // firstKind: 'none' | '300'(300만원: 60㎡ 이하·3억/수도권 6억 이하 비아파트·도시형·다가구·인구감소지역) | '200'(그 외)
+    const kindRaw = o.firstKind != null ? String(o.firstKind) : (o.first ? '200' : 'none');
+    const firstKind = kindRaw === '300' ? '300' : (kindRaw === '200' || kindRaw === 'true') ? '200' : 'none';
+    const reliefOK = firstKind !== 'none' && price <= 1200000000;
+    const reliefCap = firstKind === '300' ? 3000000 : 2000000;
+    const relief = reliefOK ? Math.min(tax, reliefCap) : 0;
     const taxFinal = tax - relief;
     const total = taxFinal + edu + farm;
 
     return {
       price, rate, basic, tier, tax, edu, farm, eduRate, farmRate,
-      relief, reliefOK, taxFinal, total,
+      relief, reliefOK, reliefCap, firstKind, taxFinal, total,
       effRate: price > 0 ? (total / price) * 100 : 0
     };
   };
@@ -585,14 +600,24 @@
     };
   };
 
-  // 로또 실수령액
+  // 로또 실수령액 — 200만원 이하 비과세 / 2백만 초과~3억 22% / 3억 초과분만 33%(누진・구간과세)
   CALC.lotto = function (o) {
     const prize = Math.max(0, o.prize);
-    let rate = 0, label = '비과세(200만원 이하)';
-    if (prize > 300000000) { rate = 0.33; label = '3억원 초과 · 33%(소득세 30% + 지방세 3%)'; }
-    else if (prize > 2000000) { rate = 0.22; label = '200만원 초과 3억원 이하 · 22%(소득세 20% + 지방세 2%)'; }
-    const tax = Math.round(prize * rate);
-    return { prize, rate, label, tax, net: prize - tax };
+    let tax, rate, bracket, label;
+    if (prize <= 2000000) {
+      tax = 0; rate = 0; bracket = 'exempt'; label = '비과세(200만원 이하)';
+    } else if (prize <= 300000000) {
+      tax = Math.round(prize * 0.22); rate = 0.22; bracket = '22';
+      label = '200만원 초과 3억원 이하 · 22%(소득세 20% + 지방세 2%)';
+    } else {
+      tax = Math.round(300000000 * 0.22 + (prize - 300000000) * 0.33);
+      rate = 0.33; bracket = '33';
+      label = '3억원까지 22% + 3억원 초과분만 33%(소득세 30% + 지방세 3%)';
+    }
+    return {
+      prize, rate, bracket, label, tax, net: prize - tax,
+      effectiveRate: prize > 0 ? (tax / prize) * 100 : 0
+    };
   };
 
   window.CALC = CALC;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027년 4대보험 요율 총정리 — 실수령액은 얼마나 줄어들까 | 한눈계산</title>
-<meta name="description" content="2027년 국민연금 5.0%, 건강보험 3.595% 동결, 장기요양 13.90%, 고용보험 1.0% 개정안까지 근로자 부담 요율을 정리하고, 연봉 3천·5천·8천만원의 2026년 대비 실수령액 차이를 계산했습니다.">
+<meta name="description" content="2027년 국민연금 5.0%, 건강보험 3.595% 동결, 장기요양 13.90%(0.9994%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호) 확정 요율과 건강보험료 상한 4,715,790원을 정리하고, 연봉 3천·5천·8천만원의 2026년 대비 실수령액 차이를 계산했습니다.">
 
 <meta name="author" content="한눈계산">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="한눈계산">
 <meta property="og:title" content="2027년 4대보험 요율 총정리 — 실수령액은 얼마나 줄어들까 | 한눈계산">
-<meta property="og:description" content="2027년 근로자 부담 요율과 2026년 대비 실수령액 차이를 연봉별로 정리했습니다.">
+<meta property="og:description" content="2027년 근로자 부담 요율(합계 약 10.09%)과 2026년 대비 실수령액 차이를 연봉별로 정리했습니다.">
 <meta property="og:url" content="https://hannun-calc.github.io/guide/insurance-2027.html">
 <meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027년 4대보험 요율 총정리 — 실수령액은 얼마나 줄어들까 | 한눈계산">
-<meta name="twitter:description" content="2027년 근로자 부담 요율과 2026년 대비 실수령액 차이를 연봉별로 정리했습니다.">
+<meta name="twitter:description" content="2027년 근로자 부담 요율(합계 약 10.09%)과 2026년 대비 실수령액 차이를 연봉별로 정리했습니다.">
 <meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../favicon.svg">
@@ -38,7 +38,7 @@
     {
       "@type": "Article",
       "headline": "2027년 4대보험 요율, 실수령액은 얼마나 줄어들까",
-      "description": "2027년 국민연금 5.0%, 건강보험 3.595% 동결, 장기요양 13.90%, 고용보험 1.0% 개정안까지 근로자 부담 요율을 정리하고, 연봉 3천·5천·8천만원의 2026년 대비 실수령액 차이를 계산했습니다.",
+      "description": "2027년 국민연금 5.0%, 건강보험 3.595% 동결, 장기요양 13.90%(0.9994%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호) 확정 요율과 건강보험료 상한 4,715,790원을 정리하고, 연봉 3천·5천·8천만원의 2026년 대비 실수령액 차이를 계산했습니다.",
       "inLanguage": "ko",
       "url": "https://hannun-calc.github.io/guide/insurance-2027.html",
       "mainEntityOfPage": "https://hannun-calc.github.io/guide/insurance-2027.html",
@@ -84,6 +84,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "2026년과 같은 7.19%(근로자 3.595%)로 2027년도 동결이 의결됐습니다. 다만 장기요양보험료는 건강보험료의 13.14%에서 13.90%로 올라 소폭 인상됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 고용보험·장기요양 요율은 확정됐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 고용보험 1.0%는 고용산재보험료징수법 시행령 대통령령 제37053호(2026-12-31 공포), 장기요양 0.9994%는 노인장기요양보험법 시행령 대통령령 제37003호(2026-12-29 공포)로 2027-01-01부터 시행이 확정됐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "건강보험료 상한은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 근로자 몫 상한은 4,715,790원(보건복지부고시 제2026-280호), 하한은 10,080원입니다. 상한은 월 보수 약 1억 3,118만원을 넘을 때 적용됩니다."
           }
         }
       ]
@@ -142,69 +158,122 @@
     </button>
   </div>
 </header>
+<div class="notice-bar" id="notice-bar" role="region" aria-label="2027년 달라진 기준 안내">
+  <div class="wrap notice-in">
+    <p class="notice-txt"><strong>2027년 1월 1일</strong>부터 4대보험·실업급여·카드공제·취득세 기준이 바뀝니다</p>
+    <button type="button" class="notice-btn" id="notice-open" aria-haspopup="dialog" aria-controls="notice-dialog">달라진 점 보기</button>
+    <button type="button" class="notice-x" id="notice-bar-close" aria-label="배너 닫기">×</button>
+  </div>
+</div>
+<dialog class="notice-modal" id="notice-dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-head">
+    <h2 class="notice-title" id="notice-title">2027년 달라진 기준</h2>
+    <button type="button" class="notice-x" id="notice-x" aria-label="모달 닫기">×</button>
+  </div>
+  <div class="notice-body">
+    <p class="notice-sub">2027년 1월 1일부터 시행·적용되는 <strong>확정 변경</strong>만 계산에 반영했습니다. (기준일 2026-12-31)</p>
+    <ol class="notice-list">
+      <li><strong>4대보험 확정</strong> — 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호). 근로자 합계 <b>약 10.09%</b>. <a href="../calc/salary-2027.html">실수령액</a> · <a href="../guide/insurance-2027.html">4대보험 정리</a></li>
+      <li><strong>실업급여 70,568원</strong> — 2027년 이직 1일 하한 68,480원·상한 70,568원(기초일액 상한 117,614원, 대통령령 제37052호). 2026년 이직자는 종전 68,100원. <a href="../calc/severance-unemployment.html">계산기</a> · <a href="../guide/severance-unemployment-2027.html">가이드</a></li>
+      <li><strong>최저임금 10,700원</strong> — 월 환산 2,236,300원(10,700×209). <a href="../calc/hourly-lotto.html">시급·주휴수당</a></li>
+      <li><strong>카드공제 2027 vs 2026</strong> — 2027년 사용분부터 대중교통 40% 폐지(신용 15%·체크 30% 통합), 문화체육 30% 총급여 제한 해제, 추가한도 200/100만원. 2026년 귀속(1~2월 연말정산)은 종전 그대로. <a href="../calc/card-deduction.html">계산기</a> · <a href="../guide/year-end-card-2026.html">2026 귀속 정리</a></li>
+      <li><strong>2027년 귀속 세제</strong> — 부양가족 소득요건 300만원(총급여 750만원), 월세 세액공제 1,400만원·청년 17%, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지·혼인세액공제 종료. <a href="../calc/salary-2027.html">실수령액</a></li>
+      <li><strong>프리랜서 원천징수 3.3% → 2.2%</strong> — 2027-01-01 이후 <b>지급분</b>부터(일한 날 아님) 소득세 2%+지방소득세 0.2%. 보험모집인·방문판매·음료품 계약배달·의료보건 용역만 3.3% 유지, 최종 종합소득세는 동일(5월 환급액 감소). 소득세법 법률 제22151호 제129조①3. <a href="../calc/vat.html">부가세·프리랜서</a> · <a href="../guide/insurance-2027.html">2027 세제 정리</a></li>
+      <li><strong>건강보험료 상한 4,715,790원</strong>(근로자 몫)·하한 10,080원 — 고시 제2026-280호. <a href="../calc/salary-2027.html">실수령액</a></li>
+      <li><strong>취득세 생애최초 300/200만원</strong> — 60㎡ 이하·3억/수도권 6억 이하 비아파트 등 300만원, 그 외 200만원, 12억 이하·거주 목적(제36조의3). 금통위 1/14·HUG 6.7%. <a href="../calc/acquisition-tax.html">취득세</a> · <a href="../calc/jeonse-monthly.html">전월세</a> · <a href="../guide/real-estate-tax-fee.html">부동산 가이드</a></li>
+      <li><strong>유류세 1/31까지·증권거래세 0.20%·부가세 7/1</strong> — 유류세 인하(휘발유 15%·경유/부탄 25%)는 2027-01-31까지, 증권거래세 0.20% 유지, 2027-07-01부터 세금계산서 작성일=공급일. <a href="../calc/fuel-cost.html">유류비</a> · <a href="../calc/stock-average.html">주식</a> · <a href="../calc/vat.html">부가세</a></li>
+    </ol>
+    <div class="notice-pending">
+      <p class="notice-pending-h">아직 확정 전(공포·통과 대기) — 계산 미반영</p>
+      <ul>
+        <li>40세 미만 생애최초 취득세 300만원·오피스텔 포함 — 12/29 국회 통과, <b>공포 전</b></li>
+        <li>실업급여 주 6일 지급 — 2027-04-01 예정, <b>국회 계류</b></li>
+        <li>소득세 과표 1,500/5,300만원·식대 25만원 — <b>정부안(국회 미통과)</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice-foot">
+    <button type="button" class="btn ghost" id="notice-today">오늘 다시 보지 않기</button>
+    <button type="button" class="btn" id="notice-close">닫기</button>
+  </div>
+</dialog>
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><a href="../index.html#guides">가이드</a><span aria-hidden="true">/</span><strong>2027년 4대보험 요율, 실수령액은 얼마나 줄어들까</strong></nav>
     <article class="card doc guide">
       <h1 class="section-title">2027년 4대보험 요율, 실수령액은 얼마나 줄어들까</h1>
-      <p class="section-lead">2027년에는 국민연금과 고용보험이 오르고 장기요양보험료율도 인상됩니다. 같은 연봉이라도 월 실수령액이 1만~2만원 줄어듭니다. 근로자 부담분만 표로 정리했습니다. (기준일 2026-12-31)</p>
-      <h2>1. 2027년 근로자 부담 요율</h2>
+      <p class="section-lead">2027년에는 국민연금과 고용보험이 오르고 장기요양보험료율도 인상됩니다. 세 요율 모두 12월 말 대통령령 공포·시행으로 확정됐습니다. 근로자 부담분만 표로 정리했습니다. (기준일 2026-12-31)</p>
+      <h2>1. 2027년 근로자 부담 요율 — 모두 확정</h2>
 <div class="table-wrap">
 <table class="rate-table">
 <caption class="sr-only">2026년과 2027년 근로자 부담 4대보험 요율</caption>
-<thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">상태</th></tr></thead>
+<thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">상태·근거</th></tr></thead>
 <tbody>
-<tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>법률 확정</td></tr>
-<tr><td>건강보험</td><td>3.595%(총 7.19%)</td><td>3.595%(총 7.19%)</td><td>동결 확정</td></tr>
-<tr><td>장기요양(건강보험료의)</td><td>13.14%(0.9448%)</td><td>13.90%(0.9994%)</td><td>위원회 의결</td></tr>
-<tr><td>고용보험(실업급여)</td><td>0.9%</td><td>1.0%</td><td>개정안(공포 전)</td></tr>
-<tr><td><strong>근로자 합계</strong></td><td><strong>약 9.72%</strong></td><td><strong>약 10.02%</strong></td><td>—</td></tr>
+<tr><td>국민연금</td><td>4.75%</td><td>5.0%</td><td>법률 확정(법률 제20903호)</td></tr>
+<tr><td>건강보험</td><td>3.595%(총 7.19%)</td><td>3.595%(총 7.19%)</td><td>동결 확정(건정심 2026-09-08)</td></tr>
+<tr><td>장기요양(건강보험료의)</td><td>13.14%(0.9448%)</td><td>13.90%(0.9994%)</td><td><strong>대통령령 확정</strong>(제37003호, 2026-12-29 공포·2027-01-01 시행)</td></tr>
+<tr><td>고용보험(실업급여)</td><td>0.9%</td><td>1.0%</td><td><strong>대통령령 확정</strong>(제37053호, 2026-12-31 공포·2027-01-01 시행)</td></tr>
+<tr><td><strong>근로자 합계</strong></td><td><strong>약 9.72%</strong></td><td><strong>약 10.09%</strong></td><td>5.0 + 3.595 + 0.4997 + 1.0</td></tr>
+<tr><td>건강보험료 상한(근로자 몫)</td><td>4,591,740원</td><td><strong>4,715,790원</strong></td><td>고시 확정(보건복지부고시 제2026-280호)</td></tr>
+<tr><td>건강보험료 하한(근로자 몫)</td><td>10,080원</td><td>10,080원</td><td>동일</td></tr>
 </tbody>
 </table>
 </div>
 <ul>
 <li><strong>국민연금</strong>은 국민연금법 부칙(법률 제20903호)에 따라 2026년 4.75%에서 2033년 13%(총 부담)까지 매년 0.5%p씩 오릅니다. 근로자 몫은 2027년 5.0%입니다.</li>
-<li><strong>건강보험료율</strong>은 2026년 7.19%(근로자 3.595%)로 결정된 뒤 2027년에도 동결이 의결됐습니다.</li>
-<li><strong>장기요양보험료</strong>는 건강보험료에 곱하는 방식이라, 건강보험료가 그대로여도 요율(13.14% → 13.90%)이 오르면 같이 오릅니다.</li>
-<li><strong>고용보험</strong> 1.0%는 시행령 개정안 단계입니다. 국회·공포 과정에서 달라질 수 있어 계산기에서는 '개정안'으로 표시합니다.</li>
+<li><strong>건강보험료율</strong>은 2026년 7.19%(근로자 3.595%)로 결정된 뒤 2027년에도 동결이 의결됐고, 상한은 근로자 몫 4,715,790원(월 보수 약 1억 3,118만원 초과 시 적용)·하한 10,080원으로 고시됐습니다.</li>
+<li><strong>장기요양보험료</strong>는 건강보험료에 곱하는 방식이라, 건강보험료가 그대로여도 요율(13.14% → 13.90%, 0.9448% → 0.9994%)이 오르면 같이 오릅니다.</li>
+<li><strong>고용보험</strong> 1.0%(전체 2.0%)는 고용산재보험료징수법 시행령 대통령령 제37053호(2026-12-31 공포, 2027-01-01 시행)로 확정됐습니다.</li>
+<li><strong>국민연금 기준소득월액 상·하한</strong>은 41만~659만원(2026.7~2027.6, 고시 제2026-31호)이고, 2027년 7월~2028년 6월 구간은 재고시 전(법정 시한 2027-03-31)이라 659만원을 7월 이후 값으로 단정하지 않습니다.</li>
 </ul>
 
 <h2>2. 연봉별 실수령액 변화 (본인 1인, 자녀 없음, 비과세 0원 가정)</h2>
-<div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">연봉</th><th scope="col">2026년 월 실수령</th><th scope="col">2027년 월 실수령</th><th scope="col">차이</th></tr></thead><tbody><tr><th scope="row">30,000,000원</th><td>2,222,985원</td><td>2,214,253원</td><td>−8,732원</td></tr><tr><th scope="row">40,000,000원</th><td>2,878,301원</td><td>2,867,805원</td><td>−10,496원</td></tr><tr><th scope="row">50,000,000원</th><td>3,518,069원</td><td>3,504,945원</td><td>−13,124원</td></tr><tr><th scope="row">70,000,000원</th><td>4,788,255원</td><td>4,769,883원</td><td>−18,372원</td></tr><tr><th scope="row">100,000,000원</th><td>6,541,536원</td><td>6,521,602원</td><td>−19,934원</td></tr></tbody></table></div><p class="note">본인 1인·자녀 없음·비과세 0원·연말정산 기준. 2027년 고용보험 1.0%는 개정안 기준입니다.</p>
+<div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">연봉</th><th scope="col">2026년 월 실수령</th><th scope="col">2027년 월 실수령</th><th scope="col">차이</th></tr></thead><tbody><tr><th scope="row">30,000,000원</th><td>2,222,985원</td><td>2,214,253원</td><td>−8,732원</td></tr><tr><th scope="row">40,000,000원</th><td>2,878,301원</td><td>2,867,805원</td><td>−10,496원</td></tr><tr><th scope="row">50,000,000원</th><td>3,518,069원</td><td>3,504,945원</td><td>−13,124원</td></tr><tr><th scope="row">70,000,000원</th><td>4,788,255원</td><td>4,769,883원</td><td>−18,372원</td></tr><tr><th scope="row">100,000,000원</th><td>6,541,536원</td><td>6,521,602원</td><td>−19,934원</td></tr></tbody></table></div><p class="note">본인 1인·자녀 없음·비과세 0원·연말정산 기준. 2027년 고용보험 1.0%·장기요양 0.9994% 확정 적용.</p>
 <p>연봉 5,000만원을 예로 들면 2027년 월 공제액은 국민연금 208,330원, 건강보험 149,790원, 장기요양 20,820원, 고용보험 41,660원, 소득세·지방소득세 241,122원을 합해 약 66만원입니다. 2026년보다 보험료가 약 1만 6천원 늘고 소득세는 월 2,600원가량 줄어, 합계로는 월 1만 3천원 정도 실수령액이 적어집니다.</p>
 
 <h2>3. 월 보수별 4대보험료와 소득세 (2027년, 비과세 0원)</h2>
-<div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">월 보수(세전)</th><th scope="col">국민연금</th><th scope="col">건강보험</th><th scope="col">장기요양</th><th scope="col">고용보험</th><th scope="col">소득세+지방세</th><th scope="col">월 실수령</th></tr></thead><tbody><tr><th scope="row">2,500,000원</th><td>125,000원</td><td>89,870원</td><td>12,491원</td><td>25,000원</td><td>33,386원</td><td>2,214,253원</td></tr><tr><th scope="row">3,000,000원</th><td>150,000원</td><td>107,850원</td><td>14,990원</td><td>30,000원</td><td>84,919원</td><td>2,612,241원</td></tr><tr><th scope="row">4,000,000원</th><td>200,000원</td><td>143,800원</td><td>19,987원</td><td>40,000원</td><td>217,771원</td><td>3,378,442원</td></tr><tr><th scope="row">5,000,000원</th><td>250,000원</td><td>179,750원</td><td>24,984원</td><td>50,000원</td><td>357,865원</td><td>4,137,401원</td></tr><tr><th scope="row">7,000,000원</th><td>329,500원</td><td>251,650원</td><td>34,978원</td><td>70,000원</td><td>741,212원</td><td>5,572,660원</td></tr></tbody></table></div><p class="note">2027년 요율(국민연금 5.0%·건강보험 7.19%·장기요양 13.90%·고용보험 1.0% 개정안) 적용, 비과세 0원·부양가족 1명·자녀 없음.</p>
+<div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">월 보수(세전)</th><th scope="col">국민연금</th><th scope="col">건강보험</th><th scope="col">장기요양</th><th scope="col">고용보험</th><th scope="col">소득세+지방세</th><th scope="col">월 실수령</th></tr></thead><tbody><tr><th scope="row">2,500,000원</th><td>125,000원</td><td>89,870원</td><td>12,491원</td><td>25,000원</td><td>33,386원</td><td>2,214,253원</td></tr><tr><th scope="row">3,000,000원</th><td>150,000원</td><td>107,850원</td><td>14,990원</td><td>30,000원</td><td>84,919원</td><td>2,612,241원</td></tr><tr><th scope="row">4,000,000원</th><td>200,000원</td><td>143,800원</td><td>19,987원</td><td>40,000원</td><td>217,771원</td><td>3,378,442원</td></tr><tr><th scope="row">5,000,000원</th><td>250,000원</td><td>179,750원</td><td>24,984원</td><td>50,000원</td><td>357,865원</td><td>4,137,401원</td></tr><tr><th scope="row">7,000,000원</th><td>329,500원</td><td>251,650원</td><td>34,978원</td><td>70,000원</td><td>741,212원</td><td>5,572,660원</td></tr></tbody></table></div><p class="note">2027년 확정 요율(국민연금 5.0%·건강보험 7.19%·장기요양 0.9994%·고용보험 1.0%) 적용, 비과세 0원·부양가족 1명·자녀 없음.</p>
 <p>같은 월 보수라도 비과세 식대 20만원이 있으면 과세 기준이 20만원 줄어 국민연금·건강보험·장기요양·고용보험과 소득세가 함께 줄어듭니다. 계산기에서 ‘월 비과세액’에 200,000을 넣어 비교해 보세요.</p>
 
-<h2>4. 회사마다 금액이 다른 이유</h2>
+<h2>4. 2027년 귀속 세제 — 소득세 공제도 바뀝니다 (법률 제22151호·제22152호)</h2>
+<ul>
+<li><strong>부양가족 기본공제 소득요건</strong> 100만원 → <strong>300만원</strong>(총급여 750만원)</li>
+<li><strong>월세 세액공제</strong> 한도 1,000만원 → <strong>1,400만원</strong>, 청년 17%(2027년 지급분)</li>
+<li><strong>자녀세액공제</strong> 대상 2027년 귀속 <strong>10세 이상</strong>(2026년 귀속 9세 이상, 2030년부터 13세 이상, 2017년생 예외)</li>
+<li><strong>출산·입양 세액공제 폐지</strong>(2027-01-01 이후 출산·입양, 이전 출산·입양은 종전), <strong>혼인세액공제 일몰</strong>(2026-12-31)</li>
+<li><strong>프리랜서 원천징수 3.3% → 2.2%</strong> — 2027-01-01 이후 지급분(일한 날 아님)부터 일반 인적용역 사업소득의 원천징수세율이 소득세 2%+지방소득세 0.2%로 내려갑니다(소득세법 제129조①3, 부칙 제16조). 보험모집인·방문판매·음료품 계약배달·의료보건 용역만 3.3% 유지, 5월 종합소득세 최종 세금은 동일(환급액 감소).</li>
+<li>식대 비과세 25만원·소득세 과표 1,500/5,300만원은 <span class="badge info">정부안</span>으로 국회 미통과 상태여서 반영하지 않았습니다.</li>
+</ul>
+
+<h2>5. 회사마다 금액이 다른 이유</h2>
 <ul>
 <li><strong>비과세액</strong> — 식대(월 20만원), 자가운전보조금, 보육수당 등은 보험료·소득세 계산에서 빠집니다.</li>
 <li><strong>부양가족 수</strong> — 기본공제 1명당 150만원이 과세표준에서 빠져 소득세가 줄어듭니다.</li>
 <li><strong>자녀 수</strong> — 자녀세액공제(1명 25만·2명 55만·3명 이상 55만+1명당 40만원)가 적용됩니다.</li>
-<li><strong>국민연금 기준소득월액 상·하한</strong> — 2026년 7월~2027년 6월 기준 41만원~659만원이라, 월급이 이 범위를 벗어나면 보험료가 더 오르지 않습니다.</li>
 <li><strong>원천징수 방식</strong> — 회사는 간이세액표로 매달 떼고, 실제 세금은 다음 해 연말정산에서 확정됩니다. 위 예시는 연말정산 기준 연간 세액을 12로 나눈 근사치입니다.</li>
 </ul>
 
-<h2>5. 내 금액으로 계산하기</h2>
+<h2>6. 내 금액으로 계산하기</h2>
 <p><a href="../calc/salary-2027.html">→ 2027 실수령액 계산기 열기</a> · <a href="../calc/card-deduction.html">연말정산 카드 공제 계산기</a> · <a href="year-end-card-2026.html">2026년 귀속 카드공제 총정리</a></p>
 
-<h2>6. 근거</h2>
+<h2>7. 근거</h2>
 <ul>
 <li>국민연금법 부칙(법률 제20903호) 제4조 — 2026년 1만분의 475, 2027년 1만분의 500</li>
-<li>보건복지부 「2026년 건강보험료율 7.19%로 결정」(2025-08-28) 및 2026-09-08 건정심 2027년 동결 의결</li>
-<li>보건복지부 「2026년도 장기요양보험료율 0.9448%」·「2026년 제5차 장기요양위원회」(2027년 0.9994%)</li>
-<li>고용산재보험료징수법 시행령 제12조 및 고용노동부공고 제2026-450호(2027년 1.0% 개정안)</li>
-<li>소득세법 제47조·제55조·제59조·제59조의2 (근로소득공제·기본세율·근로소득세액공제·자녀세액공제)</li>
+<li>보건복지부 「2026년 건강보험료율 7.19%로 결정」 및 2026-09-08 건정심 2027년 동결 의결</li>
+<li>노인장기요양보험법 시행령(대통령령 제37003호, 2026-12-29 공포·2027-01-01 시행) — 0.9994%(건강보험료의 13.90%)</li>
+<li>고용산재보험료징수법 시행령(대통령령 제37053호, 2026-12-31 공포·2027-01-01 시행) — 실업급여 2.0%(근로자 1.0%)</li>
+<li>보건복지부고시 제2026-280호(2026-12-28 발령) — 2027년 월별 건강보험료액 상한 4,715,790원·하한 10,080원</li>
+<li>국민연금법 시행령 기준소득월액 고시 제2026-31호(2026.7~2027.6, 41만~659만원)</li>
+<li>소득세법(법률 제22151호)·조세특례제한법(법률 제22152호, 2026-12-22 공포) — 부양가족 300만원, 월세 1,400만원, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지, 인적용역 원천징수 3.3% → 2.2%(제129조①3·부칙 제16조)</li>
 </ul>
 <p class="note">모든 금액은 참고용 추정치입니다. 실제 급여명세서 금액은 회사 규정, 상여·수당 구성, 부양가족 신고에 따라 달라집니다.</p>
     </article>
     <div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1764391546108983" data-ad-slot="9939223598" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-    <section class="faq" id="faq"><h2 class="section-title">자주 묻는 질문</h2><details><summary>2027년 실수령액은 2026년보다 얼마나 줄어드나요?</summary><p>국민연금 보험료율이 9.5%에서 10%로 오르고(근로자 4.75%→5.0%), 장기요양보험료율이 13.14%에서 13.90%로 인상됩니다. 월 보수 300만원 기준 4대보험 근로자 부담이 월 1만원 안팎 늘어납니다.</p></details><details><summary>2027년 국민연금 요율은 얼마인가요?</summary><p>근로자 5.0%, 사업주 5.0%로 총 10%입니다. 국민연금법 부칙에 따라 2033년 총 13%까지 매년 0.5%p씩 오릅니다.</p></details><details><summary>건강보험료율은 2027년에 오르나요?</summary><p>2026년과 같은 7.19%(근로자 3.595%)로 2027년도 동결이 의결됐습니다. 다만 장기요양보험료는 건강보험료의 13.14%에서 13.90%로 올라 소폭 인상됩니다.</p></details></section>
+    <section class="faq" id="faq"><h2 class="section-title">자주 묻는 질문</h2><details><summary>2027년 실수령액은 2026년보다 얼마나 줄어드나요?</summary><p>국민연금 보험료율이 9.5%에서 10%로 오르고(근로자 4.75%→5.0%), 장기요양보험료율이 13.14%에서 13.90%로 인상됩니다. 월 보수 300만원 기준 4대보험 근로자 부담이 월 1만원 안팎 늘어납니다.</p></details><details><summary>2027년 국민연금 요율은 얼마인가요?</summary><p>근로자 5.0%, 사업주 5.0%로 총 10%입니다. 국민연금법 부칙에 따라 2033년 총 13%까지 매년 0.5%p씩 오릅니다.</p></details><details><summary>건강보험료율은 2027년에 오르나요?</summary><p>2026년과 같은 7.19%(근로자 3.595%)로 2027년도 동결이 의결됐습니다. 다만 장기요양보험료는 건강보험료의 13.14%에서 13.90%로 올라 소폭 인상됩니다.</p></details><details><summary>2027년 고용보험·장기요양 요율은 확정됐나요?</summary><p>네. 고용보험 1.0%는 고용산재보험료징수법 시행령 대통령령 제37053호(2026-12-31 공포), 장기요양 0.9994%는 노인장기요양보험법 시행령 대통령령 제37003호(2026-12-29 공포)로 2027-01-01부터 시행이 확정됐습니다.</p></details><details><summary>건강보험료 상한은 얼마인가요?</summary><p>2027년 근로자 몫 상한은 4,715,790원(보건복지부고시 제2026-280호), 하한은 10,080원입니다. 상한은 월 보수 약 1억 3,118만원을 넘을 때 적용됩니다.</p></details></section>
     <section class="sec">
       <h2 class="section-title">관련 계산기</h2>
-      <div class="related-grid"><a class="rel-card" href="../calc/salary-2027.html"><span class="pill cat-pay">급여·세금</span><strong>2027 실수령액</strong><span>연봉·월급에서 4대보험·소득세를 떼고 통장에 들어오는 금액</span></a><a class="rel-card" href="../calc/card-deduction.html"><span class="pill cat-pay">급여·세금</span><strong>연말정산 카드공제</strong><span>총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제</span></a><a class="rel-card" href="../calc/acquisition-tax.html"><span class="pill cat-prop">부동산·대출</span><strong>주택 취득세</strong><span>취득가액·주택 수·조정대상지역으로 취득세·지방교육세·농특세 계산</span></a><a class="rel-card" href="../calc/brokerage-fee.html"><span class="pill cat-prop">부동산·대출</span><strong>부동산 중개보수(복비)</strong><span>매매·임대차·오피스텔·상가 중개보수 법정 상한</span></a></div>
+      <div class="related-grid"><a class="rel-card" href="../calc/salary-2027.html"><span class="pill cat-pay">급여·세금</span><strong>2027 실수령액</strong><span>연봉·월급에서 4대보험·소득세를 떼고 통장에 들어오는 금액</span></a><a class="rel-card" href="../calc/card-deduction.html"><span class="pill cat-pay">급여·세금</span><strong>연말정산 카드공제</strong><span>총급여 25% 문턱부터 계산하는 신용·체크카드 소득공제 (2026/2027년 사용분)</span></a><a class="rel-card" href="../calc/acquisition-tax.html"><span class="pill cat-prop">부동산·대출</span><strong>주택 취득세</strong><span>취득가액·주택 수·조정대상지역·생애최초 감면(300/200만)으로 취득세 계산</span></a><a class="rel-card" href="../calc/brokerage-fee.html"><span class="pill cat-prop">부동산·대출</span><strong>부동산 중개보수(복비)</strong><span>매매·임대차·오피스텔·상가 중개보수 법정 상한</span></a></div>
     </section>
   </div>
 </main>
@@ -238,5 +307,6 @@
 var d=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',d);
 if(b){b.setAttribute('aria-pressed',String(d==='dark'));b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);b.setAttribute('aria-pressed',String(n==='dark'));try{localStorage.setItem('hannun-theme',n);}catch(e){}});}})();
 </script>
+<script src="../notice.js" defer></script>
 </body>
 </html>

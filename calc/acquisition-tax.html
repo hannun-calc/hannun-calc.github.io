@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>주택 취득세 계산기 — 1주택·다주택·생애최초 감면 | 한눈계산</title>
-<meta name="description" content="취득가액과 취득 후 주택 수, 조정대상지역 여부로 취득세·지방교육세·농어촌특별세를 계산합니다. 1주택 1~3% 구간식, 다주택 8·12% 중과, 생애최초 200만원 감면 반영.">
-<meta name="keywords" content="취득세 주택 취득세 계산기 아파트 생애최초 감면 다주택 중과 조정대상지역 지방교육세 농어촌특별세">
+<title>주택 취득세 계산기 — 1주택·다주택·생애최초 감면(300/200만) | 한눈계산</title>
+<meta name="description" content="취득가액과 취득 후 주택 수, 조정대상지역 여부로 취득세·지방교육세·농어촌특별세를 계산합니다. 1주택 1~3% 구간식, 다주택 8·12% 중과, 생애최초 300만원·200만원 감면(지방세특례제한법 제36조의3) 반영.">
+<meta name="keywords" content="취득세 주택 취득세 계산기 아파트 생애최초 감면 300만원 200만원 제36조의3 다주택 중과 조정대상지역 지방교육세 농어촌특별세 일시적 2주택">
 <meta name="author" content="한눈계산">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -15,16 +15,16 @@
 <link rel="canonical" href="https://hannun-calc.github.io/calc/acquisition-tax.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한눈계산">
-<meta property="og:title" content="주택 취득세 계산기 — 1주택·다주택·생애최초 감면 | 한눈계산">
-<meta property="og:description" content="취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다. 주택 수와 조정대상지역 여부에 따라 세율이 크게 달라집니다.">
+<meta property="og:title" content="주택 취득세 계산기 — 1주택·다주택·생애최초 감면(300/200만) | 한눈계산">
+<meta property="og:description" content="취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다. 주택 수와 조정대상지역 여부, 생애최초 감면 구분(300만원/200만원)에 따라 세액이 달라집니다.">
 <meta property="og:url" content="https://hannun-calc.github.io/calc/acquisition-tax.html">
 <meta property="og:image" content="https://hannun-calc.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="주택 취득세 계산기 — 1주택·다주택·생애최초 감면 | 한눈계산">
-<meta name="twitter:description" content="취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다. 주택 수와 조정대상지역 여부에 따라 세율이 크게 달라집니다.">
+<meta name="twitter:title" content="주택 취득세 계산기 — 1주택·다주택·생애최초 감면(300/200만) | 한눈계산">
+<meta name="twitter:description" content="취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다. 주택 수와 조정대상지역 여부, 생애최초 감면 구분(300만원/200만원)에 따라 세액이 달라집니다.">
 <meta name="twitter:image" content="https://hannun-calc.github.io/og-image.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../favicon.svg">
@@ -42,7 +42,7 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All (browser)",
       "inLanguage": "ko",
-      "description": "취득가액과 취득 후 주택 수, 조정대상지역 여부로 취득세·지방교육세·농어촌특별세를 계산합니다. 1주택 1~3% 구간식, 다주택 8·12% 중과, 생애최초 200만원 감면 반영.",
+      "description": "취득가액과 취득 후 주택 수, 조정대상지역 여부로 취득세·지방교육세·농어촌특별세를 계산합니다. 1주택 1~3% 구간식, 다주택 8·12% 중과, 생애최초 300만원·200만원 감면(지방세특례제한법 제36조의3) 반영.",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
@@ -71,7 +71,7 @@
           "name": "생애최초 취득세 감면은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "취득가액 12억원 이하이고 세대원이 생애 처음 주택을 취득하는 경우 취득세에서 최대 200만원을 감면합니다. 아무리 비싼 집이라도 취득세의 200만원 한도까지만 감면되므로, 6억원 이하 1% 세율 구간에서는 취득세 전액이 감면될 수 있습니다."
+            "text": "지방세특례제한법 제36조의3에 따라 취득가액 12억원 이하이고 거주 목적으로 생애 처음 주택을 취득하면 취득세에서 300만원 또는 200만원을 감면합니다. 전용 60㎡ 이하·취득가액 3억원(수도권 6억원) 이하 비아파트·도시형생활주택·다가구·인구감소지역이면 300만원, 그 외 생애최초는 200만원이며 취득세가 그보다 적으면 취득세 전액만 감면됩니다. 취득일부터 3년 내 매각·증여·타용도 전환 시 추징됩니다."
           }
         },
         {
@@ -79,7 +79,7 @@
           "name": "6억원 초과 9억원 이하 취득세는 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "구간식으로 계산합니다. 예를 들어 7억원이면 세율 1.6667%로 취득세 약 1,166만원, 지방교육세 약 116만원을 합쳐 약 1,283만원입니다. 9억원이면 3%, 3,000만원(지방교육세 포함 약 3,300만원)입니다."
+            "text": "구간식으로 계산합니다. 예를 들어 7억원이면 세율 1.6667%로 취득세 약 1,166만원, 지방교육세 약 117만원을 합쳐 약 1,283만원입니다. 9억원이면 3%, 취득세 2,700만원(지방교육세 포함 2,970만원)입니다."
           }
         },
         {
@@ -88,6 +88,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "전용면적 85㎡를 초과하는 주택을 취득할 때 붙습니다. 1주택 기본세율 구간은 취득가액의 0.2%, 중과 구간은 8% 세율에 0.6%, 12% 세율에 1.0%가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 취득세 제도에서 달라지는 것은?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(의안 2224184)은 40세 미만 생애최초 감면을 300만원으로 올리고 오피스텔을 포함하지만 아직 공포 전이라 계산에 반영하지 않았습니다. 일시적 2주택은 조정대상지역 2년·그 외 3년(시행령 제28조의 5)이 적용됩니다."
           }
         },
         {
@@ -154,13 +162,52 @@
     </button>
   </div>
 </header>
+<div class="notice-bar" id="notice-bar" role="region" aria-label="2027년 달라진 기준 안내">
+  <div class="wrap notice-in">
+    <p class="notice-txt"><strong>2027년 1월 1일</strong>부터 4대보험·실업급여·카드공제·취득세 기준이 바뀝니다</p>
+    <button type="button" class="notice-btn" id="notice-open" aria-haspopup="dialog" aria-controls="notice-dialog">달라진 점 보기</button>
+    <button type="button" class="notice-x" id="notice-bar-close" aria-label="배너 닫기">×</button>
+  </div>
+</div>
+<dialog class="notice-modal" id="notice-dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-head">
+    <h2 class="notice-title" id="notice-title">2027년 달라진 기준</h2>
+    <button type="button" class="notice-x" id="notice-x" aria-label="모달 닫기">×</button>
+  </div>
+  <div class="notice-body">
+    <p class="notice-sub">2027년 1월 1일부터 시행·적용되는 <strong>확정 변경</strong>만 계산에 반영했습니다. (기준일 2026-12-31)</p>
+    <ol class="notice-list">
+      <li><strong>4대보험 확정</strong> — 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호). 근로자 합계 <b>약 10.09%</b>. <a href="../calc/salary-2027.html">실수령액</a> · <a href="../guide/insurance-2027.html">4대보험 정리</a></li>
+      <li><strong>실업급여 70,568원</strong> — 2027년 이직 1일 하한 68,480원·상한 70,568원(기초일액 상한 117,614원, 대통령령 제37052호). 2026년 이직자는 종전 68,100원. <a href="../calc/severance-unemployment.html">계산기</a> · <a href="../guide/severance-unemployment-2027.html">가이드</a></li>
+      <li><strong>최저임금 10,700원</strong> — 월 환산 2,236,300원(10,700×209). <a href="../calc/hourly-lotto.html">시급·주휴수당</a></li>
+      <li><strong>카드공제 2027 vs 2026</strong> — 2027년 사용분부터 대중교통 40% 폐지(신용 15%·체크 30% 통합), 문화체육 30% 총급여 제한 해제, 추가한도 200/100만원. 2026년 귀속(1~2월 연말정산)은 종전 그대로. <a href="../calc/card-deduction.html">계산기</a> · <a href="../guide/year-end-card-2026.html">2026 귀속 정리</a></li>
+      <li><strong>2027년 귀속 세제</strong> — 부양가족 소득요건 300만원(총급여 750만원), 월세 세액공제 1,400만원·청년 17%, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지·혼인세액공제 종료. <a href="../calc/salary-2027.html">실수령액</a></li>
+      <li><strong>프리랜서 원천징수 3.3% → 2.2%</strong> — 2027-01-01 이후 <b>지급분</b>부터(일한 날 아님) 소득세 2%+지방소득세 0.2%. 보험모집인·방문판매·음료품 계약배달·의료보건 용역만 3.3% 유지, 최종 종합소득세는 동일(5월 환급액 감소). 소득세법 법률 제22151호 제129조①3. <a href="../calc/vat.html">부가세·프리랜서</a> · <a href="../guide/insurance-2027.html">2027 세제 정리</a></li>
+      <li><strong>건강보험료 상한 4,715,790원</strong>(근로자 몫)·하한 10,080원 — 고시 제2026-280호. <a href="../calc/salary-2027.html">실수령액</a></li>
+      <li><strong>취득세 생애최초 300/200만원</strong> — 60㎡ 이하·3억/수도권 6억 이하 비아파트 등 300만원, 그 외 200만원, 12억 이하·거주 목적(제36조의3). 금통위 1/14·HUG 6.7%. <a href="../calc/acquisition-tax.html">취득세</a> · <a href="../calc/jeonse-monthly.html">전월세</a> · <a href="../guide/real-estate-tax-fee.html">부동산 가이드</a></li>
+      <li><strong>유류세 1/31까지·증권거래세 0.20%·부가세 7/1</strong> — 유류세 인하(휘발유 15%·경유/부탄 25%)는 2027-01-31까지, 증권거래세 0.20% 유지, 2027-07-01부터 세금계산서 작성일=공급일. <a href="../calc/fuel-cost.html">유류비</a> · <a href="../calc/stock-average.html">주식</a> · <a href="../calc/vat.html">부가세</a></li>
+    </ol>
+    <div class="notice-pending">
+      <p class="notice-pending-h">아직 확정 전(공포·통과 대기) — 계산 미반영</p>
+      <ul>
+        <li>40세 미만 생애최초 취득세 300만원·오피스텔 포함 — 12/29 국회 통과, <b>공포 전</b></li>
+        <li>실업급여 주 6일 지급 — 2027-04-01 예정, <b>국회 계류</b></li>
+        <li>소득세 과표 1,500/5,300만원·식대 25만원 — <b>정부안(국회 미통과)</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice-foot">
+    <button type="button" class="btn ghost" id="notice-today">오늘 다시 보지 않기</button>
+    <button type="button" class="btn" id="notice-close">닫기</button>
+  </div>
+</dialog>
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="현재 위치"><a href="../index.html">계산기</a><span aria-hidden="true">/</span><span>부동산·대출</span><span aria-hidden="true">/</span><strong>주택 취득세</strong></nav>
     <header class="page-head">
       <span class="pill cat-prop">부동산·대출</span>
       <h1>주택 취득세 계산기</h1>
-      <p class="page-lead">취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다. 주택 수와 조정대상지역 여부에 따라 세율이 크게 달라집니다.</p>
+      <p class="page-lead">취득세에 지방교육세, 농어촌특별세까지 더한 실제 납부액을 계산합니다. 주택 수와 조정대상지역 여부, 생애최초 감면 구분(300만원/200만원)에 따라 세액이 달라집니다.</p>
       <p class="meta-row"><span>기준일 2026-12-31</span><span class="sep">·</span><span>공개 법령·고시 반영</span><span class="sep">·</span><span>입력값은 브라우저에서만 계산</span></p>
     </header>
 
@@ -202,7 +249,16 @@
               <label class="switch"><input type="checkbox" id="acq-area"><span></span>전용면적 85㎡ 초과 (농특세)</label>
             </div>
             <div class="field">
-              <label class="switch"><input type="checkbox" id="acq-first"><span></span>생애최초 취득 (200만원 한도 감면)</label>
+              <span class="label">생애최초 취득세 감면 (지방세특례제한법 제36조의3)</span>
+              <div class="seg" role="group" data-seg="acq-first" aria-label="생애최초 감면 구분">
+                <button type="button" class="seg-btn" data-v="none" aria-selected="true">해당 없음</button>
+                <button type="button" class="seg-btn" data-v="300" aria-selected="false">300만원</button>
+                <button type="button" class="seg-btn" data-v="200" aria-selected="false">200만원</button>
+              </div>
+              <p class="hint">300만원: 60㎡ 이하·3억(수도권 6억) 이하 비아파트·도시형·다가구·인구감소지역 / 200만원: 그 외. 취득가액 12억원 이하·거주 목적.</p>
+            </div>
+            <div class="field">
+              <p class="hint"><span class="badge info">국회 통과·공포 전</span> 40세 미만 생애최초 300만원·오피스텔 포함 개정안(의안 2224184)은 공포 전이라 계산에 반영하지 않았습니다.</p>
             </div>
           </div>
 
@@ -230,29 +286,38 @@
     <article class="content doc">
 <h2>1주택은 1~3%, 다주택은 8%·12% 중과</h2>
 <p>1주택 유상취득은 <strong>6억원 이하 1%, 9억원 초과 3%</strong>, 그 사이는 (취득가액 × 2/3억원 − 3)% 구간식으로 1%에서 3%까지 올라갑니다. 조정대상지역 2주택·비조정지역 3주택은 8%, 조정대상지역 3주택 이상·비조정지역 4주택 이상은 12% 중과세율이 적용됩니다.</p>
-<p>여기에 지방교육세(기본세율은 취득세율의 10%, 중과는 0.4%)와 농어촌특별세(전용 85㎡ 초과 시 기본 0.2%, 중과 0.6~1.0%)가 붙습니다. 생애최초 취득은 취득가액 12억원 이하일 때 취득세에서 <mark>최대 200만원을 감면</mark>해 줍니다.</p>
-<div class="callout formula"><strong>계산 공식</strong> 6억~9억 구간 세율 = (취득가액 ÷ 1억 × 2/3 − 3)% · 총 납부액 = 취득세 ± 감면 + 지방교육세 + 농어촌특별세</div>
-<div class="callout warn"><strong>꼭 확인</strong> 일시적 2주택, 상속·증여, 분양권·입주권, 지분 취득은 세율과 감면이 달라져요. 계약 전에 위택스 ‘취득세 미리 계산’과 관할 시·군·구청으로 꼭 확인하세요.</div>
+<p>여기에 지방교육세(기본세율은 취득세율의 10%, 중과는 0.4%)와 농어촌특별세(전용 85㎡ 초과 시 기본 0.2%, 중과 0.6~1.0%)가 붙습니다.</p>
+<h3>생애최초 취득세 감면 — 300만원과 200만원 두 갈래 (지방세특례제한법 제36조의3)</h3>
+<p>생애최초로 주택을 취득하는 경우(본인·배우자·세대원 모두 무주택, <strong>취득가액 12억원 이하·거주 목적</strong>) 취득세에서 <strong>300만원 또는 200만원</strong>을 감면합니다. 2026-01-01 개정으로 종전의 ‘전용 85㎡ 이하’·‘3개월 내 전입·무주택 유지’ 요건은 삭제됐고, 취득일부터 3년 내에 매각·증여하거나 주거 외 용도로 쓰면 감면액이 추징됩니다.</p>
+<div class="table-wrap"><table class="rate-table"><thead><tr><th>감면 구분</th><th>한도</th><th>해당 요건</th></tr></thead><tbody>
+<tr><td>생애최초 ①</td><td><strong>300만원</strong></td><td>전용 60㎡ 이하 · 취득가액 3억원(수도권 6억원) 이하 비아파트, 도시형생활주택·다가구, 인구감소지역</td></tr>
+<tr><td>생애최초 ②</td><td><strong>200만원</strong></td><td>위 요건 외 생애최초 취득 (12억원 이하)</td></tr>
+<tr><td>해당 없음</td><td>—</td><td>생애최초가 아니거나 취득가액 12억원 초과</td></tr>
+</tbody></table></div>
+<div class="callout info"><span class="badge info">국회 통과·공포 전</span> <strong>40세 미만 생애최초 300만원·오피스텔 포함 개정안(의안 2224184)</strong>이 2026-12-29 국회 본회의를 통과했지만 아직 공포 전입니다. 공포 후 시행일·적용례·오피스텔 기준을 확인해 반영할 예정이며, 현재 계산 수치에는 넣지 않았습니다.</div>
+<div class="callout formula"><strong>계산 공식</strong> 6억~9억 구간 세율 = (취득가액 ÷ 1억 × 2/3 − 3)% · 총 납부액 = 취득세 − 생애최초 감면 + 지방교육세 + 농어촌특별세</div>
+<div class="callout warn"><strong>꼭 확인</strong> 일시적 2주택은 조정대상지역 2년·그 외 3년(지방세법 시행령 제28조의 5)이고, 상속·증여·분양권·입주권·지분 취득은 세율과 감면이 달라져요. 계약 전에 위택스 ‘취득세 미리 계산’과 관할 시·군·구청으로 꼭 확인하세요.</div>
 <h2>취득세 신고·납부 일정과 절차</h2>
 <ul>
 <li><strong>신고 기한</strong> — 취득일(잔금일)부터 60일 이내에 관할 시·군·구청에 신고·납부해야 합니다. 상속은 6개월 이내입니다.</li>
 <li><strong>잔금일이 취득일</strong> — 등기 접수일이 아니라 잔금을 치른 날이 취득일이므로, 잔금일 기준으로 세율과 주택 수를 판단합니다.</li>
-<li><strong>생애최초 감면 요건</strong> — 본인·배우자·세대원 모두 주택을 소유한 적이 없어야 하고, 취득가액 12억원 이하·전용 85㎡ 이하(수도권 외 읍·면은 100㎡) 등 요건이 있습니다.</li>
-<li><strong>다주택 중과 예외</strong> — 일시적 2주택, 상속주택, 지방 저가주택 등은 일반세율을 적용받을 수 있으니 위택스와 관할 구청에서 꼭 확인하세요.</li>
+<li><strong>생애최초 감면 요건</strong> — 본인·배우자·세대원 모두 주택을 소유한 적이 없어야 하고, 취득가액 12억원 이하·거주 목적이어야 합니다. 전용 60㎡ 이하·3억원(수도권 6억원) 이하 비아파트·도시형·다가구·인구감소지역이면 300만원, 그 외는 200만원 한도이며(지방세특례제한법 제36조의3), 취득일부터 3년 내 매각·증여·타용도 전환 시 추징됩니다.</li>
+<li><strong>다주택 중과 예외</strong> — 일시적 2주택(조정대상지역 2년·그 외 3년, 지방세법 시행령 제28조의 5), 상속주택, 지방 저가주택 등은 일반세율을 적용받을 수 있으니 위택스와 관할 구청에서 꼭 확인하세요.</li>
 </ul>
     </article>
 
     <section class="sec" aria-labelledby="sim-title">
-      <h2 class="section-title" id="sim-title">취득가액·주택 수별 취득세 총 납부액 시뮬레이션 (전용 85㎡ 이하, 조정대상지역 아님)</h2>
-      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">구분</th><th scope="col">취득가액</th><th scope="col">세율</th><th scope="col">취득세</th><th scope="col">지방교육세</th><th scope="col">총 납부액</th></tr></thead><tbody><tr class="best-row"><th scope="row">1주택(생애최초 아님) <span class="badge best">가장 유리</span></th><td>500,000,000원</td><td>1%</td><td>5,000,000원</td><td>500,000원</td><td>5,500,000원</td></tr><tr><th scope="row">1주택</th><td>700,000,000원</td><td>1.6667%</td><td>11,666,900원</td><td>1,166,690원</td><td>12,833,590원</td></tr><tr><th scope="row">1주택</th><td>900,000,000원</td><td>3%</td><td>27,000,000원</td><td>2,700,000원</td><td>29,700,000원</td></tr><tr><th scope="row">1주택</th><td>1,200,000,000원</td><td>3%</td><td>36,000,000원</td><td>3,600,000원</td><td>39,600,000원</td></tr><tr><th scope="row">조정지역 2주택</th><td>700,000,000원</td><td>8%</td><td>56,000,000원</td><td>2,800,000원</td><td>58,800,000원</td></tr><tr><th scope="row">비조정지역 2주택</th><td>700,000,000원</td><td>1.6667%</td><td>11,666,900원</td><td>1,166,690원</td><td>12,833,590원</td></tr><tr><th scope="row">비조정지역 3주택</th><td>700,000,000원</td><td>8%</td><td>56,000,000원</td><td>2,800,000원</td><td>58,800,000원</td></tr></tbody></table></div><p class="note">지방세법 제11조·제13조의2 기준. 생애최초 감면·85㎡ 초과 농특세·일시적 2주택 예외는 계산기에 옵션으로 반영되어 있습니다.</p>
+      <h2 class="section-title" id="sim-title">취득가액·주택 수·생애최초 감면별 취득세 총 납부액 (전용 85㎡ 이하, 조정대상지역 아님)</h2>
+      <div class="table-wrap"><table class="rate-table"><thead><tr><th scope="col">구분</th><th scope="col">취득가액</th><th scope="col">세율</th><th scope="col">취득세</th><th scope="col">지방교육세</th><th scope="col">총 납부액</th></tr></thead><tbody><tr class="best-row"><th scope="row">1주택 <span class="badge best">가장 유리</span></th><td>500,000,000원</td><td>1%</td><td>5,000,000원</td><td>500,000원</td><td>5,500,000원</td></tr><tr><th scope="row">1주택 생애최초 300만</th><td>500,000,000원</td><td>1%</td><td>5,000,000원</td><td>500,000원</td><td>2,500,000원</td></tr><tr><th scope="row">1주택 생애최초 200만</th><td>500,000,000원</td><td>1%</td><td>5,000,000원</td><td>500,000원</td><td>3,500,000원</td></tr><tr><th scope="row">1주택</th><td>700,000,000원</td><td>1.6667%</td><td>11,666,900원</td><td>1,166,690원</td><td>12,833,590원</td></tr><tr><th scope="row">1주택</th><td>900,000,000원</td><td>3%</td><td>27,000,000원</td><td>2,700,000원</td><td>29,700,000원</td></tr><tr><th scope="row">1주택 생애최초 300만</th><td>600,000,000원</td><td>1%</td><td>6,000,000원</td><td>600,000원</td><td>3,600,000원</td></tr><tr><th scope="row">조정지역 2주택</th><td>700,000,000원</td><td>8%</td><td>56,000,000원</td><td>2,800,000원</td><td>58,800,000원</td></tr><tr><th scope="row">비조정지역 2주택</th><td>700,000,000원</td><td>1.6667%</td><td>11,666,900원</td><td>1,166,690원</td><td>12,833,590원</td></tr><tr><th scope="row">비조정지역 3주택</th><td>700,000,000원</td><td>8%</td><td>56,000,000원</td><td>2,800,000원</td><td>58,800,000원</td></tr></tbody></table></div><p class="note">지방세법 제11조·제13조의2, 지방세특례제한법 제36조의3 기준. 생애최초 감면은 취득세에서 300만원(요건 충족) 또는 200만원 한도로 빠지며, 85㎡ 초과 농특세·일시적 2주택 예외는 계산기에 옵션으로 반영되어 있습니다.</p>
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
       <details><summary>주택 취득세율은 얼마인가요?</summary><p>1주택 유상취득은 6억원 이하 1%, 6억원 초과 9억원 이하 1~3% 구간식((취득가액 × 2/3억원 − 3)%), 9억원 초과 3%입니다. 조정대상지역 2주택·비조정지역 3주택은 8%, 조정대상지역 3주택 이상·비조정지역 4주택 이상은 12% 중과이며, 지방교육세와 농어촌특별세(전용 85㎡ 초과)가 함께 붙습니다.</p></details>
-<details><summary>생애최초 취득세 감면은 얼마인가요?</summary><p>취득가액 12억원 이하이고 세대원이 생애 처음 주택을 취득하는 경우 취득세에서 최대 200만원을 감면합니다. 아무리 비싼 집이라도 취득세의 200만원 한도까지만 감면되므로, 6억원 이하 1% 세율 구간에서는 취득세 전액이 감면될 수 있습니다.</p></details>
-<details><summary>6억원 초과 9억원 이하 취득세는 얼마인가요?</summary><p>구간식으로 계산합니다. 예를 들어 7억원이면 세율 1.6667%로 취득세 약 1,166만원, 지방교육세 약 116만원을 합쳐 약 1,283만원입니다. 9억원이면 3%, 3,000만원(지방교육세 포함 약 3,300만원)입니다.</p></details>
+<details><summary>생애최초 취득세 감면은 얼마인가요?</summary><p>지방세특례제한법 제36조의3에 따라 취득가액 12억원 이하이고 거주 목적으로 생애 처음 주택을 취득하면 취득세에서 300만원 또는 200만원을 감면합니다. 전용 60㎡ 이하·취득가액 3억원(수도권 6억원) 이하 비아파트·도시형생활주택·다가구·인구감소지역이면 300만원, 그 외 생애최초는 200만원이며 취득세가 그보다 적으면 취득세 전액만 감면됩니다. 취득일부터 3년 내 매각·증여·타용도 전환 시 추징됩니다.</p></details>
+<details><summary>6억원 초과 9억원 이하 취득세는 얼마인가요?</summary><p>구간식으로 계산합니다. 예를 들어 7억원이면 세율 1.6667%로 취득세 약 1,166만원, 지방교육세 약 117만원을 합쳐 약 1,283만원입니다. 9억원이면 3%, 취득세 2,700만원(지방교육세 포함 2,970만원)입니다.</p></details>
 <details><summary>농어촌특별세는 언제 붙나요?</summary><p>전용면적 85㎡를 초과하는 주택을 취득할 때 붙습니다. 1주택 기본세율 구간은 취득가액의 0.2%, 중과 구간은 8% 세율에 0.6%, 12% 세율에 1.0%가 적용됩니다.</p></details>
+<details><summary>2027년 취득세 제도에서 달라지는 것은?</summary><p>2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(의안 2224184)은 40세 미만 생애최초 감면을 300만원으로 올리고 오피스텔을 포함하지만 아직 공포 전이라 계산에 반영하지 않았습니다. 일시적 2주택은 조정대상지역 2년·그 외 3년(시행령 제28조의 5)이 적용됩니다.</p></details>
 <details><summary>취득세는 언제까지 내야 하나요?</summary><p>취득일(잔금일)부터 60일 이내에 신고·납부합니다. 기한을 넘기면 무신고 가산세(20%)와 납부지연 가산세가 추가됩니다.</p></details>
     </section>
 
@@ -263,7 +328,7 @@
 
     <section class="doc sources">
       <h2 class="section-title">계산 근거</h2>
-      <ul><li>지방세법 제11조(취득세율)·제13조의2(중과세율)·제151조(지방교육세)</li><li>농어촌특별세법 제5조</li><li>지방세특례제한법 제36조(생애최초 취득세 감면)</li></ul>
+      <ul><li>지방세법 제11조(취득세율)·제13조의2(중과세율)·제151조(지방교육세), 지방세법 시행령 제28조의 5(일시적 2주택)</li><li>농어촌특별세법 제5조</li><li>지방세특례제한법 제36조의 3(생애최초 주택 취득세 감면) — 12억원 이하·거주 목적, 300만원/200만원</li><li>지방세특례제한법 일부개정법률안(대안, 의안 2224184) — 2026-12-29 국회 본회의 통과, 공포 전(미반영)</li></ul>
       <p class="note">모든 결과는 공개된 법령·고시를 반영한 참고용 추정치입니다. 계약·신고 전에는 홈택스·위택스·고용24·관할 행정기관에서 최종 확인하세요. · <a href="../methodology.html">계산 기준·검수 절차 보기</a></p>
     </section>
   </div>
@@ -295,5 +360,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../calc/core.js" defer></script>
 <script src="../calc/engine.js" defer></script>
+<script src="../notice.js" defer></script>
 </body>
 </html>

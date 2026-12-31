@@ -73,6 +73,45 @@
     </button>
   </div>
 </header>
+<div class="notice-bar" id="notice-bar" role="region" aria-label="2027년 달라진 기준 안내">
+  <div class="wrap notice-in">
+    <p class="notice-txt"><strong>2027년 1월 1일</strong>부터 4대보험·실업급여·카드공제·취득세 기준이 바뀝니다</p>
+    <button type="button" class="notice-btn" id="notice-open" aria-haspopup="dialog" aria-controls="notice-dialog">달라진 점 보기</button>
+    <button type="button" class="notice-x" id="notice-bar-close" aria-label="배너 닫기">×</button>
+  </div>
+</div>
+<dialog class="notice-modal" id="notice-dialog" aria-modal="true" aria-labelledby="notice-title">
+  <div class="notice-head">
+    <h2 class="notice-title" id="notice-title">2027년 달라진 기준</h2>
+    <button type="button" class="notice-x" id="notice-x" aria-label="모달 닫기">×</button>
+  </div>
+  <div class="notice-body">
+    <p class="notice-sub">2027년 1월 1일부터 시행·적용되는 <strong>확정 변경</strong>만 계산에 반영했습니다. (기준일 2026-12-31)</p>
+    <ol class="notice-list">
+      <li><strong>4대보험 확정</strong> — 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호). 근로자 합계 <b>약 10.09%</b>. <a href="calc/salary-2027.html">실수령액</a> · <a href="guide/insurance-2027.html">4대보험 정리</a></li>
+      <li><strong>실업급여 70,568원</strong> — 2027년 이직 1일 하한 68,480원·상한 70,568원(기초일액 상한 117,614원, 대통령령 제37052호). 2026년 이직자는 종전 68,100원. <a href="calc/severance-unemployment.html">계산기</a> · <a href="guide/severance-unemployment-2027.html">가이드</a></li>
+      <li><strong>최저임금 10,700원</strong> — 월 환산 2,236,300원(10,700×209). <a href="calc/hourly-lotto.html">시급·주휴수당</a></li>
+      <li><strong>카드공제 2027 vs 2026</strong> — 2027년 사용분부터 대중교통 40% 폐지(신용 15%·체크 30% 통합), 문화체육 30% 총급여 제한 해제, 추가한도 200/100만원. 2026년 귀속(1~2월 연말정산)은 종전 그대로. <a href="calc/card-deduction.html">계산기</a> · <a href="guide/year-end-card-2026.html">2026 귀속 정리</a></li>
+      <li><strong>2027년 귀속 세제</strong> — 부양가족 소득요건 300만원(총급여 750만원), 월세 세액공제 1,400만원·청년 17%, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지·혼인세액공제 종료. <a href="calc/salary-2027.html">실수령액</a></li>
+      <li><strong>프리랜서 원천징수 3.3% → 2.2%</strong> — 2027-01-01 이후 <b>지급분</b>부터(일한 날 아님) 소득세 2%+지방소득세 0.2%. 보험모집인·방문판매·음료품 계약배달·의료보건 용역만 3.3% 유지, 최종 종합소득세는 동일(5월 환급액 감소). 소득세법 법률 제22151호 제129조①3. <a href="calc/vat.html">부가세·프리랜서</a> · <a href="guide/insurance-2027.html">2027 세제 정리</a></li>
+      <li><strong>건강보험료 상한 4,715,790원</strong>(근로자 몫)·하한 10,080원 — 고시 제2026-280호. <a href="calc/salary-2027.html">실수령액</a></li>
+      <li><strong>취득세 생애최초 300/200만원</strong> — 60㎡ 이하·3억/수도권 6억 이하 비아파트 등 300만원, 그 외 200만원, 12억 이하·거주 목적(제36조의3). 금통위 1/14·HUG 6.7%. <a href="calc/acquisition-tax.html">취득세</a> · <a href="calc/jeonse-monthly.html">전월세</a> · <a href="guide/real-estate-tax-fee.html">부동산 가이드</a></li>
+      <li><strong>유류세 1/31까지·증권거래세 0.20%·부가세 7/1</strong> — 유류세 인하(휘발유 15%·경유/부탄 25%)는 2027-01-31까지, 증권거래세 0.20% 유지, 2027-07-01부터 세금계산서 작성일=공급일. <a href="calc/fuel-cost.html">유류비</a> · <a href="calc/stock-average.html">주식</a> · <a href="calc/vat.html">부가세</a></li>
+    </ol>
+    <div class="notice-pending">
+      <p class="notice-pending-h">아직 확정 전(공포·통과 대기) — 계산 미반영</p>
+      <ul>
+        <li>40세 미만 생애최초 취득세 300만원·오피스텔 포함 — 12/29 국회 통과, <b>공포 전</b></li>
+        <li>실업급여 주 6일 지급 — 2027-04-01 예정, <b>국회 계류</b></li>
+        <li>소득세 과표 1,500/5,300만원·식대 25만원 — <b>정부안(국회 미통과)</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice-foot">
+    <button type="button" class="btn ghost" id="notice-today">오늘 다시 보지 않기</button>
+    <button type="button" class="btn" id="notice-close">닫기</button>
+  </div>
+</dialog>
 <main id="main">
   <div class="wrap">
     <nav class="crumbs" aria-label="현재 위치"><a href="index.html">계산기</a><span aria-hidden="true">/</span><strong>계산 기준·출처</strong></nav>
@@ -83,7 +122,7 @@
       <h2>1. 계산 원칙</h2>
       <ul>
         <li><strong>공식 출처 우선</strong> — 법률·시행령·시행규칙·정부 보도자료·위원회 의결·고시를 우선합니다. 블로그·언론 요약은 보조 자료로만 씁니다.</li>
-        <li><strong>확정 여부 구분</strong> — ‘법률 확정’, ‘동결 확정’, ‘위원회 의결’, ‘개정안’처럼 상태를 함께 표시합니다. 개정안은 바뀔 수 있음을 명시합니다.</li>
+        <li><strong>확정 여부 구분</strong> — <span class="badge">법률 확정</span> <span class="badge">대통령령 확정</span> <span class="badge">고시 확정</span> <span class="badge info">국회 통과·공포 전</span> <span class="badge info">계류 중</span> <span class="badge info">정부안</span> 여섯 단계로 상태를 표시합니다. 공포 전·계류·정부안 항목은 계산 수치에 넣지 않고 각주로만 안내합니다.</li>
         <li><strong>1원 단위 검산</strong> — 예시 표의 모든 숫자는 사이트 계산기와 같은 계산 코드로 생성하고, 자동 테스트로 별도 구현과 교차 검산합니다.</li>
         <li><strong>브라우저 로컬 계산</strong> — 입력값은 서버로 보내지 않고 브라우저에서만 계산합니다. 최근 사용 기록·테마 설정만 기기에 저장됩니다.</li>
       </ul>
@@ -92,18 +131,19 @@
       <div class="table-wrap"><table class="rate-table">
         <thead><tr><th>분야</th><th>주요 근거</th><th>2026–2027 적용값</th></tr></thead>
         <tbody>
-          <tr><td>국민연금</td><td>국민연금법 부칙(법률 제20903호)</td><td>근로자 4.75% → 5.0%</td></tr>
-          <tr><td>건강보험</td><td>보건복지부 보도자료·건정심 의결</td><td>총 7.19%(근로자 3.595%) 동결</td></tr>
-          <tr><td>장기요양</td><td>노인장기요양보험법·장기요양위원회 의결</td><td>13.14% → 13.90%</td></tr>
-          <tr><td>고용보험</td><td>고용산재보험료징수법 시행령 제12조·개정안</td><td>0.9% → 1.0%(개정안)</td></tr>
-          <tr><td>소득세</td><td>소득세법 제47조·제55조·제59조·제59조의2</td><td>8구간 기본세율, 근로소득공제·세액공제</td></tr>
-          <tr><td>카드 소득공제</td><td>조세특례제한법 제126조의2·시행령 제121조</td><td>문턱 25%, 15·30·40%, 한도 300/350/400만원</td></tr>
-          <tr><td>퇴직금·실업급여</td><td>근로기준법 제34조, 고용보험법 제46조·별표 1·시행령 제68조</td><td>하한 66,048 → 68,480원, 상한 68,100원</td></tr>
-          <tr><td>최저임금</td><td>고용노동부 최저임금 고시</td><td>10,320원 → 10,700원</td></tr>
-          <tr><td>전월세 전환</td><td>주택임대차보호법 제7조의2·시행령 제9조</td><td>연 10%와 기준금리+2% 중 낮은 값(5.25%)</td></tr>
-          <tr><td>중개보수</td><td>공인중개사법 제32조·시행규칙 별표 1</td><td>매매 0.4~0.7%, 임대차 0.3~0.6%</td></tr>
-          <tr><td>취득세</td><td>지방세법 제11조·제13조의2·제151조, 지방세특례제한법 제36조</td><td>1주택 1~3%, 다주택 8·12%, 생애최초 200만원 감면</td></tr>
-          <tr><td>건강·생활</td><td>대한비만학회 비만 진료지침, Mifflin-St Jeor(1990)</td><td>BMI 23 이상 비만 전단계</td></tr>
+          <tr><td>국민연금</td><td>국민연금법 부칙(법률 제20903호), 기준소득월액 고시 제2026-31호</td><td>근로자 4.75% → 5.0%, 상·하한 41~659만원(2026.7~2027.6, 7월 이후 재고시 전)</td></tr>
+          <tr><td>건강보험</td><td>건정심 동결 의결(2026-09-08), 보건복지부고시 제2026-280호</td><td>총 7.19%(근로자 3.595%) 동결, 근로자 몫 상한 4,591,740 → 4,715,790원·하한 10,080원</td></tr>
+          <tr><td>장기요양</td><td>노인장기요양보험법 시행령(대통령령 제37003호, 2026-12-29 공포·2027-01-01 시행)</td><td>13.14% → 13.90%(0.9448% → 0.9994%) 확정</td></tr>
+          <tr><td>고용보험</td><td>고용산재보험료징수법 시행령(대통령령 제37053호, 2026-12-31 공포·2027-01-01 시행)</td><td>0.9% → 1.0%(전체 2.0%) 확정, 근로자 합계 약 10.09%</td></tr>
+          <tr><td>소득세</td><td>소득세법 제47조·제55조·제59조·제59조의2, 법률 제22151호(2026-12-22)</td><td>8구간 기본세율, 2027년 귀속: 부양가족 소득요건 300만원, 월세 1,400만원·청년 17%, 자녀세액공제 10세 이상, 출산·입양 세액공제 폐지·혼인세액공제 종료</td></tr>
+          <tr><td>카드 소득공제</td><td>조세특례제한법 제126조의2·시행령 제121조의2, 법률 제22152호(2026-12-22)</td><td>2026년 사용분 문턱 25%·15/30/40%·추가한도 300/200만원(부칙 제68조) / 2027년 사용분 대중교통 40% 폐지·문화체육 제한 해제·추가한도 200/100만원</td></tr>
+          <tr><td>퇴직금·실업급여</td><td>근로기준법 제34조, 고용보험법 제46조·별표 1, 고용보험법 시행령(대통령령 제37052호, 2026-12-31 공포)</td><td>2026년 이직 하한 66,048·상한 68,100원 / 2027년 이직 하한 68,480·상한 70,568원(기초일액 상한 117,614원). 2028-01-01 보수기반 전환(법률 제21473호), 주 6일 지급안(의안 2223756) 계류</td></tr>
+          <tr><td>최저임금</td><td>고용노동부고시 제2026-60호</td><td>10,320원 → 10,700원 (월 환산 2,236,300원 = 10,700×209)</td></tr>
+          <tr><td>전월세 전환</td><td>주택임대차보호법 제7조의2·시행령 제9조, 한국은행(2026-11-26)</td><td>연 10%와 기준금리+2% 중 낮은 값 5.25% (다음 금통위 2027-01-14). HUG 전월세전환율 6.7%(2027-01-01 신청분)</td></tr>
+          <tr><td>중개보수</td><td>공인중개사법 제32조·시행규칙 별표 1(국토교통부령 제1611호)</td><td>매매 0.4~0.7%, 임대차 0.3~0.6%(1억~6억 0.3%, 6억~12억 0.4%)</td></tr>
+          <tr><td>취득세</td><td>지방세법 제11조·제13조의2·제151조·시행령 제28조의 5, 지방세특례제한법 제36조의3</td><td>1주택 1~3%, 다주택 8·12%, 생애최초 300만/200만원 감면(12억 이하·거주 목적). 일시적 2주택 조정 2년·그 외 3년</td></tr>
+          <tr><td>부가세·유류세·증권거래세</td><td>부가가치세법(법률 제22149호), 교통·에너지·환경세법 시행령(대통령령 제36868호), 증권거래세법 시행령 제5조</td><td>2027-07-01 세금계산서 작성일=공급일, 카드발행세액공제 1.3%·1,000만원 2027-12-31까지, 유류세 인하 2027-01-31까지, 증권거래세 0.20%</td></tr>
+          <tr><td>건강·생활</td><td>대한비만학회 비만 진료지침 개정 10판(2026-12-10), Mifflin-St Jeor(1990)</td><td>BMI 23 이상 비만 전단계(기준 유지)</td></tr>
         </tbody>
       </table></div>
 
@@ -114,6 +154,14 @@
         <li><strong>3단계 · 링크·보안·접근성 점검</strong> — 모든 내부 링크·스크립트 HTTP 200, 외부 링크 rel=noopener noreferrer, innerHTML 주입 제거(textContent만 사용), URL 쿼리 엄격 검증, 콘솔 에러 0건, 가로 스크롤 0건을 확인합니다.</li>
         <li><strong>4단계 · 시각 검수</strong> — 데스크톱(1440px)·모바일(390px)·다크 모드 스크린샷을 직접 확인해 줄바꿈·대비·겹침을 점검합니다.</li>
         <li><strong>5단계 · 배포 후 라이브 확인</strong> — 실제 배포 URL에서 HTTP 200·sitemap·ads.txt·robots.txt를 재확인합니다.</li>
+      </ul>
+
+      <h2>3-1. 아직 확정 전이라 계산에 넣지 않은 항목 (기준일 2026-12-31)</h2>
+      <ul>
+        <li><span class="badge info">국회 통과·공포 전</span> 지방세특례제한법 개정안(의안 2224184, 2026-12-29 본회의 통과) — 40세 미만 생애최초 취득세 300만원·오피스텔 포함</li>
+        <li><span class="badge info">계류 중</span> 고용보험법 개정안(의안 2223756, 2026-12-08 법사위 수정가결) — 구직급여 주 6일 지급(2027-04-01 시행 예정)</li>
+        <li><span class="badge info">정부안</span> 소득세 과표 1,500/5,300만원·식대 비과세 25만원 — 법안 미발의</li>
+        <li>2027년 7월~2028년 6월 국민연금 기준소득월액 상·하한 — 재고시 전(시한 2027-03-31), 2월 이후 유류세 인하 — 미정</li>
       </ul>
 
       <h2>4. 갱신 주기</h2>
@@ -157,6 +205,7 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="notice.js" defer></script>
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('theme-toggle'),s=null;try{s=localStorage.getItem('hannun-theme');}catch(e){}
 var d=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',d);

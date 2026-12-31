@@ -188,7 +188,8 @@
     const badge = year === '2027' ? '2027년 요율' : '2026년 요율';
     let note = badge + ' 적용 · 4대보험 ' + won(r.insurance) + ', 연간 소득세 ' + won(r.incomeTax)
       + ' + 지방소득세 ' + won(r.localTax) + '의 1/12을 월별로 나눈 근사치입니다.';
-    if (year === '2027') note += ' 국민연금 5.0%는 법률 확정, 건강보험 7.19%는 동결 확정, 장기요양 0.9994%는 위원회 의결(시행령 개정 전), 고용보험 1.0%는 개정안 기준입니다.';
+    if (year === '2027') note += ' 2027년 요율은 모두 확정입니다 — 국민연금 5.0%(법률 제20903호), 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%, 대통령령 제37003호), 고용보험 1.0%(대통령령 제37053호). 건강보험료 상한은 근로자 몫 4,715,790원(보건복지부고시 제2026-280호), 하한 10,080원입니다. 국민연금 기준소득월액 상·하한 41~659만원은 2026.7~2027.6 기준이며 2027년 7월부터는 재고시 전(시한 2027-03-31)입니다.';
+    if (year === '2027') note += ' 2027년 귀속 세제: 부양가족 기본공제 소득요건 300만원(총급여 750만원)·월세 세액공제 한도 1,400만원(청년 17%, 2027년 지급분)·자녀세액공제 대상 10세 이상·출산·입양 세액공제 폐지·혼인세액공제 종료. 식대 비과세 25만원 확대는 정부안(국회 미통과)으로 반영하지 않았습니다.';
     note += ' 부양가족 본인 1명당 150만원 기본공제, 표준세액공제 13만원, 자녀세액공제(1명 25만·2명 55만·3명부터 40만 추가)를 반영했습니다.';
     setText('#net-note', note);
 
@@ -213,13 +214,27 @@
   };
 
   RUN.card = function () {
+    const year = segVal('card-year') || '2026';
     const gross = clamp(nval('#card-gross'), 0, 1e12);
     const credit = clamp(nval('#card-credit'), 0, 1e12);
     const debit = clamp(nval('#card-debit'), 0, 1e12);
-    const transit = clamp(nval('#card-transit'), 0, 1e12);
+    const transitEl = $('#card-transit');
+    const is27 = year === '2027';
+    if (transitEl) transitEl.disabled = is27;
+    const transitField = $('#card-transit-field');
+    if (transitField) transitField.classList.toggle('is-off', is27);
+    const transitHint = $('#card-transit-hint');
+    if (transitHint) transitHint.textContent = is27
+      ? '2027년 사용분부터 40% 별도공제 폐지 — 신용카드·체크카드 사용액에 합산해 입력하세요'
+      : '40% 공제 (기본 한도 밖 추가한도) · 2027년 사용분부터 폐지';
+    const yearHint = $('#card-year-hint');
+    if (yearHint) yearHint.textContent = is27
+      ? '2027년 사용분(2028년 연말정산): 대중교통 40% 폐지, 문화체육 총급여 제한 해제, 추가한도 200/100만원 — 조특법 법률 제22152호'
+      : '2026년 사용분(2027년 1~2월 연말정산): 종전 규칙 그대로 — 부칙 제68조';
+    const transit = is27 ? 0 : clamp(nval('#card-transit'), 0, 1e12);
     const market = clamp(nval('#card-market'), 0, 1e12);
     const children = clamp(Math.round(nval('#card-children')), 0, 10);
-    const r = CALC.cardDeduction({ gross, credit, debit, transit, market, children });
+    const r = CALC.cardDeduction({ gross, credit, debit, transit, market, children, year });
 
     setText('#card-main', won(r.deduction));
     setText('#card-sub', r.shortfall > 0
@@ -229,6 +244,7 @@
     setText('#card-bar-label', '사용 ' + won(r.total) + ' / 문턱 ' + won(r.threshold) + ' (' + pct(r.progress, 0) + ')');
 
     setRows('#card-rows', [
+      ['적용 연도', is27 ? '2027년 사용분' : '2026년 사용분'],
       ['총급여 25% 문턱', won(r.threshold)],
       ['카드 사용액 합계', won(r.total)],
       ['공제 계산액', won(r.baseDed)],
@@ -240,6 +256,8 @@
 
     // 추천 배지 + 인사이트
     let badge = '', badgeTone = '', insight = '';
+    const extraLimitTxt = is27 ? '200만원(총급여 7천만원 초과 시 100만원)' : '300만원(총급여 7천만원 초과 시 200만원)';
+    const extraName = is27 ? '전통시장(40%)' : '전통시장·대중교통(40%)';
     if (gross <= 0) {
       badge = '총급여 입력'; badgeTone = 'info';
       insight = '총급여를 입력하면 25% 문턱과 예상 소득공제액을 바로 계산해 드려요.';
@@ -248,7 +266,7 @@
       insight = '공제 문턱까지 ' + won(r.shortfall) + '이 남았어요. 아직은 어떤 카드로 써도 공제가 0원이니, 문턱을 넘길 때까지는 혜택 큰 카드를 쓰고 넘는 순간부터 체크카드로 바꾸는 게 유리해요.';
     } else if (r.capped) {
       badge = '한도 도달'; badgeTone = '';
-      insight = '기본 한도 ' + won(r.limit) + '을 다 채웠어요.' + (r.extra > 0 ? ' 전통시장·대중교통 사용분으로 추가한도 ' + won(r.extra) + '까지 받았습니다.' : ' 전통시장·대중교통(40%)을 늘리면 추가한도 300만원(총급여 7천만원 초과 시 200만원)까지 더 받을 수 있어요.');
+      insight = '기본 한도 ' + won(r.limit) + '을 다 채웠어요.' + (r.extra > 0 ? ' ' + extraName + ' 사용분으로 추가한도 ' + won(r.extra) + '까지 받았습니다.' : ' ' + extraName + '을 늘리면 추가한도 ' + extraLimitTxt + '까지 더 받을 수 있어요.');
       if (r.shiftGain > 0) insight += ' 다만 지금은 한도에 걸려 신용카드 100만원을 체크카드로 옮겨도 공제 증가분이 ' + won(r.shiftGain) + '에 그쳐요.';
     } else if (r.shiftGain > 0) {
       badge = '체크카드 전환 추천'; badgeTone = '';
@@ -260,18 +278,19 @@
     setText('#card-badge', badge);
     const bEl = $('#card-badge');
     if (bEl) bEl.className = 'insight-badge ' + badgeTone;
-    if (INSIGHT !== undefined) { /* noop */ }
     INSIGHT = insight;
     setText('#calc-insight', insight);
 
     let note = r.extra > 0
-      ? '기본 한도 ' + won(r.limit) + '을 넘어 추가한도로 ' + won(r.extra) + '을 더 인정받았습니다. 전통시장·대중교통 사용분은 기본 한도 밖에서 40%가 추가 인정됩니다.'
+      ? '기본 한도 ' + won(r.limit) + '을 넘어 추가한도로 ' + won(r.extra) + '을 더 인정받았습니다. ' + extraName + ' 사용분은 기본 한도 밖에서 40%가 추가 인정됩니다.'
       : r.capped ? '한도에 걸려 공제액이 제한되었습니다.' : '한도 이내라 계산액이 그대로 공제됩니다.';
     if (r.total <= r.threshold) note = '아직 총급여의 25% 문턱을 넘지 못해 소득공제가 0원입니다. 남은 금액 ' + won(r.shortfall) + '을 더 쓰면 공제가 시작됩니다.';
     if (r.shiftGain > 0) note += ' 신용카드 100만원을 체크카드로 옮기면 공제액이 약 ' + won(r.shiftGain) + ' 늘어납니다.';
+    if (is27) note += ' 2027년 사용분은 법률 제22152호(2026-12-22) 적용으로 대중교통 40% 별도공제가 폐지되어 신용 15%·체크 30%로 통합되고, 추가한도는 200/100만원, 문화체육관광 30%는 총급여 제한이 없어졌습니다. 2026년 사용분(2027년 1~2월 연말정산)은 부칙 제68조로 종전 규칙 그대로입니다.';
+    else note += ' 2026년 사용분(2027년 1~2월 연말정산)은 종전 규칙 그대로이며, 2027년 사용분부터는 대중교통 40% 폐지·추가한도 200/100만원·문화체육 총급여 제한 해제가 적용됩니다.';
     setText('#card-note', note);
 
-    SUMS.card = '[카드공제] 총급여 ' + won(gross) + ' · 사용 ' + won(r.total) + ' → 예상 소득공제 ' + won(r.deduction)
+    SUMS.card = '[카드공제 ' + (is27 ? '2027년 사용분' : '2026년 사용분') + '] 총급여 ' + won(gross) + ' · 사용 ' + won(r.total) + ' → 예상 소득공제 ' + won(r.deduction)
       + ' (문턱 ' + won(r.threshold) + ', 예상 절세 ' + won(r.saving) + ')';
   };
 
@@ -316,8 +335,8 @@
     ]);
 
     let note = year === '2026'
-      ? '2026년 이직 기준: 하한 ' + won(b.lower) + '(최저임금 10,320원×' + b.hours + '시간×80%), 상한 ' + won(b.upper) + '.'
-      : '2027년 이직 기준: 최저임금 10,700원으로 하한 ' + won(b.lower) + '이 상한 ' + won(b.upper) + '보다 높아 하한액이 적용됩니다(고용보험법 제46조②).';
+      ? '2026년 이직 기준: 하한 ' + won(b.lower) + '(최저임금 10,320원×' + b.hours + '시간×80%), 상한 ' + won(b.upper) + '(기초일액 상한 113,500원×60%). 2027-01-01 이후 이직자에게는 2027년 기준이 적용됩니다(고용보험법 시행령 부칙 제2조).'
+      : '2027년 이직 기준: 하한 ' + won(b.lower) + '(최저임금 10,700원×' + b.hours + '시간×80%), 상한 ' + won(b.upper) + '(기초일액 상한 117,614원×60%) — 대통령령 제37052호(2026-12-31 공포, 2027-01-01 시행)로 상·하한이 나란히 적용됩니다(68,480~70,568원). 2027년 고용보험 가입기준: 월 60시간 미만 → 1개월 보수 80만원 미만 제외(여러 사업 합산 신청 신설). 2028-01-01부터 기초일액 보수기반 산정(확정), 구직급여 주 6일 지급안(의안 2223756, 2027-04-01 예정)은 본회의 계류 중입니다.';
     note += ' 대기기간 7일은 지급되지 않고, 이직일 다음 날부터 12개월 안에 받아야 합니다. 퇴직금은 1년 이상 근무해야 발생합니다.';
     if (!s.eligible) note = '재직기간이 1년 미만이라 퇴직금은 발생하지 않습니다. ' + note;
     setText('#sever-note', note);
@@ -414,7 +433,7 @@
         ['환산 전세보증금', won(r.jeonse), 'total'],
         ['법정 상한 전환율', pct(legal)]
       ]);
-      setText('#rent-note', '월세를 보증금으로 되돌릴 때는 월세 × 12 ÷ 전환율로 계산합니다. 전환율은 당사자 협의로 정하되 법정 상한 ' + pct(legal) + '을 넘을 수 없습니다.');
+      setText('#rent-note', '월세를 보증금으로 되돌릴 때는 월세 × 12 ÷ 전환율로 계산합니다. 전환율은 당사자 협의로 정하되 법정 상한 ' + pct(legal) + '을 넘을 수 없습니다. 기준금리 3.25%(2026-11-26)이고 다음 금통위는 2027-01-14로 추가 인상(3.5~3.75%)이 시사되어 상한이 달라질 수 있습니다.');
       SUMS.rent = '[전월세] 월세 ' + won(monthly) + ' + 보증금 ' + won(deposit) + ' → 환산 전세 ' + won(r.jeonse);
       insight = monthly > 0 ? '월세 ' + won(monthly) + '은 전환율 ' + pct(ratePct) + ' 기준 전세보증금 ' + won(r.jeonse) + '에 해당해요. 법정 상한 전환율은 ' + pct(legal) + '이에요.' : '월세와 보증금을 입력하면 환산 전세보증금을 계산해 드려요.';
     } else {
@@ -428,7 +447,7 @@
         ['법정 상한 전환율', pct(legal) + ' (기준금리 ' + pct(baseRate) + ' + 2%)'],
         ['법정 상한 월세', won(r.monthly), 'total']
       ]);
-      setText('#rent-note', '월세 = 전환 보증금 × 전환율 ÷ 12입니다. 집주인이 법정 상한보다 높은 전환율을 요구하면 초과분은 효력이 없습니다(주택임대차보호법 제7조의2). 기준금리는 2026년 11월 26일부터 3.25%입니다.');
+      setText('#rent-note', '월세 = 전환 보증금 × 전환율 ÷ 12입니다. 집주인이 법정 상한보다 높은 전환율을 요구하면 초과분은 효력이 없습니다(주택임대차보호법 제7조의2). 기준금리는 2026년 11월 26일부터 3.25%이고, 다음 금통위는 2027-01-14로 추가 인상(점도표 3.5~3.75%)이 시사되어 상한(기준금리+2%)이 변동될 수 있습니다. HUG 전세보증금반환보증 전월세전환율은 2027-01-01 신규 신청분부터 연 6.7%이며, 1주택자 전세대출 보증비율(70/80%)·DSR 소득 산정(20% 초과 2개년·30% 초과 3개년)은 별개 제도입니다.');
       SUMS.rent = '[전월세] 전세 ' + won(deposit) + ' → 보증금 ' + won(r.keep) + ' + 월세 ' + won(r.monthly) + ' (전환율 ' + pct(ratePct) + ')';
       const over = ratePct > legal + 0.0001;
       insight = deposit > 0 ? (over ? '입력한 전환율 ' + pct(ratePct) + '은 법정 상한 ' + pct(legal) + '을 넘어요. 초과분은 효력이 없으니 상한 ' + pct(legal) + ' 기준 월세 ' + won(Math.round(r.convert * legal / 100 / 12)) + '로 낮춰 요구할 수 있어요.' : '법정 상한 ' + pct(legal) + ' 기준 월세는 ' + won(r.monthly) + '이에요. 상한을 넘기면 초과분은 효력이 없어요.') : '전세 보증금과 남길 보증금을 입력하면 법정 상한 월세를 계산해 드려요.';
@@ -479,19 +498,23 @@
   RUN.acq = function () {
     const price = clamp(nval('#acq-price'), 0, 1e13);
     const count = Number(segVal('acq-count') || 1);
+    const firstKind = segVal('acq-first') || 'none';
     const r = CALC.acqTax({
       price, count,
       region: check('#acq-region'),
       over85: check('#acq-area'),
-      first: check('#acq-first')
+      firstKind
     });
 
     setText('#acq-main', won(r.total));
     setText('#acq-sub', r.tier + ' · 실효 ' + pct(r.effRate));
+    const reliefTxt = r.relief > 0
+      ? '−' + won(r.relief) + ' (' + (r.firstKind === '300' ? '300만원' : '200만원') + ' 한도)'
+      : (r.firstKind !== 'none' && !r.reliefOK ? '12억원 초과로 해당 없음' : '—');
     setRows('#acq-rows', [
       ['취득세율', pct(r.rate, 4)],
       ['취득세', won(r.tax)],
-      ['생애최초 감면', r.relief > 0 ? '−' + won(r.relief) : (check('#acq-first') && !r.reliefOK ? '12억원 초과로 해당 없음' : '—')],
+      ['생애최초 감면', reliefTxt],
       ['지방교육세', won(r.edu)],
       ['농어촌특별세', r.farm > 0 ? won(r.farm) + ' (85㎡ 초과)' : '비과세(85㎡ 이하)'],
       ['취득세 합계', won(r.taxFinal)],
@@ -501,15 +524,18 @@
     setText('#acq-bar-tax', won(r.taxFinal));
     setText('#acq-bar-edu', won(r.edu));
     setText('#acq-bar-farm', won(r.farm));
-    setText('#acq-note', r.basic
+    let note = r.basic
       ? '6억원 이하 1%, 9억원 초과 3%, 그 사이는 (취득가액 × 2/3억원 − 3)% 구간식입니다. 지방교육세는 취득세율의 10%, 농어촌특별세는 전용 85㎡ 초과 시 0.2%입니다.'
-      : '다주택 중과세율(표준세율 4% + 중과기준세율 2%의 2배 또는 4배)이 적용됩니다. 지방교육세 0.4%, 농어촌특별세는 85㎡ 초과 시 중과 구간별 0.6~1.0%입니다. 일시적 2주택 등 예외는 별도 확인이 필요합니다.');
+      : '다주택 중과세율(표준세율 4% + 중과기준세율 2%의 2배 또는 4배)이 적용됩니다. 지방교육세 0.4%, 농어촌특별세는 85㎡ 초과 시 중과 구간별 0.6~1.0%입니다.';
+    note += ' 생애최초 감면은 지방세특례제한법 제36조의3에 따라 취득가액 12억원 이하·거주 목적(본인·배우자·세대원 무주택)일 때 300만원(60㎡ 이하·3억원/수도권 6억원 이하 비아파트·도시형·다가구·인구감소지역) 또는 200만원(그 외) 한도로 취득세에서 빠지며, 취득일부터 3년 내 매각·증여·타용도 전환 시 추징됩니다.';
+    note += ' 일시적 2주택은 조정대상지역 2년·그 외 3년(지방세법 시행령 제28조의5)입니다. 40세 미만 생애최초 300만원·오피스텔 포함 개정안(의안 2224184)은 2026-12-29 국회 본회의를 통과했지만 공포 전이라 계산에 반영하지 않았습니다.';
+    setText('#acq-note', note);
 
     let insight;
     if (price <= 0) insight = '취득가액을 입력하면 취득세와 지방교육세·농특세를 더한 총 납부액을 계산해 드려요.';
     else insight = '취득가액 ' + eok(price) + ' 기준 ' + r.tier + ' 세율 ' + pct(r.rate, 4) + ', 취득세·지방교육세·농특세를 합치면 ' + won(r.total) + '이에요(실효 ' + pct(r.effRate) + ').'
       + (r.basic && price > 600000000 && price <= 900000000 ? ' 6억~9억 구간은 금액이 오를수록 세율이 1%에서 3%로 올라가요.' : '')
-      + (r.basic && price <= 1200000000 && !check('#acq-first') ? ' 생애최초라면 최대 200만원 감면을 받을 수 있어요.' : '');
+      + (r.basic && price <= 1200000000 && r.firstKind === 'none' ? ' 생애최초라면 300만원(요건 충족 시) 또는 200만원 감면을 받을 수 있어요.' : '');
     INSIGHT = insight;
     setText('#calc-insight', insight);
 
@@ -540,7 +566,8 @@
       [r.avg, won(r.avg), '새 평단가', r.avg > 0 && r.avg < price]
     ]);
     setText('#avg-note', '평단가는 (기존 매수금 + 추가 매수금) ÷ 총 수량입니다. 목표가 ' + won(r.targetPrice)
-      + '는 새 평단가에서 ' + pct(target) + ' 오른 가격이며, 추가 매수 단가 대비로는 ' + pct(r.risePct, 1) + ' 위입니다.');
+      + '는 새 평단가에서 ' + pct(target) + ' 오른 가격이며, 추가 매수 단가 대비로는 ' + pct(r.risePct, 1) + ' 위입니다.'
+      + ' 2027년 세금: 증권거래세는 코스피 0.20%(거래세 0.05%+농특세 0.15%)·코스닥 0.20%·코넥스 0.10%, 자기주식 취득 시 의제배당·배당가산율 11%(2026-12-31 이전 지급분 10%), 가상자산 과세는 2029-01-01부터(유예), 1주택 장기거주 기본공제 2,500만원(2027년 양도분, 거주 10년+·30억 이하), 다주택 중과 한시완화는 2027년 +5/+10%p·2028년 +10/+15%p입니다.');
     let insight;
     if (qty <= 0 && addQty <= 0) insight = '보유 수량과 추가 매수 단가·수량을 입력하면 새 평단가와 목표가를 계산해 드려요.';
     else if (r.avg > 0 && r.avg < price) insight = '추가 매수 후 평단가는 ' + won(price) + ' → ' + won(r.avg) + '으로 ' + won(price - r.avg) + ' 내려가요. 목표 수익률 ' + pct(target) + ' 도달가는 ' + won(r.targetPrice) + '이에요.';
@@ -576,6 +603,8 @@
         ? '적금 월복리는 매달 납입한 금액에 월 이율(연이율÷12)을 붙여 굴린 값입니다. 납입 시점은 매달 초를 가정했습니다.'
         : '적금 단리는 납입한 달 수에 따라 이자가 붙습니다(1년 만기면 12개월치부터 1개월치까지). 납입 시점은 매달 초를 가정했습니다.')
       : '예금은 목돈을 한 번에 넣고 만기까지 두는 상품입니다. 월복리는 이자에 다시 이자가 붙습니다.');
+    let savingNote = $('#saving-note');
+    if (savingNote) savingNote.textContent += ' 세제: 생산적금융 ISA(조특법 제91조의29, 2027-01-01 시행·계좌 출시일 미정, 총 2억원·청년 10% 소득공제 연 200만원)·청년미래적금 개편(소득요건 폐지·우대금리 15%)은 제도 소개이며 금액은 시행령에 따릅니다.';
     let insight;
     if (amount <= 0) insight = '납입액과 기간, 금리를 입력하면 세후 이자까지 계산해 드려요.';
     else insight = (kind === 'deposit' ? '예금 ' : '적금 ') + fmt(months) + '개월 · 연 ' + pct(ratePct) + '%면 세전 이자 ' + won(r.interest) + ', 세금 ' + (taxPct === 0 ? '0원(비과세)' : won(r.tax)) + '을 떼고 ' + won(r.net) + '을 받아요.';
@@ -651,6 +680,8 @@
       : '공급가액 ' + won(amount) + '에 부가세 10% ' + won(r.vat) + '을 더하면 합계 ' + won(r.total) + '이에요.';
     INSIGHT = insight;
     setText('#calc-insight', insight);
+    const vatNote = $('#vat-note');
+    if (vatNote) vatNote.textContent = '2027-07-01부터 세금계산서 작성 연월일은 공급일 기준입니다(부가가치세법 제32조①4호·제34조③·제54조①3호, 법률 제22149호). 카드발행세액공제 1.3%·연 1,000만원 한도는 2027-12-31까지 연장됐습니다. 간이과세 기준 1억 400만원·납부면제 4,800만원은 그대로입니다.';
     SUMS.vat = '[부가세] ' + (mode === 'inclusive' ? '포함 ' : '별도 ') + won(amount)
       + ' → 공급가 ' + won(r.supply) + ', 부가세 ' + won(r.vat) + ', 합계 ' + won(r.total);
   };
@@ -739,7 +770,7 @@
       ['유지', won(r.keep) + ' kcal'],
       ['증량 목표', won(r.gain) + ' kcal']
     ]);
-    setText('#bmi-note', '기초대사량은 Mifflin-St Jeor 식(남 10W+6.25H−5A+5, 여 −161)입니다. 대한비만학회 기준은 18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 비만 전단계, 25 이상 비만입니다. 권장 칼로리는 활동대사량에서 감량 −500kcal, 증량 +300kcal로 계산한 참고값입니다.');
+    setText('#bmi-note', '기초대사량은 Mifflin-St Jeor 식(남 10W+6.25H−5A+5, 여 −161)입니다. 대한비만학회 비만 진료지침 개정 10판(2026-12-10) 기준은 18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 비만 전단계, 25 이상 비만입니다. 권장 칼로리는 활동대사량에서 감량 −500kcal, 증량 +300kcal로 계산한 참고값입니다.');
     let insight;
     if (r.bmi <= 0) insight = '키와 체중을 입력하면 BMI와 하루 권장 칼로리를 계산해 드려요.';
     else insight = 'BMI ' + (Math.round(r.bmi * 10) / 10) + '로 ' + r.grade + '이에요. 유지 칼로리는 하루 ' + won(r.tdee) + ' kcal, 감량은 ' + won(r.lose) + ' kcal, 증량은 ' + won(r.gain) + ' kcal예요.';
@@ -767,7 +798,7 @@
       ['다른 유가 기준 월 비용', won(r.altCost)],
       ['월 차액', (r.diff >= 0 ? '+' : '−') + won(Math.abs(r.diff))]
     ]);
-    setText('#fuel-note', '유류비 = 주행거리 ÷ 연비 × 유가입니다. 실제 연비는 도로 상황·공회전·에어컨 사용에 따라 달라지며, 연비는 차량 표시값보다 10~20% 낮게 나오는 경우가 많습니다.');
+    setText('#fuel-note', '유류비 = 주행거리 ÷ 연비 × 유가입니다. 실제 연비는 도로 상황·공회전·에어컨 사용에 따라 달라지며, 연비는 차량 표시값보다 10~20% 낮게 나오는 경우가 많습니다. 정부 유류세 인하(휘발유 15%·경유/부탄 25%, 대통령령 제36868호)는 2027-01-31까지 한시 적용되며 2월 이후는 미정입니다.');
     let insight = r.mileage <= 0 || r.price <= 0 ? '주행거리·연비·유가를 입력하면 주유비를 계산해 드려요.' : '한 번 ' + fmt(nval('#fuel-distance')) + 'km 주행에 ' + won(r.cost) + ', 월 ' + fmt(nval('#fuel-month')) + 'km 기준 월 주유비는 ' + won(r.monthCost) + '이에요. 1km당 약 ' + won(r.perKm) + '이 들어요.';
     INSIGHT = insight;
     setText('#calc-insight', insight);
@@ -793,13 +824,14 @@
 
     const l = CALC.lotto({ prize: clamp(nval('#lotto-prize'), 0, 1e13) });
     setText('#lotto-main', won(l.net));
+    const lottoRateTxt = l.bracket === 'exempt' ? '비과세(200만원 이하)' : l.bracket === '33' ? '초과분 33% (3억까지 22%)' : '22% (200만원 초과~3억원)';
     setRows('#lotto-rows', [
       ['당첨금', won(l.prize)],
       ['세금', l.tax > 0 ? '−' + won(l.tax) : '없음'],
-      ['적용 세율', l.label],
+      ['적용 세율', lottoRateTxt],
       ['실수령액', won(l.net), 'total']
     ]);
-    setText('#wage-note', '주휴수당은 1주 소정근로시간이 15시간 이상이고 개근했을 때 발생하며, (주 소정근로시간 ÷ 40) × 8시간 × 시급으로 계산합니다(최대 8시간분). 최저임금 월 환산은 4.345주 기준입니다. 로또는 200만원 초과~3억원 이하 22%, 3억원 초과 33%(소득세+지방세)로 원천징수됩니다.');
+    setText('#wage-note', '주휴수당은 1주 소정근로시간이 15시간 이상이고 개근했을 때 발생하며, (주 소정근로시간 ÷ 40) × 8시간 × 시급으로 계산합니다(최대 8시간분). 2027년 최저임금 10,700원의 월 환산액은 월 209시간 기준 2,236,300원이고, 이 계산기는 4.345주 기준(208.6시간)으로 2,232,020원을 보여 줍니다. 로또 당첨금은 200만원 이하 비과세, 200만원 초과~3억원 22%, 3억원 초과분에만 33%(소득세 30% + 지방세 3%)를 원천징수합니다.');
     let insight;
     if (hourly <= 0) insight = '시급과 근로시간을 입력하면 주휴수당을 포함한 월급을 계산해 드려요.';
     else if (!r.eligible) insight = '주 소정근로시간이 ' + r.weekHours + '시간으로 15시간 미만이면 주휴수당은 발생하지 않아요.';
@@ -1111,6 +1143,13 @@
 
   /* --------------------------- 시작 --------------------------- */
   function boot() {
+    if (KEY === 'card' && !/[?&]s_card-year=/.test(location.search)) {
+      // 기본 연도: 2027년 1~2월 연말정산 시즌엔 2026년 사용분, 2027년 3월 이후엔 2027년 사용분
+      const now = new Date(Date.now() + 9 * 3600 * 1000);
+      const y = now.getUTCFullYear();
+      const m = now.getUTCMonth() + 1;
+      setSeg('card-year', (y < 2027 || (y === 2027 && m <= 2)) ? '2026' : '2027');
+    }
     INITIAL = snapshot();
     buildSticky();
     applyQuery();
